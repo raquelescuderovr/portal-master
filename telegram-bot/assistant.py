@@ -484,19 +484,87 @@ def reset_chat_history(chat_id: int):
         del h[cid_str]
         save_histories(h)
 
+def _extract_balanced_action(resp_text: str):
+    """Extrae de forma robusta una directiva [ACCION:TIPO:{...}] soportando objetos/arrays anidados
+    y reparando saltos de línea literales o comas sobrantes dentro del JSON."""
+    start_m = re.search(
+        r'\[ACCION:(GUARDAR_NOTA|GUARDAR_PRACTICA|GUARDAR_CORREO|COMPLETAR_PRACTICA):\s*\{',
+        resp_text
+    )
+    if not start_m:
+        return None
+
+    act_type = start_m.group(1)
+    json_start = start_m.end() - 1  # posición de '{'
+    depth = 0
+    in_str = False
+    escape = False
+    json_end = -1
+
+    for idx in range(json_start, len(resp_text)):
+        ch = resp_text[idx]
+        if in_str:
+            if escape:
+                escape = False
+            elif ch == '\\':
+                escape = True
+            elif ch == '"':
+                in_str = False
+        else:
+            if ch == '"':
+                in_str = True
+            elif ch == '{':
+                depth += 1
+            elif ch == '}':
+                depth -= 1
+                if depth == 0:
+                    json_end = idx + 1
+                    break
+
+    if json_end == -1:
+        return (act_type, None, start_m.start(), len(resp_text), "JSON de acción incompleto (llaves sin cerrar).")
+
+    # Buscar el cierre ']' inmediatamente después del objeto JSON
+    tail_idx = json_end
+    while tail_idx < len(resp_text) and resp_text[tail_idx] in ' \t\r\n':
+        tail_idx += 1
+    block_end = tail_idx + 1 if (tail_idx < len(resp_text) and resp_text[tail_idx] == ']') else json_end
+
+    raw_json = resp_text[json_start:json_end]
+    candidates = [raw_json]
+    # Reparación 1: escapar saltos de línea literales dentro de cadenas y eliminar comas finales
+    repaired = re.sub(r',\s*([}\]])', r'\1', raw_json)
+    repaired = repaired.replace('\r\n', '\\n').replace('\n', '\\n')
+    candidates.append(repaired)
+
+    last_err = ""
+    for cand in candidates:
+        try:
+            parsed = json.loads(cand)
+            if isinstance(parsed, dict):
+                return (act_type, parsed, start_m.start(), block_end, None)
+        except Exception as e:
+            last_err = str(e)
+
+    return (act_type, None, start_m.start(), block_end, last_err)
+
+
 def execute_action(action_type: str, args: dict) -> str:
     """Ejecuta una acción detectada en el mensaje de la IA y actualiza el portal."""
     try:
+        # Sincronizar antes de leer para evitar sobrescribir cambios más recientes en main
+        updater.sync_latest_repo()
+
         with open(INDEX_HTML, "r", encoding="utf-8") as f:
             current_content = f.read()
 
         if action_type == "GUARDAR_NOTA":
             titulo = args.get("titulo", "Calificación oficial")
             docente = args.get("docente", "Docente del Máster")
-            materia = args.get("materia", "Técnicas instrumentales")
+            materia = args.get("materia", "Práctica Procesal Civil")
             nota = args.get("nota", "10 / 10")
             tipo_nota = args.get("tipo_nota", "Nota oficial")
-            remitente = args.get("remitente", "Secretaría del Máster")
+            remitente = args.get("remitente", "accesoabogaciaprocura@procuradores-coruna.com")
             resumen = args.get("resumen", titulo)
             cuerpo = args.get("cuerpo", "")
             desglose = args.get("desglose", [])
@@ -505,11 +573,20 @@ def execute_action(action_type: str, args: dict) -> str:
             timestamp_suffix = str(int(now_dt.timestamp()))[-6:]
             mail_key = "mail_nota_" + timestamp_suffix
             grade_id = "grade_" + timestamp_suffix
+            mat_l = materia.lower()
+            if "procesal civil" in mat_l or "ejecución" in mat_l or "económica" in mat_l:
+                sub_ref = "Procura|Actuación procesal|6"
+            elif "laboral" in mat_l:
+                sub_ref = "Abogacía|Derecho laboral|0"
+            elif "deontolog" in mat_l:
+                sub_ref = "Procura|Deontología y responsabilidad|0"
+            else:
+                sub_ref = "Procura|Técnicas instrumentales|2"
 
             # 1. Registrar el correo en el portal
             new_html = updater.add_mail_entry(
                 current_content, now_str, titulo, remitente, mail_key,
-                docente, "Procura|Técnicas instrumentales|2", resumen, cuerpo, remitente
+                docente, sub_ref, resumen, cuerpo, remitente
             )
 
             # 2. Registrar la nota en Notas & Tests, Ficha del Profesor y Asignatura
@@ -517,12 +594,14 @@ def execute_action(action_type: str, args: dict) -> str:
             desc_txt = f"Calificación comunicada oficialmente por {remitente}: {titulo}. Nota: {nota}."
             new_html = updater.add_grade_entry(
                 new_html, grade_id, titulo, kicker_txt, nota, tipo_nota,
-                docente, "Procura|Técnicas instrumentales|2", mail_key, desc_txt, desglose,
+                docente, sub_ref, mail_key, desc_txt, desglose,
                 subject_name=materia
             )
 
             commit_msg = f"Registrar calificación: {titulo} ({docente}: {nota}) [vía Telegram]"
-            updater.save_and_commit(new_html, commit_msg)
+            ok_save = updater.save_and_commit(new_html, commit_msg)
+            if not ok_save:
+                return "\n\n⚠️ <b>No se pudo publicar la calificación en el portal</b> (falló la validación o la subida a GitHub). Revisa los logs del bot."
             return (
                 f"\n\n⭐ <b>¡Calificación registrada con éxito en ambos portales!</b>\n"
                 f"• <b>Tu portal personal:</b> Registrada tu nota de {nota} ({tipo_nota}) en expediente, ficha de {docente} y buzón.\n"
@@ -547,7 +626,9 @@ def execute_action(action_type: str, args: dict) -> str:
                 "Abogacía|Técnicas instrumentales|3", f"⏳ Pendiente (Plazo: {plazo} · Asignada: {now_str})", plazo, detalles
             )
             commit_msg = f"Añadir práctica: {titulo} ({docente}) [vía Telegram]"
-            updater.save_and_commit(new_html, commit_msg)
+            ok_save = updater.save_and_commit(new_html, commit_msg)
+            if not ok_save:
+                return "\n\n⚠️ <b>No se pudo guardar la práctica en el portal</b> (falló la validación o la subida a GitHub)."
             return (
                 f"\n\n📌 <b>Práctica registrada en el portal:</b> «{titulo}»\n"
                 f"• <b>Docente:</b> {docente} (vinculada en su ficha de profesor)\n"
@@ -574,7 +655,9 @@ def execute_action(action_type: str, args: dict) -> str:
                 docente, "Abogacía|Técnicas instrumentales|3", resumen, cuerpo, remitente
             )
             commit_msg = f"Incorporar aviso: {titulo} [vía Telegram]"
-            updater.save_and_commit(new_html, commit_msg)
+            ok_save = updater.save_and_commit(new_html, commit_msg)
+            if not ok_save:
+                return "\n\n⚠️ <b>No se pudo publicar el aviso en el portal</b> (falló la validación o la subida a GitHub)."
             return f"\n\n📌 <b>Aviso incorporado al portal:</b> «{titulo}» (vinculado con {docente})\n🌐 <a href='{PORTAL_PUBLIC_URL}'>Ver en tu portal web</a>"
 
         elif action_type == "COMPLETAR_PRACTICA":
@@ -582,13 +665,15 @@ def execute_action(action_type: str, args: dict) -> str:
             new_html, found = updater.mark_delivery_completed(current_content, termino)
             if found:
                 commit_msg = f"Marcar entrega completada: {termino} [vía Telegram]"
-                updater.save_and_commit(new_html, commit_msg)
+                ok_save = updater.save_and_commit(new_html, commit_msg)
+                if not ok_save:
+                    return "\n\n⚠️ <b>Se localizó la práctica pero no se pudo subir el cambio a GitHub.</b>"
                 return f"\n\n✅ <b>Práctica marcada como entregada en tu portal web:</b> «{termino}»\n🌐 <a href='{PORTAL_PUBLIC_URL}'>Ver portal</a>"
             else:
                 return f"\n\n⚠️ <i>No se encontró ninguna entrega pendiente que coincida con «{termino}».</i>"
 
     except Exception as e:
-        print(f"[Assistant] Error al ejecutar acción {action_type}: {e}")
+        print(f"[Assistant] Error al ejecutar acción {action_type}: {e}", flush=True)
         return f"\n\n⚠️ <i>Nota: Hubo un inconveniente al actualizar el archivo local: {e}</i>"
 
     return ""
@@ -671,11 +756,11 @@ def chat(chat_id: int, user_text: str = "", media_bytes: bytes = None, mime_type
     system_inst = build_system_instruction()
 
     models_to_try = [
-        ("gemini-flash-lite-latest", {}),
-        ("gemini-3.5-flash-lite", {}),
-        ("gemini-3.1-flash-lite", {}),
-        ("gemini-3.5-flash", {"thinkingConfig": {"thinkingBudget": 0}}),
-        ("gemini-3.8-flash", {"thinkingConfig": {"thinkingBudget": 0}})
+        ("gemini-2.5-flash", {}),
+        ("gemini-3.5-flash", {}),
+        ("gemini-3.6-flash", {}),
+        ("gemini-3.8-flash", {}),
+        ("gemini-flash-lite-latest", {})
     ]
 
     resp_text = ""
@@ -686,7 +771,7 @@ def chat(chat_id: int, user_text: str = "", media_bytes: bytes = None, mime_type
         # Seguridad: la clave API NUNCA se pasa en la URL para evitar registros en servidores intermedios
         api_url = f"https://generativelanguage.googleapis.com/v1beta/models/{m_name}:generateContent"
         
-        gen_cfg = {"temperature": 0.3}
+        gen_cfg = {"temperature": 0.2}
         gen_cfg.update(extra_gen_cfg)
 
         payload = {
@@ -709,7 +794,7 @@ def chat(chat_id: int, user_text: str = "", media_bytes: bytes = None, mime_type
         )
 
         try:
-            with urllib.request.urlopen(req, timeout=18, context=ssl_ctx) as resp:
+            with urllib.request.urlopen(req, timeout=35, context=ssl_ctx) as resp:
                 resp_json = json.loads(resp.read().decode())
                 candidate = resp_json.get("candidates", [{}])[0]
                 parts = candidate.get("content", {}).get("parts", [])
@@ -720,7 +805,8 @@ def chat(chat_id: int, user_text: str = "", media_bytes: bytes = None, mime_type
         except Exception as err:
             last_err = err
             # Loguear sin imprimir la clave
-            print(f"[Assistant] Error con {m_name}: {err.__class__.__name__}. Probando siguiente modelo...", flush=True)
+            err_code = getattr(err, "code", "")
+            print(f"[Assistant] Error con {m_name}: {err.__class__.__name__} {err_code}. Probando siguiente modelo...", flush=True)
 
     if not resp_text:
         return "⚠️ Ocurrió un error al procesar tu mensaje con el servicio de IA. Inténtalo de nuevo en unos instantes."
@@ -728,12 +814,10 @@ def chat(chat_id: int, user_text: str = "", media_bytes: bytes = None, mime_type
     # Seguridad: las acciones generadas por la IA NO son autorizaciones directas.
     # Se genera una propuesta pendiente en dos fases que requiere confirmación explícita fuera de la IA.
     proposal_note = ""
-    action_pattern = r'\[ACCION:(GUARDAR_NOTA|GUARDAR_PRACTICA|GUARDAR_CORREO|COMPLETAR_PRACTICA):(\{.*?\})\]'
-    match = re.search(action_pattern, resp_text, re.DOTALL)
-    if match:
-        act_type = match.group(1)
-        try:
-            act_args = json.loads(match.group(2))
+    extracted = _extract_balanced_action(resp_text)
+    if extracted:
+        act_type, act_args, start_pos, end_pos, parse_err = extracted
+        if act_args is not None:
             ok_prop, msg_prop, prop = proposals.create_proposal(
                 action_type=act_type,
                 raw_payload=act_args,
@@ -744,9 +828,13 @@ def chat(chat_id: int, user_text: str = "", media_bytes: bytes = None, mime_type
                 proposal_note = "\n\n" + proposals.format_proposal_preview(prop)
             else:
                 proposal_note = f"\n\n⚠️ <i>No se pudo generar la propuesta de cambio: {msg_prop}</i>"
-        except Exception as e:
-            print(f"[Assistant] Error al parsear JSON de acción: {e}")
-        resp_text = re.sub(action_pattern, '', resp_text).strip()
+        else:
+            print(f"[Assistant] Error al parsear JSON de acción {act_type}: {parse_err}", flush=True)
+            proposal_note = (
+                f"\n\n⚠️ <i>Detecté la acción <code>{act_type}</code> pero falló el formato de la propuesta. "
+                f"Pídeme «genera la propuesta para guardarlo» para intentarlo de nuevo.</i>"
+            )
+        resp_text = (resp_text[:start_pos] + resp_text[end_pos:]).strip()
 
     final_reply = resp_text + proposal_note
 

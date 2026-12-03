@@ -82,13 +82,13 @@ def generate_student_portal_html(html: str) -> str:
 
     # Neutralizar badge de Notas en el menú lateral y en las pestañas horizontales
     html = re.sub(
-        r'(<button class="nav-btn-notas" data-view="notas">.*?<span class="nav-label-text">Notas y Tests</span>\s*)<span class="nav-badge-pill[^"]*">[^<]*</span>',
-        r'\1<span class="nav-badge-pill badge-honey" id="sideNavGradesBadge">Mi Cuaderno</span>',
+        r'(<button class="nav-btn-notas" data-view="notas">.*?<span class="nav-label-text">Notas y Tests</span>\s*)<span class="nav-badge-pill[^"]*"[^>]*>[^<]*</span>',
+        r'\1<span class="nav-badge-pill badge-honey" id="sidebarNavGradesBadge">Mi Cuaderno</span>',
         html,
         flags=re.DOTALL
     )
     html = re.sub(
-        r'<button class="view-tab" data-view="notas" role="tab"[^>]*>Notas y Tests <span class="tab-badge">[^<]*</span></button>',
+        r'<button class="view-tab" data-view="notas" role="tab"[^>]*>Notas y Tests <span class="tab-badge"[^>]*>[^<]*</span></button>',
         '<button class="view-tab" data-view="notas" role="tab" aria-selected="false">Notas y Tests <span class="tab-badge" id="tabGradesBadge">0</span></button>',
         html
     )
@@ -107,7 +107,7 @@ def generate_student_portal_html(html: str) -> str:
             for ev in ev_objects:
                 if 'isPersonal:true' in ev or 'isPersonal: true' in ev:
                     continue
-                if 'ENTREGADA:' in ev or 'personal_calendar_sync' in ev or 'Pilates' in ev or 'Ortodix' in ev:
+                if 'ENTREGADA:' in ev or 'ENTREGADO' in ev or 'Calificación oficial:' in ev or 'Test online realizado:' in ev or 'Test online completado:' in ev or 'personal_calendar_sync' in ev or 'Pilates' in ev or 'Ortodix' in ev:
                     continue
                 # Limpiar notas y calificaciones fijas de los eventos del calendario
                 ev = re.sub(r"kind:\s*'Clase \+ (?:Pruebas|Nota|Test) \([^']*\)'", "kind:'Clase · Procura'", ev)
@@ -166,9 +166,9 @@ def generate_student_portal_html(html: str) -> str:
                 if f"key:'{k}'" in item_str or f'key:"{k}"' in item_str:
                     skip = True
                     break
-            if "key:'mail_nota_" in item_str or 'key:"mail_nota_' in item_str:
+            if any(p in item_str for p in ["key:'mail_nota_", 'key:"mail_nota_', "key:'mail_notas_", 'key:"mail_notas_', "key:'mail_acuse_", 'key:"mail_acuse_', "key:'mail_calificacion_", 'key:"mail_calificacion_']):
                 skip = True
-            if any(term in item_str for term in ['Nota:', 'Calificaciones oficiales', 'Resultados de las pruebas', 'Test online realizado', 'Calificación oficial', 'Acuse de recibo de entrega', 'Confirmación de recepción']):
+            if any(term in item_str for term in ['Nota:', 'Calificaciones oficiales', 'Resultados de las pruebas', 'Resultados oficiales', 'Test online realizado', 'Calificación oficial', 'Acuse de recibo', 'Confirmación de recepción']):
                 skip = True
             if not skip:
                 # Limpiar referencias a Drive en el meta
@@ -180,12 +180,12 @@ def generate_student_portal_html(html: str) -> str:
         
         # Actualizar badge en pestaña Correo y menú lateral
         html = re.sub(
-            r'<button class="view-tab" data-view="correo" role="tab"[^>]*>Correo <span class="tab-badge">\d+</span></button>',
-            f'<button class="view-tab" data-view="correo" role="tab" aria-selected="false">Correo <span class="tab-badge">{len(clean_msgs)}</span></button>',
+            r'<button class="view-tab" data-view="correo" role="tab"[^>]*>Correo <span class="tab-badge"[^>]*>\d+</span></button>',
+            f'<button class="view-tab" data-view="correo" role="tab" aria-selected="false">Correo <span class="tab-badge" id="tabMailBadge">{len(clean_msgs)}</span></button>',
             html
         )
         html = re.sub(
-            r'(<button class="nav-btn-correo" data-view="correo">.*?<span class="nav-badge-pill badge-peach">)\d+(</span>)',
+            r'(<button class="nav-btn-correo" data-view="correo">.*?<span class="nav-badge-pill badge-peach"[^>]*>)\d+(</span>)',
             rf'\g<1>{len(clean_msgs)}\2',
             html,
             flags=re.DOTALL

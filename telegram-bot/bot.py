@@ -344,8 +344,15 @@ def run_polling():
                             send_message(c_id, "⚠️ Ocurrió un error al procesar tu solicitud. Inténtalo de nuevo en unos instantes.")
             else:
                 desc = updates.get("description", "Respuesta no OK")
+                err_code = updates.get("error_code", 0)
                 print(f"[Polling] Error en getUpdates: {desc}", flush=True)
-                time.sleep(3)
+                if err_code == 409 or "Conflict" in str(desc):
+                    time.sleep(15)
+                elif err_code == 429:
+                    retry_after = updates.get("parameters", {}).get("retry_after", 10)
+                    time.sleep(max(5, int(retry_after)))
+                else:
+                    time.sleep(5)
         except KeyboardInterrupt:
             print("\n🛑 Bot detenido.", flush=True)
             break

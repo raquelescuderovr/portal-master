@@ -55,6 +55,11 @@ jobs:
           print('✅ Credenciales de entorno verificadas con éxito.', flush=True)
           "
 
+      - name: Configurar identidad Git para commits del bot
+        run: |
+          git config --global user.name "Master Portal Bot"
+          git config --global user.email "bot@users.noreply.github.com"
+
       - name: Ejecutar Bot de Telegram
         env:
           PYTHONUNBUFFERED: "1"

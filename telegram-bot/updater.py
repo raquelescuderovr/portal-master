@@ -620,10 +620,35 @@ def validate_js_syntax(html_content: str) -> bool:
         print(f"[Updater] Aviso al validar sintaxis JS: {e}")
     return True
 
+def sync_latest_repo() -> bool:
+    """Actualiza el repositorio local con origin/<branch> antes de modificar index.html."""
+    if not (PORTAL_DIR / ".git").exists():
+        return False
+    try:
+        subprocess.run(
+            ["git", "-C", str(PORTAL_DIR), "fetch", "origin", GITHUB_BRANCH],
+            capture_output=True, timeout=20, check=True
+        )
+        subprocess.run(
+            ["git", "-C", str(PORTAL_DIR), "pull", "--rebase", "--autostash", "origin", GITHUB_BRANCH],
+            capture_output=True, timeout=25, check=True
+        )
+        return True
+    except Exception as e:
+        print(f"[Updater] Aviso al sincronizar repo antes de escribir: {e}", flush=True)
+        return False
+
+
 def save_and_commit(new_content: str, commit_msg: str) -> bool:
     """Guarda los cambios localmente o a través de la API de GitHub tras validar la sintaxis JS."""
+    # Actualizar automáticamente la fecha de revisión visible en la portada
+    meses_abr = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+    now_dt = datetime.now()
+    rev_str = f"Revisión: {now_dt.day} {meses_abr[now_dt.month]} {now_dt.year}"
+    new_content = re.sub(r'<span>Revisión:[^<]*</span>', f'<span>{rev_str}</span>', new_content, count=1)
+
     if not validate_js_syntax(new_content):
-        print("[Updater] ABORTADO: El nuevo contenido de index.html contiene errores de sintaxis JS.")
+        print("[Updater] ABORTADO: El nuevo contenido de index.html contiene errores de sintaxis JS.", flush=True)
         return False
     # 1. Modo Local si el archivo existe
     if INDEX_HTML.exists():
@@ -637,14 +662,14 @@ def save_and_commit(new_content: str, commit_msg: str) -> bool:
                     subprocess.run([sys.executable, str(gen_script)], check=True)
                     subprocess.run(["git", "-C", str(PORTAL_DIR), "add", "portal-estudiantes.html", "estudiantes.html"], check=True)
                 except Exception as eg:
-                    print(f"[Updater] Aviso al regenerar portal-estudiantes.html: {eg}")
+                    print(f"[Updater] Aviso al regenerar portal-estudiantes.html: {eg}", flush=True)
 
             subprocess.run(["git", "-C", str(PORTAL_DIR), "add", "index.html"], check=True)
             subprocess.run(["git", "-C", str(PORTAL_DIR), "commit", "-m", commit_msg], check=True)
             subprocess.run(["git", "-C", str(PORTAL_DIR), "push", "origin", GITHUB_BRANCH], check=True)
             return True
         except Exception as e:
-            print(f"[Updater] Error en git local: {e}")
+            print(f"[Updater] Error en git local: {e}", flush=True)
             # Si falla git local (por ejemplo en la nube), intenta GitHub API
 
     # 2. Modo Nube (GitHub REST API)

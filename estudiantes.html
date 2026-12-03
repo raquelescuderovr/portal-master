@@ -5087,14 +5087,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </span>
       <span class="nav-label-text">Profesorado</span>
-      <span class="nav-badge-pill badge-plum">29</span>
+      <span class="nav-badge-pill badge-plum" id="sidebarNavTeachersBadge">32</span>
     </button>
     <button class="nav-btn-notas" data-view="notas">
       <span class="nav-icon-pill icon-honey">
         <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       </span>
       <span class="nav-label-text">Notas y Tests</span>
-      <span class="nav-badge-pill badge-honey highlight-pill" id="sidebarNavGradesBadge">Media: 9.54 ★</span>
+      <span class="nav-badge-pill badge-honey" id="sidebarNavGradesBadge">Mi Cuaderno</span>
     </button>
     <button class="nav-btn-entregas" data-view="entregas">
       <span class="nav-icon-pill icon-terra">
@@ -5115,7 +5115,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       </span>
       <span class="nav-label-text">Correo clasificado</span>
-      <span class="nav-badge-pill badge-peach">81</span>
+      <span class="nav-badge-pill badge-peach" id="sidebarNavMailBadge">86</span>
     </button>
     <button class="nav-btn-calendario" data-view="calendario">
       <span class="nav-icon-pill icon-lilac">
@@ -5321,7 +5321,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <div class="term-box-badge">1.er Cuatrimestre</div>
       <div class="term-box-period">1 oct 2026 — 31 ene 2027</div>
       <div class="term-box-footer">
-        <span>Revisión: 12 nov 2026</span>
+        <span>Revisión: 3 dic 2026</span>
         <span class="term-status-dot">● Al día</span>
       </div>
     </div>
@@ -5332,11 +5332,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <button class="view-tab active" data-view="inicio" role="tab" aria-selected="true">Portada</button>
     <button class="view-tab" data-view="calendario" role="tab" aria-selected="false">Calendario mensual 🗓️</button>
     <button class="view-tab" data-view="asignaturas" role="tab" aria-selected="false">Bloques y Asignaturas <span class="tab-badge">8</span></button>
-    <button class="view-tab" data-view="profesores" role="tab" aria-selected="false">Profesorado <span class="tab-badge">30</span></button>
-    <button class="view-tab" data-view="notas" role="tab" aria-selected="false">Notas y Tests <span class="tab-badge" id="tabGradesBadge">Media: 9.54 ★</span></button>
+    <button class="view-tab" data-view="profesores" role="tab" aria-selected="false">Profesorado <span class="tab-badge" id="tabTeachersBadge">32</span></button>
+    <button class="view-tab" data-view="notas" role="tab" aria-selected="false">Notas y Tests <span class="tab-badge" id="tabGradesBadge">0</span></button>
     <button class="view-tab" data-view="entregas" role="tab" aria-selected="false">Próximas entregas <span class="tab-badge" id="tabDeliveriesBadge" style="background:var(--terracotta);color:#ffffff;font-weight:800">Entregas</span></button>
     <button class="view-tab" data-view="materiales" role="tab" aria-selected="false">Materiales y Normativa <span class="tab-badge">13</span></button>
-    <button class="view-tab" data-view="correo" role="tab" aria-selected="false">Correo <span class="tab-badge">81</span></button>
+    <button class="view-tab" data-view="correo" role="tab" aria-selected="false">Correo <span class="tab-badge" id="tabMailBadge">86</span></button>
   </div>
 
   <!-- 1. PORTADA PRINCIPAL: 1º DÍA, 2º CLASES EN ACTIVO HOY, 3º ENTREGAS PENDIENTES -->
@@ -5513,9 +5513,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <button class="stat-card highlight-average" data-grade-filter="mail" title="Ver la media global del máster en notas finales">
         <div>
           <span class="stat-kicker">Media global del Máster</span>
-          <span class="stat-title" id="statAverageTitle">Media de 9.54 ★ sobre 11 notas finales de profesores</span>
+          <span class="stat-title" id="statAverageTitle">Media de 9.46 ★ sobre 14 notas finales de profesores</span>
         </div>
-        <span class="stat-val-pill" id="statAverageVal">Media: 9.54 ★</span>
+        <span class="stat-val-pill" id="statAverageVal">Media: 9.46 ★</span>
       </button>
       <button class="stat-card" data-grade-filter="teachers" title="Ver expedientes agrupados por profesor">
         <div>
@@ -6031,44 +6031,31 @@ const events={ '2026-10-01':[
  '2026-10-27':[
    {start:'12:00',end:'',name:'✓ Entrega enviada: Caso práctico Turno de Oficio y RCP (José Luis Delgado)',teacher:'José Luis Delgado Domínguez',detailKey:'entrega_delgado',kind:'Entrega enviada ✓'},
    {start:'16:30',end:'18:30',name:'Intervención de procuradores: MASC / mediación',teacher:'Rita Goimil Martínez',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|0',mailKey:'mail_rita_goimil_27oct',place:'Colegio de Abogados (A Coruña)',kind:'Clase + Nota oficial (10/10 ★)'},
-   {start:'18:30',end:'',name:'🏆 Calificación oficial: 10 / 10 · Rita Goimil (Test 4/4 + Trabajos 6/6)',teacher:'Rita Goimil Martínez',detailKey:'mail_rita_goimil_27oct',kind:'Nota oficial (10/10 ★)'},
    {start:'17:00',end:'',name:'✓ Entrega enviada: Caso práctico MASC Demanda de divorcio (Mª Luisa Moure)',teacher:'María Luisa Moure Sagasti',detailKey:'entrega_moure_masc_divorcio',kind:'Entrega enviada ✓'},
    {start:'18:45',end:'20:45',name:'Mediación en la abogacía',teacher:'Rosa González',subject:'Técnicas instrumentales · Abogacía',subjectRef:'Abogacía|Técnicas instrumentales|5',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2026-10-28':[
    {start:'16:30',end:'18:30',name:'Gestiones profesionales de los procuradores',teacher:'María P. Carnota García',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|1',place:'Colegio de Abogados (A Coruña)',kind:'Clase'},
-   {start:'17:51',end:'',name:'📝 Test online realizado: Testmoz María Carnota (10/10 aciertos · 100%)',teacher:'María P. Carnota García',detailKey:'test_28oct_carnota',kind:'Test online ✓'},
    {start:'18:45',end:'20:45',name:'Marketing de la abogacía',teacher:'Jaime Martul',subject:'Técnicas instrumentales · Abogacía',subjectRef:'Abogacía|Técnicas instrumentales|6',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2026-10-29':[
    {start:'16:30',end:'18:30',name:'Procesos civiles declarativos / Procura',teacher:'Susana Díaz Gallego',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|2',place:'Colegio de Abogados (A Coruña)',kind:'Clase'},
-   {start:'18:29',end:'',name:'📝 Test online realizado: Testmoz Susana Díaz - Sesión 2 (10/10 aciertos · 100% ★)',teacher:'Susana Díaz Gallego',detailKey:'test_30oct_susana',kind:'Test online ✓'},
-   {start:'20:08',end:'',name:'✓ ENTREGADO EN CPROC: Casos prácticos día 30_10_2026 · Proceso Cautelar (D.ª Susana Díaz)',teacher:'Susana Díaz Gallego',subject:'Procura · Técnicas Instrumentales (CPROC)',detailKey:'entrega_susana_diaz_casos_30oct',place:'Plataforma CPROC (MUAP → Entrega de Tareas)',kind:'Entrega completada ✓',isWarning:false},
-   {start:'18:45',end:'20:45',name:'Escritura y técnicas documentales',teacher:'Javier García y Santiago Varela',subject:'Técnicas instrumentales · Abogacía',subjectRef:'Abogacía|Técnicas instrumentales|7',place:'Colegio de Abogados (A Coruña)',kind:'Clase'},
-   {start:'23:59',end:'',name:'✓ ENTREGADO: Caso práctico Delgado (Parte A y Parte B) · Enviado 27 oct',teacher:'José Luis Delgado Domínguez',subject:'Abogacía · Responsabilidad profesional',detailKey:'entrega_delgado',place:'secretariatecnico@icacor.org / Sede colegial ICACOR',kind:'Entrega completada ✓',isWarning:false}
+   {start:'18:45',end:'20:45',name:'Escritura y técnicas documentales',teacher:'Javier García y Santiago Varela',subject:'Técnicas instrumentales · Abogacía',subjectRef:'Abogacía|Técnicas instrumentales|7',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2026-10-30':[
    {start:'16:30',end:'18:30',name:'Procesos civiles declarativos / Procura',teacher:'Susana Díaz Gallego',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|2',place:'Colegio de Abogados (A Coruña)',kind:'Clase'},
-   {start:'17:20',end:'',name:'✓ ENTREGADO EN CPROC: Redacción escritos de subsanación 29/10/2026 (D.ª Susana Díaz)',teacher:'Susana Díaz Gallego',subject:'Procura · Técnicas Instrumentales (CPROC)',detailKey:'entrega_susana_diaz_subsanacion',place:'Plataforma CPROC (MUAP → Entrega de Tareas)',kind:'Entrega completada ✓',isWarning:false},
-   {start:'18:29',end:'',name:'📝 Test online realizado: Testmoz Susana Díaz - Sesión 2 (10/10 aciertos · 100% ★)',teacher:'Susana Díaz Gallego',detailKey:'test_30oct_susana',kind:'Test online ✓'},
-   {start:'20:08',end:'',name:'✓ ENTREGADO EN CPROC: Casos prácticos día 30_10_2026 · Proceso Cautelar (D.ª Susana Díaz)',teacher:'Susana Díaz Gallego',subject:'Procura · Técnicas Instrumentales (CPROC)',detailKey:'entrega_susana_diaz_casos_30oct',place:'Plataforma CPROC (MUAP → Entrega de Tareas)',kind:'Entrega completada ✓',isWarning:false},
    {start:'18:45',end:'20:45',name:'Escritura y técnicas documentales',teacher:'Javier García y Santiago Varela',subject:'Técnicas instrumentales · Abogacía',subjectRef:'Abogacía|Técnicas instrumentales|7',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2026-11-02':[
    {start:'16:30',end:'18:30',name:'Recursos, ejecución y costas / Procura',teacher:'María P. Carnota García',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|3',place:'Colegio de Abogados (A Coruña)',kind:'Clase'},
-   {start:'17:47',end:'',name:'📝 Test online completado: Testmoz María Carnota (10/10 aciertos · 100% ★)',teacher:'María P. Carnota García',subject:'Procura · Recursos procesales, ejecución, costas y nulidad',detailKey:'test_2nov_carnota',place:'Plataforma Testmoz CPROC',kind:'Test superado ★',isWarning:false},
    {start:'18:45',end:'20:45',name:'Escritura y técnicas documentales',teacher:'Javier García y Santiago Varela',subject:'Técnicas instrumentales · Abogacía',subjectRef:'Abogacía|Técnicas instrumentales|7',place:'Colegio de Abogados (A Coruña)',kind:'Clase'},
-   {start:'23:59',end:'',name:'✓ ENTREGADO CON ANTELACIÓN: Casos prácticos día 30_10_2026 (entregada el 30 oct a las 20:08 h en CPROC)',teacher:'Susana Díaz Gallego',subject:'Procura · Técnicas Instrumentales (CPROC)',detailKey:'entrega_susana_diaz_casos_30oct',place:'Plataforma CPROC',kind:'Entrega completada ✓',isWarning:false},
-   {start:'23:59',end:'',name:'✓ ENTREGADO (30 oct): Redacción escritos de subsanación 29/10/2026 (D.ª Susana Díaz Gallego)',teacher:'Susana Díaz Gallego',subject:'Procura · Técnicas Instrumentales (CPROC)',detailKey:'entrega_susana_diaz_subsanacion',place:'Plataforma CPROC (MUAP → Tareas)',kind:'Entrega completada ✓',isWarning:false},
    {start:'23:59',end:'',name:'⏳ PLAZO ENTREGA: Resúmenes y Ponencias DATAfórum 2026 (D.ª Digna Braña)',teacher:'Digna Braña Iglesias',subject:'Actividades complementarias · DATAfórum',detailKey:'entrega_dataforum_resumenes',place:'branaabogada@icacor.es',kind:'Entrega práctica (Límite)',isWarning:true}
   ],
  '2026-11-03':[
    {start:'16:30',end:'18:30',name:'Escritura forense de la Procura',teacher:'Patricia González Figueroa',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|4',mailKey:'test_3nov_patricia',place:'Colegio de Abogados (A Coruña)',kind:'Clase · Procura'},
-   {start:'17:16',end:'',name:'📝 Test online realizado: Testmoz Patricia González (8/10 aciertos · 80% · Notable alto)',teacher:'Patricia González Figueroa',detailKey:'test_3nov_patricia',kind:'Test online ✓'},
    {start:'18:45',end:'20:45',name:'Previsión social de la abogacía',teacher:'Pilar Cortizo',subject:'Técnicas instrumentales · Abogacía',subjectRef:'Abogacía|Técnicas instrumentales|8',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2026-11-04':[
-   {start:'16:26',end:'',name:'✓ ENTREGADO EN CPROC: Caso Práctico Evaluable 3_11_2026 (D.ª Patricia González)',teacher:'Patricia González Figueroa',subject:'Procura · Deontología y Técnicas Transversales (CPROC)',detailKey:'entrega_patricia_caso_evaluable_3nov',place:'Plataforma CPROC (MUAP → Tareas)',kind:'Entrega completada ✓',isWarning:false},
    {start:'16:30',end:'20:45',name:'Propiedad intelectual y protección de datos',teacher:'Lucía Silvoso',subject:'Sustantivo civil / Mercantil · Abogacía',subjectRef:'Abogacía|Sustantivo civil|0',mailKey:'mail_seminario_rgpd_30oct',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2026-11-05':[
@@ -6076,8 +6063,7 @@ const events={ '2026-10-01':[
   ],
  '2026-11-06':[
    {start:'11:00',end:'13:56',name:'✓ ENTREGADA Y CONFIRMADA: Demanda Civil · Escritura Forense (D. Javier García Fernández)',teacher:'Javier García y Santiago Varela',subject:'Abogacía · Escritura y técnicas documentales (Acuse de recibo: 13:56 h · javier.garcia@garrigues.com)',detailKey:'mail_caso_escritura_30oct',mailKey:'mail_acuse_demanda_civil_6nov',place:'Correo javier.garcia@garrigues.com (Garrigues)',kind:'Entrega confirmada ✓',isWarning:false},
-   {start:'16:30',end:'19:30',name:'Arrendamientos y precario (Sesión 2 · Encargo de entrega de test por correo antes del lunes)',teacher:'Chony Jiménez',subject:'Sustantivo civil · Abogacía',subjectRef:'Abogacía|Sustantivo civil|1',mailKey:'mail_arrendamientos_urbanos_5nov',place:'Colegio de Abogados (A Coruña)',kind:'Clase · Abogacía'},
-   {start:'23:59',end:'',name:'✓ ENTREGADO CON ANTELACIÓN (4 nov): Caso Práctico Evaluable 3_11_2026 (D.ª Patricia González)',teacher:'Patricia González Figueroa',subject:'Procura · Deontología y Técnicas Transversales (CPROC)',detailKey:'entrega_patricia_caso_evaluable_3nov',place:'Plataforma CPROC (Plazo oficial: 6 nov)',kind:'Entrega completada ✓',isWarning:false}
+   {start:'16:30',end:'19:30',name:'Arrendamientos y precario (Sesión 2 · Encargo de entrega de test por correo antes del lunes)',teacher:'Chony Jiménez',subject:'Sustantivo civil · Abogacía',subjectRef:'Abogacía|Sustantivo civil|1',mailKey:'mail_arrendamientos_urbanos_5nov',place:'Colegio de Abogados (A Coruña)',kind:'Clase · Abogacía'}
   ],
  '2026-11-08':[
    {start:'13:32',end:'',name:'📨 EN ENVÍO PROGRAMADO: Test de Arrendamientos Urbanos (D.ª Chony Jiménez)',teacher:'Chony Jiménez',subject:'Programado por correo a chonyjimenezdellano@yahoo.es (ampliado posteriormente con el Test de Propiedad Horizontal)',detailKey:'entrega_chony_test_arrendamientos_9nov',mailKey:'mail_arrendamientos_urbanos_5nov',place:'Correo Exchange',kind:'Envío programado 📨',isWarning:false}
@@ -6112,23 +6098,18 @@ const events={ '2026-10-01':[
    {start:'16:30',end:'18:30',name:'Terminación del proceso',teacher:'Fernando Lousada',subject:'Procesal civil · Abogacía',subjectRef:'Abogacía|Procesal civil|4',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2026-11-19':[
-   {start:'16:30',end:'19:00',name:'Proceso de ejecución / Procura',teacher:'Juan Lage Fdez-Cervera',subject:'Actuación procesal · Procura (Cambio de cronograma: antes 20 nov · Mañana: 09:30–12:00 / Tarde: 16:30–19:00)',subjectRef:'Procura|Actuación procesal|5',mailKey:'test_19nov_lage',place:'Colegio de Abogados (A Coruña)',kind:'Clase · Procura'},
-   {start:'18:51',end:'',name:'📝 Test online realizado: Testmoz Juan Lage (9/10 aciertos · 90% · Sobresaliente)',teacher:'Juan Lage Fdez-Cervera',detailKey:'test_19nov_lage',kind:'Test online ✓'}
+   {start:'16:30',end:'19:00',name:'Proceso de ejecución / Procura',teacher:'Juan Lage Fdez-Cervera',subject:'Actuación procesal · Procura (Cambio de cronograma: antes 20 nov · Mañana: 09:30–12:00 / Tarde: 16:30–19:00)',subjectRef:'Procura|Actuación procesal|5',mailKey:'mail_notas_lage_19nov_3dic',place:'Colegio de Abogados (A Coruña)',kind:'Clase + Nota oficial (9/10 ★)'}
   ],
  '2026-11-20':[
-   {start:'16:30',end:'19:00',name:'Recursos civiles (Práctica Procesal Civil · Sesión 5)',teacher:'Fernando Lousada',subject:'Procesal civil · Abogacía (Cambio de cronograma: antes 19 nov · Mañana: 09:30–12:00 / Tarde: 16:30–19:00)',subjectRef:'Abogacía|Procesal civil|5',mailKey:'mail_cambios_cronograma_2nov',place:'Colegio de Abogados (A Coruña)',kind:'Clase · Abogacía'}
+   {start:'16:30',end:'19:00',name:'Recursos civiles (Práctica Procesal Civil · Sesión 5)',teacher:'Fernando Lousada',subject:'Procesal civil · Abogacía (Cambio de cronograma: antes 19 nov · Mañana: 09:30–12:00 / Tarde: 16:30–19:00)',subjectRef:'Abogacía|Procesal civil|5',mailKey:'mail_soluciones_lousada_24nov',place:'Colegio de Abogados (A Coruña)',kind:'Clase · Abogacía'}
   ],
  '2026-11-23':[
-   {start:'16:30',end:'18:30',name:'Ejecución hipotecaria / Procura',teacher:'María P. Carnota García',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|6',mailKey:'test_23nov_carnota',place:'Colegio de Abogados (A Coruña)',kind:'Clase · Procura'},
-   {start:'18:01',end:'',name:'📝 Test online realizado: Testmoz María Carnota (10/10 aciertos · 100% · Pleno ★)',teacher:'María P. Carnota García',detailKey:'test_23nov_carnota',kind:'Test superado ★'},
-   {start:'18:45',end:'20:45',name:'Ejecuciones no dinerarias / Procura',teacher:'Rita Goimil Martínez',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|6',mailKey:'test_23nov_goimil',place:'Colegio de Abogados (A Coruña)',kind:'Clase · Procura'},
-   {start:'20:47',end:'',name:'📝 Test online realizado: Testmoz Rita Goimil (10/10 aciertos · 100% · Pleno ★)',teacher:'Rita Goimil Martínez',detailKey:'test_23nov_goimil',kind:'Test superado ★'}
+   {start:'16:30',end:'18:30',name:'Ejecución hipotecaria / Procura',teacher:'María P. Carnota García',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|6',mailKey:'mail_notas_carnota_sesion3_2dic',place:'Colegio de Abogados (A Coruña)',kind:'Clase + Nota oficial (10/10 ★)'},
+   {start:'18:45',end:'20:45',name:'Ejecuciones no dinerarias / Procura',teacher:'Rita Goimil Martínez',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|6',mailKey:'test_23nov_goimil',place:'Colegio de Abogados (A Coruña)',kind:'Clase · Procura'}
   ],
  '2026-11-24':[
    {start:'20:45',end:'',name:'✓ Casos Prácticos 1, 2 y 3 hechos en clase (D.ª Rita Goimil · Práctica Procesal Civil)',teacher:'Rita Goimil Martínez',subject:'Procura · Práctica Procesal Civil',subjectRef:'Procura|Actuación procesal|6',detailKey:'entrega_goimil_caso1_no_dineraria',place:'Colegio de Abogados (A Coruña)',kind:'Prácticas en clase ✓',isWarning:false},
-   {start:'16:30',end:'18:30',name:'Gestión económica del proceso / Procura',teacher:'Elena de Miranda Osset',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|7',mailKey:'test_24nov_miranda',place:'Colegio de Abogados (A Coruña)',kind:'Clase · Procura'},
-   {start:'18:15',end:'',name:'📝 Test online realizado: Testmoz Elena Miranda (10/10 aciertos · 100% · Pleno ★)',teacher:'Elena de Miranda Osset',detailKey:'test_24nov_miranda',kind:'Test superado ★'},
-   {start:'21:04',end:'',name:'✓ ENTREGADO EN CPROC: Caso Práctico Gestión económica del proceso (D.ª Elena Miranda · Vídeo comprobante)',teacher:'Elena de Miranda Osset',subject:'Procura · Práctica Procesal Civil (CPROC)',detailKey:'entrega_miranda_caso_gestion_economica',place:'Plataforma CPROC (MUAP → Tareas)',kind:'Entrega completada ✓',isWarning:false}
+   {start:'16:30',end:'18:30',name:'Gestión económica del proceso / Procura',teacher:'Elena de Miranda Osset',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|7',mailKey:'mail_notas_miranda_24nov_3dic',place:'Colegio de Abogados (A Coruña)',kind:'Clase + Nota oficial (8.5/10)'}
   ],
  '2026-11-25':[
    {start:'16:30',end:'20:45',name:'Ejecución procesal civil',teacher:'María de Álvaro',subject:'Procesal civil · Abogacía',subjectRef:'Abogacía|Procesal civil|6',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
@@ -6140,54 +6121,53 @@ const events={ '2026-10-01':[
    {start:'18:45',end:'20:45',name:'Remuneración, reclamación y fiscalidad / Procura',teacher:'Juan Lage Fdez-Cervera',subject:'Actuación procesal · Procura',subjectRef:'Procura|Actuación procesal|8',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2026-11-30':[
-   {start:'Aviso',end:'',name:'🚫 SUSPENDIDO: Juicios simulados (Sesión 2 · Pendiente de nueva fecha)',teacher:'Luis Merino',subject:'Práctica procesal · Suspendido por Administración hasta nueva fecha que se notificará',subjectRef:'Abogacía|Procesal civil|7',mailKey:'mail_cambios_cronograma_2nov',place:'Juzgado de Primera Instancia n.º 4 (A Coruña)',kind:'Suspendido · Nueva fecha pdte.',isWarning:true,isSuspended:true},
-   {start:'23:59',end:'',name:'✓ ENTREGADO CON ANTELACIÓN (6 nov): Caso práctico Demanda Civil · Escritura Forense y Técnicas Documentales',teacher:'Javier García y Santiago Varela',subject:'Abogacía · Técnicas instrumentales / Escritura forense (Acuse de recibo de D. Javier García el 6 nov a las 13:56 h)',detailKey:'mail_caso_escritura_30oct',place:'javier.garcia@garrigues.com (Plazo oficial: 30 nov)',kind:'Entrega completada ✓',isWarning:false}
+   {start:'Aviso',end:'',name:'🚫 SUSPENDIDO: Juicios simulados (Sesión 2 · Pendiente de nueva fecha)',teacher:'Luis Merino',subject:'Práctica procesal · Suspendido por Administración hasta nueva fecha que se notificará',subjectRef:'Abogacía|Procesal civil|7',mailKey:'mail_cambios_cronograma_2nov',place:'Juzgado de Primera Instancia n.º 4 (A Coruña)',kind:'Suspendido · Nueva fecha pdte.',isWarning:true,isSuspended:true}
   ],
  '2026-12-01':[
-   {start:'16:30',end:'18:30',name:'Contrato de trabajo',subject:'Derecho laboral · Abogacía (¡Cambio de sede a Facultad!)',place:'Facultad de Derecho',kind:'Clase · Facultad'},
-   {start:'18:45',end:'20:45',name:'Tiempo de trabajo',subject:'Derecho laboral · Abogacía (¡Cambio de sede a Facultad!)',place:'Facultad de Derecho',kind:'Clase · Facultad'}
+   {start:'16:30',end:'18:30',name:'Contrato de trabajo',subject:'Derecho laboral · Abogacía (Aula Máster · Facultad de Derecho)',subjectRef:'Abogacía|Derecho laboral|0',mailKey:'mail_sede_laboral_1a3dic_30nov',place:'Aula Máster · Facultad de Derecho (UDC)',kind:'Clase · Facultad'},
+   {start:'18:45',end:'20:45',name:'Tiempo de trabajo',subject:'Derecho laboral · Abogacía (Aula Máster · Facultad de Derecho)',subjectRef:'Abogacía|Derecho laboral|0',mailKey:'mail_sede_laboral_1a3dic_30nov',place:'Aula Máster · Facultad de Derecho (UDC)',kind:'Clase · Facultad'}
   ],
  '2026-12-02':[
-   {start:'16:30',end:'18:30',name:'Clasificación profesional',subject:'Derecho laboral · Abogacía',place:'Facultad de Derecho',kind:'Clase · Facultad'},
-   {start:'19:45',end:'20:45',name:'Modificación del contrato',subject:'Derecho laboral · Abogacía',place:'Facultad de Derecho',kind:'Clase · Facultad'}
+   {start:'16:30',end:'18:30',name:'Clasificación profesional',subject:'Derecho laboral · Abogacía (Aula Máster · Facultad de Derecho)',subjectRef:'Abogacía|Derecho laboral|1',mailKey:'mail_sede_laboral_1a3dic_30nov',place:'Aula Máster · Facultad de Derecho (UDC)',kind:'Clase · Facultad'},
+   {start:'19:45',end:'20:45',name:'Modificación del contrato',subject:'Derecho laboral · Abogacía (Aula Máster · Facultad de Derecho)',subjectRef:'Abogacía|Derecho laboral|1',mailKey:'mail_sede_laboral_1a3dic_30nov',place:'Aula Máster · Facultad de Derecho (UDC)',kind:'Clase · Facultad'}
   ],
  '2026-12-03':[
-   {start:'16:30',end:'18:30',name:'Modificación del contrato',subject:'Derecho laboral · Abogacía',place:'Facultad de Derecho',kind:'Clase · Facultad'},
-   {start:'19:45',end:'20:45',name:'Contratas, subcontratas y cesión ilegal',subject:'Derecho laboral · Abogacía',place:'Facultad de Derecho',kind:'Clase · Facultad'}
+   {start:'16:30',end:'18:30',name:'Modificación del contrato',subject:'Derecho laboral · Abogacía (Aula Máster · Facultad de Derecho)',subjectRef:'Abogacía|Derecho laboral|1',mailKey:'mail_sede_laboral_1a3dic_30nov',place:'Aula Máster · Facultad de Derecho (UDC)',kind:'Clase · Facultad'},
+   {start:'19:45',end:'20:45',name:'Contratas, subcontratas y cesión ilegal',subject:'Derecho laboral · Abogacía (Aula Máster · Facultad de Derecho)',subjectRef:'Abogacía|Derecho laboral|2',mailKey:'mail_sede_laboral_1a3dic_30nov',place:'Aula Máster · Facultad de Derecho (UDC)',kind:'Clase · Facultad'}
   ],
  '2026-12-04':[
-   {start:'16:30',end:'18:00',name:'Poder disciplinario: faltas y sanciones',subject:'Derecho laboral · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'20:45',name:'Poder disciplinario y suspensión del contrato (4 horas unificadas · Miguel Orantes)',teacher:'Miguel Orantes',subject:'Derecho laboral · Abogacía (Cambio cronograma 2 dic: se unifican aquí las horas del lunes 7 · 4 horas en Aula Máster ICACOR)',subjectRef:'Abogacía|Derecho laboral|3',mailKey:'mail_cronograma_dic_2dic',place:'Aula Máster ICACOR (Colegio de Abogados)',kind:'Clase · 4h unificadas'}
   ],
  '2026-12-07':[
-   {start:'16:30',end:'18:00',name:'Suspensión del contrato',subject:'Derecho laboral · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'Aviso',end:'',name:'🚫 SIN CLASE: Horas unificadas en el viernes 4 de diciembre',subject:'Derecho laboral · Abogacía (Correo oficial ICACOR 2 dic: «DÍA 7- NO HAY CLASE, SE UNIFICAN LAS HORAS EN EL VIERNES 4»)',subjectRef:'Abogacía|Derecho laboral|3',mailKey:'mail_cronograma_dic_2dic',place:'No lectivo (unificado al 4 dic)',kind:'Sin clase · Cambio 2 dic',isWarning:true,isSuspended:true}
   ],
  '2026-12-09':[
-   {start:'16:30',end:'20:45',name:'Extinción del contrato y despidos',subject:'Derecho laboral · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:30',name:'Extinción del contrato y despidos (3 h · Blanca Fernández-Chao)',teacher:'Blanca Fernández-Chao',subject:'Derecho laboral · Abogacía (Modificación cronograma 2 dic: 3 horas Blanca Fernández-Chao)',subjectRef:'Abogacía|Derecho laboral|4',mailKey:'mail_cronograma_dic_2dic',place:'Aula Máster ICACOR (Colegio de Abogados)',kind:'Clase · 3h'}
   ],
  '2026-12-10':[
-   {start:'16:30',end:'20:45',name:'Extinción del contrato y despidos',subject:'Derecho laboral · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:30',name:'Extinción del contrato y despidos (1,5 h Miguel Orantes · 1,5 h Anabel Fernández López)',teacher:'Miguel Orantes y Anabel Fernández López',subject:'Derecho laboral · Abogacía (Modificación cronograma 2 dic: 1,5 h Miguel Orantes y 1,5 h Anabel Fernández López)',subjectRef:'Abogacía|Derecho laboral|4',mailKey:'mail_cronograma_dic_2dic',place:'Aula Máster ICACOR (Colegio de Abogados)',kind:'Clase · 3h'}
   ],
  '2026-12-11':[
-   {start:'16:30',end:'17:30',name:'Extinción del contrato y despidos',subject:'Derecho laboral · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'},
-   {start:'17:30',end:'19:00',name:'Negociación colectiva, sindicatos y huelga',subject:'Derecho laboral · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:30',name:'Despidos y negociación colectiva (1,5 h Anabel Fernández López · 1,5 h María Luisa Tato)',teacher:'Anabel Fernández López y María Luisa Tato',subject:'Derecho laboral · Abogacía (Modificación cronograma 2 dic: 1,5 h Anabel Fernández López y 1,5 h María Luisa Tato)',subjectRef:'Abogacía|Derecho laboral|5',mailKey:'mail_cronograma_dic_2dic',place:'Aula Máster ICACOR (Colegio de Abogados)',kind:'Clase · 3h'}
   ],
  '2026-12-14':[
-   {start:'18:30',end:'20:30',name:'Seguridad Social',subject:'Derecho laboral · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:30',name:'Seguridad Social (3 h · Anabel Fernández López)',teacher:'Anabel Fernández López',subject:'Derecho laboral · Abogacía (Modificación cronograma 2 dic: Anabel Fernández López 3 horas)',subjectRef:'Abogacía|Derecho laboral|6',mailKey:'mail_cronograma_dic_2dic',place:'Aula Máster ICACOR (Colegio de Abogados)',kind:'Clase · 3h'}
   ],
  '2026-12-15':[
-   {start:'16:30',end:'20:45',name:'Seguridad Social',subject:'Derecho laboral · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:30',name:'Seguridad Social (1,5 h Anabel Fernández López · 1,5 h Miguel Orantes)',teacher:'Anabel Fernández López y Miguel Orantes',subject:'Derecho laboral · Abogacía (Modificación cronograma 2 dic: mitad Anabel Fernández López 1,5 h y mitad Miguel Orantes 1,5 h)',subjectRef:'Abogacía|Derecho laboral|6',mailKey:'mail_cronograma_dic_2dic',place:'Aula Máster ICACOR (Colegio de Abogados)',kind:'Clase · 3h'}
   ],
  '2026-12-16':[
-   {start:'Todo el día',end:'',name:'Juicio simulado (Diciembre · Sesión 1)',subject:'Práctica procesal · Máster (Cambio de cronograma: se celebra los días 16 y 22 de diciembre)',mailKey:'mail_cambios_cronograma_2nov',place:'Juzgado de Primera Instancia n.º 4 / Sede judicial (A Coruña)',kind:'Juicio simulado'}
+   {start:'12:00',end:'13:30',name:'Charla-coloquio GADED y Asociación Érguete (Derecho Penal y reinserción)',teacher:'Decanato Facultade de Dereito / Borxa Colmenero',subject:'Actividad complementaria · Facultad de Derecho UDC (opcional)',mailKey:'mail_charla_erguete_2dic',place:'Salón de Grados · Facultad de Derecho (UDC)',kind:'Charla opcional'},
+   {start:'16:30',end:'',name:'Juicio simulado (Diciembre · Sesión 1 · Inicio 16:30 h)',teacher:'Luis Merino',subject:'Práctica procesal · Máster (Horario oficial ICACOR 1 dic: horario de tarde, inicio 16:30 h)',subjectRef:'Abogacía|Derecho laboral|7',mailKey:'mail_horarios_simulados_1dic',place:'Sala de Vistas de Instancia Nº 4 de A Coruña (Edif. de los Juzgados)',kind:'Juicio simulado'}
   ],
  '2026-12-17':[
-   {start:'16:30',end:'20:45',name:'Procedimiento laboral',subject:'Derecho laboral · Abogacía (Aula pendiente de indicar en cronograma)',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:30',name:'Procedimiento laboral (3 h · Beatriz Rama)',teacher:'Beatriz Rama',subject:'Derecho laboral · Abogacía (Modificación cronograma 2 dic: 3 horas Beatriz Rama)',subjectRef:'Abogacía|Derecho laboral|7',mailKey:'mail_cronograma_dic_2dic',place:'Aula Máster ICACOR (Colegio de Abogados)',kind:'Clase · 3h'}
   ],
  '2026-12-18':[
-   {start:'16:30',end:'18:00',name:'Protección por desempleo (Clase de Laboral)',subject:'Derecho laboral · Abogacía (Cambio de cronograma: trasladada del 16 al 18 de diciembre)',subjectRef:'Abogacía|Derecho laboral|6',mailKey:'mail_cambios_cronograma_2nov',place:'Colegio de Abogados (A Coruña)',kind:'Clase · Laboral'}
+   {start:'16:30',end:'19:30',name:'Protección por desempleo y Laboral (1,5 h María Luisa Tato · 1,5 h Anabel Fernández y Miguel Orantes)',teacher:'María Luisa Tato, Anabel Fernández López y Miguel Orantes',subject:'Derecho laboral · Abogacía (Modificación cronograma 2 dic: María Luisa Tato 1,5 h y Anabel Fernández y Miguel Orantes 1,5 h)',subjectRef:'Abogacía|Derecho laboral|6',mailKey:'mail_cronograma_dic_2dic',place:'Aula Máster ICACOR (Colegio de Abogados)',kind:'Clase · 3h'}
   ],
  '2026-12-22':[
-   {start:'Todo el día',end:'',name:'Juicio simulado (Diciembre · Sesión 2)',subject:'Práctica procesal · Máster (Celebración los días 16 y 22 de diciembre)',mailKey:'mail_cambios_cronograma_2nov',place:'Juzgado de Primera Instancia n.º 4 / Sede judicial (A Coruña)',kind:'Juicio simulado'}
+   {start:'16:30',end:'',name:'Juicio simulado (Diciembre · Sesión 2 · Inicio 16:30 h)',teacher:'Luis Merino',subject:'Práctica procesal · Máster (Horario oficial ICACOR 1 dic: horario de tarde, inicio 16:30 h)',subjectRef:'Abogacía|Derecho laboral|7',mailKey:'mail_horarios_simulados_1dic',place:'Sala de Vistas de Instancia Nº 4 de A Coruña (Edif. de los Juzgados)',kind:'Juicio simulado'}
   ],
  '2027-01-07':[
    {start:'16:30',end:'19:30',name:'Procedimiento Administrativo Común',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
@@ -6235,7 +6215,7 @@ const events={ '2026-10-01':[
    {start:'16:30',end:'20:15',name:'Ordenación del territorio, medio ambiente y urbanismo',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-28':[
-   {start:'Todo el día',end:'',name:'Juicio simulado (Hora no indicada en cronograma)',subject:'Práctica procesal · Máster',place:'Juzgado de Primera Instancia n.º 4 (A Coruña)',kind:'Juicio simulado'}
+   {start:'16:30',end:'',name:'Juicio simulado (Inicio 16:30 h · Horario de tarde)',teacher:'Luis Merino',subject:'Práctica procesal · Máster (Confirmado por ICACOR el 1 dic: todos los simulados comienzan a las 16:30 h)',mailKey:'mail_horarios_simulados_1dic',place:'Sala de Vistas de Instancia Nº 4 de A Coruña (Edif. de los Juzgados)',kind:'Juicio simulado'}
   ]
 };
 
@@ -6863,6 +6843,11 @@ const deliveries=[
 ];
 
 const messages=[
+ {date:'2 dic 2026 (17:38)',title:'Modificaciones en el Cronograma de diciembre (Día 7 SIN CLASE → unificado viernes 4 · Laboral)',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · Importancia alta · Cambios de docentes y fechas',key:'mail_cronograma_dic_2dic',teacher:'Administración MUAP',subjectRef:'Abogacía|Derecho laboral|3',emailSubject:'Modificaciones en el Cronograma en el mes de diciembre'},
+ {date:'2 dic 2026 (10:33)',title:'Charla-coloquio GADED y Asociación Érguete (16 dic · 12:00 h · Salón de Grados)',meta:'Decanato Facultade de Dereito · Mª Teresa Seoane Sande · UDC (Derecho Penal y reinserción)',key:'mail_charla_erguete_2dic',teacher:'Decanato Facultade de Dereito',subjectRef:'Abogacía|Deontología y responsabilidad|0',emailSubject:'16.12.2026 Salón de Grados. Charla-coloquio en colaboración con la Asociación Érguete'},
+ {date:'1 dic 2026 (17:20)',title:'Horarios Juicios Simulados: Sala de Vistas Instancia Nº 4 · Tarde (inicio 16:30 h)',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · Importancia alta',key:'mail_horarios_simulados_1dic',teacher:'Luis Merino',subjectRef:'Abogacía|Derecho laboral|7',emailSubject:'Horarios Juicios Simulados'},
+ {date:'30 nov 2026 (17:47)',title:'Importante: Clases de los días 1, 2 y 3 dic en Facultad de Derecho · Desde el 4 dic en ICACOR',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · Importancia alta · Cambio de aula',key:'mail_sede_laboral_1a3dic_30nov',teacher:'Administración MUAP',subjectRef:'Abogacía|Derecho laboral|0',emailSubject:'Importante. Clases de los días 1, 2, y 3 de diciembre'},
+ {date:'24 nov 2026 (12:41)',title:'Envío soluciones de casos prácticos y documentación (12 adjuntos) · Prof. Fernando Lousada',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · Patricia · 1 PDF + 11 PPTX (4 MB)',key:'mail_soluciones_lousada_24nov',teacher:'Fernando Lousada',subjectRef:'Abogacía|Procesal civil|5',emailSubject:'Envío soluciones casos y documentación. Prof. Fernando Lousada'},
  {date:'23 nov 2026 (17:24)',title:'Test aprovechamiento Iniciación y Organización despacho (Plazo: 27 nov · 23:59 h) · D. Daniel Garrido',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · Patricia',key:'mail_test_garrido_23nov',teacher:'Daniel Roberto Garrido Pazos',subjectRef:'Abogacía|Técnicas instrumentales|0',emailSubject:'TEST APROVECHAMIENTO MÓDULOS INICIACIACIÓN ACTIVIDAD PROFESIONAL Y ORGANIZACIÓN DESPACHO (MÁSTER ABOGACÍA)'},
  {date:'23 nov 2026 (08:37)',title:'Recordatorio: Charla Uría Menéndez (27 nov · 13:00 h · Salón de Grados)',meta:'Decanato Facultade de Dereito · Mª Teresa Seoane Sande · UDC',key:'mail_charla_uria_23nov',teacher:'Decanato Facultade de Dereito',subjectRef:'Abogacía|Deontología y responsabilidad|0',emailSubject:'Recordatorio Información sobre a Charla de Uria Menendez'},
  {date:'19 nov 2026 (18:48)',title:'Material didáctico para las clases del 19 nov · D. Juan Lage Fernández-Cervera',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · Patricia',key:'mail_material_lage_19nov',teacher:'Juan Lage Fdez-Cervera',subjectRef:'Procura|Actuación procesal|5',emailSubject:'Docente D. Juan Lage Fernández-Cervera [Procurador] - Material didáctico para las clases del jueves 19 de noviembre'},
@@ -6947,6 +6932,15 @@ const messages=[
 ];
 
 const mailSummaries={
+ mail_notas_lage_19nov_3dic:'NOTA OFICIAL: 9 / 10 ★ (Test 40%: 3.6 + Traballos escritos 60%: 5.4 · Sobresaliente). Calificación oficial de D. Juan Lage Fernández-Cervera remitida el 3 dic 2026 (10:21 h) para la sesión del 19/11/2026 de Práctica Procesal Civil (Actuación del procurador en el proceso de ejecución y ejecución dineraria).',
+ mail_notas_miranda_24nov_3dic:'NOTA OFICIAL: 8.5 / 10 (Test 40%: 4 + Traballos escritos 60%: 4.5 · Notable alto). Calificación oficial de D.ª Elena Miranda Osset remitida el 3 dic 2026 (08:38 h) para la sesión del 24/11/2026 de Práctica Procesal Civil (La gestión económica del procedimiento por los procuradores).',
+ mail_cronograma_dic_2dic:'CAMBIO IMPORTANTE CRONOGRAMA DICIEMBRE (ICACOR · 2 dic 17:38): DÍA 7 NO HAY CLASE (horas unificadas el viernes 4 dic: 4 h Miguel Orantes). Docentes de Laboral: 4 dic Miguel Orantes (4h); 9 dic Blanca Fernández-Chao (3h); 10 dic Miguel Orantes (1,5h) y Anabel Fernández López (1,5h); 11 dic Anabel Fernández López (1,5h) y María Luisa Tato (1,5h); 14 dic Anabel Fernández López (3h); 15 dic Anabel Fernández López (1,5h) y Miguel Orantes (1,5h); 17 dic Beatriz Rama (3h); 18 dic María Luisa Tato (1,5h) y Anabel Fernández y Miguel Orantes (1,5h).',
+ mail_notas_carnota_sesion3_2dic:'NOTA OFICIAL: 10 / 10 ★ (Test 40%: 4 + Traballos escritos 60%: 6 · Sobresaliente pleno · 3.er pleno consecutivo). Calificación oficial de D.ª María Pilar Carnota García remitida el 2 dic 2026 (10:33 h) para la sesión del 23/11/2026 de Práctica Procesal Civil (Ejecución hipotecaria y proceso concursal).',
+ mail_charla_erguete_2dic:'CHARLA-COLOQUIO GADED Y ASOCIACIÓN ÉRGUETE (16 dic · 12:00 h · Salón de Grados Facultad de Derecho): Actividad vinculada al Derecho Penal y reinserción social con dos abogados del departamento jurídico de Érguete, el profesor Borxa Colmenero y testimonio grabado de reinserción.',
+ mail_horarios_simulados_1dic:'HORARIOS OFICIALES JUICIOS SIMULADOS (ICACOR · 1 dic 17:20): Todos los Juicios Simulados se celebran en la Sala de Vistas de Instancia Nº 4 de A Coruña (Edificio de los Juzgados) en horario de tarde, con inicio a las 16:30 horas.',
+ mail_sede_laboral_1a3dic_30nov:'SEDE CLASES DERECHO LABORAL (ICACOR · 30 nov 17:47): Los días 1, 2 y 3 de diciembre las clases de laboral se imparten en el Aula Máster de la Facultad de Derecho. A partir del viernes 4 de diciembre continúan en el Aula Máster del ICACOR.',
+ mail_acuse_test_garrido_26nov:'ACUSE DE RECIBO OFICIAL (Patricia · ICACOR · 26 nov 10:04): Confirmación de recepción del Test de organización de despacho de Raquel Escudero e indicación de que el trabajo será remitido al profesor D. Daniel Garrido para su corrección.',
+ mail_soluciones_lousada_24nov:'SOLUCIONES CASOS PRÁCTICOS PROF. FERNANDO LOUSADA (ICACOR · 24 nov 12:41): Remisión de 12 archivos adjuntos (4 MB): 0000 MASC-F.Lousada.pdf y 11 presentaciones PPTX con las soluciones de todos los casos prácticos de Procesal Civil (Competencia, Diligencias, Alcoa, Divorcio internacional, Reconvención, DDFF, Romeo y Julieta, Monitorio, Okupas, Apelación).',
  test_24nov_miranda:'TEST ONLINE SOBRESALIENTE (10/10 ★): Cuestionario oficial en Testmoz de D.ª Elena de Miranda Osset completado el martes 24 de noviembre a las 18:15 h con 10 de 10 aciertos (100 % de puntuación · Sobresaliente pleno ★ sin ningún fallo). Obligación de justificar y detallar gastos (procesales, tributarias, Estatuto y Arancel), tratamiento tributario de suplidos fuera de base imponible de IVA (art. 78.Tres.3º LIVA), ausencia de tasa judicial en tercería de dominio por ser pretensión incidental en ejecución, devengo de cuota fija (modelo 696) en demanda ordinaria de persona jurídica, devolución del 60% de tasa por acuerdo procesal (modelo 695), deducción de provisión de fondos en factura con IVA-IRPF, no sujeción a tasas para Comunidades de Propietarios, exención subjetiva del Ministerio Fiscal, cuota de concurso necesario con bonificación telemática del 10% (540 €), y elementos clave en liquidación de ITP y AJD.',
  mail_895671:'Asignación de la docente Chony Jiménez (chonyjimenezdellano@yahoo.es) para las sesiones de Arrendamientos (5 y 6 nov) y Propiedad Horizontal (9 nov).',
  mail_arrendamientos_urbanos_5nov:'Envío por parte de la Administración del Máster (Patricia) de la documentación y trabajos para casa sobre Arrendamientos Urbanos para las clases del 5 y 6 de noviembre (16:30–19:30 h). Archivo adjunto comprimido: «Trabajos para casa y documentación arrendamientos urbanos (2).zip» (143 KB).',
@@ -7028,6 +7022,130 @@ const mailSummaries={
 };
 
 const details={
+ mail_notas_lage_19nov_3dic:{
+  kicker:'Calificación Oficial · Colegio de Procuradores de A Coruña',
+  title:'Resultados de las pruebas del 19/11/2026 · D. Juan Lage Fernández-Cervera (Nota: 9 / 10 ★)',
+  date:'Recibido: jueves, 3 dic 2026 (10:21 h) · Sesión evaluada: 19/11/2026',
+  teacher:'Juan Lage Fdez-Cervera',
+  subjectRef:'Procura|Actuación procesal|5',
+  body:'Comunicación oficial remitida por la secretaría del Colegio de Procuradores de A Coruña (Carmen · accesoabogaciaprocura@procuradores-coruna.com) en nombre de D. Juan Lage Fernández-Cervera:\n\n«Dª Raquel Escudero Valcárcel-Ríos · Estudiante MUAP (2026-2028)\nEstimada Estudiante:\nComo continuación de la clase celebrada el pasado día 19/11/2026 en la titulación "Máster Universitario en Abogacía y Procura" (UDC, Colegio de Abogados, Colegio de Procuradores de A Coruña), me complace remitirle las calificaciones que otorgué a las actividades evaluables que realizó en su momento.\n\nMATERIA: Práctica Procesal Civil\nCONTENIDOS: Actuación del procurador en el proceso de ejecución. Actuación en la ejecución dineraria.\n\n• I. TEST (40%): 3.6 / 4.00\n• II. TRABALLO/S ESCRITO/S (60%): 5.4 / 6.00\n• NOTA FINAL: 9 / 10 (Sobresaliente ★)\n\nObservación: En su momento, estas calificaciones serán ponderadas, por la coordinación del MUAP, con las que emitan los demás docentes, al objeto de calcular su calificación final en la materia de referencia.\nFdo.: Juan Lage Fernández-Cervera».',
+  source:'accesoabogaciaprocura@procuradores-coruna.com · Secretaría Colegio de Procuradores',
+  attachments:[
+   {name:'Ver calificación en Notas (9 / 10 ★)',detailKey:'grade_lage_19nov',kind:'Calificaciones'},
+   {name:'Ver test online realizado (9/10)',detailKey:'test_19nov_lage',kind:'Test Testmoz'},
+   {name:'Ficha de Juan Lage Fdez-Cervera',teacher:'Juan Lage Fdez-Cervera',kind:'Docente 👤'},
+   {name:'Abrir correo en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_notas_miranda_24nov_3dic:{
+  kicker:'Calificación Oficial · Colegio de Procuradores de A Coruña',
+  title:'Resultados de las pruebas del 24/11/2026 · D.ª Elena Miranda Osset (Nota: 8.5 / 10)',
+  date:'Recibido: jueves, 3 dic 2026 (08:38 h) · Sesión evaluada: 24/11/2026',
+  teacher:'Elena de Miranda Osset',
+  subjectRef:'Procura|Actuación procesal|7',
+  body:'Comunicación oficial remitida por la secretaría del Colegio de Procuradores de A Coruña (Carmen · accesoabogaciaprocura@procuradores-coruna.com) en nombre de D.ª Elena Miranda Osset:\n\n«Dª Raquel Escudero Valcárcel-Ríos · Estudiante MUAP (2026-2028)\nEstimada Estudiante:\nComo continuación de la clase celebrada el pasado día 24/11/2026 en la titulación "Máster Universitario en Abogacía y Procura" (UDC, Colegio de Abogados, Colegio de Procuradores de A Coruña), me complace remitirle las calificaciones que otorgué a las actividades evaluables que realizó en su momento.\n\nMATERIA: Práctica Procesal Civil\nCONTENIDOS: La gestión económica del procedimiento por los procuradores.\n\n• I. TEST (40%): 4 / 4.00 (100 % pleno)\n• II. TRABALLO/S ESCRITO/S (60%): 4.5 / 6.00\n• NOTA FINAL: 8.5 / 10 (Notable alto)\n\nObservación: En su momento, estas calificaciones serán ponderadas, por la coordinación del MUAP, con las que emitan los demás docentes, al objeto de calcular su calificación final en la materia de referencia.\nFdo.: Elena Miranda Osset».',
+  source:'accesoabogaciaprocura@procuradores-coruna.com · Secretaría Colegio de Procuradores',
+  attachments:[
+   {name:'Ver calificación en Notas (8.5 / 10)',detailKey:'grade_miranda_24nov',kind:'Calificaciones'},
+   {name:'Ver test online realizado (10/10)',detailKey:'test_24nov_miranda',kind:'Test Testmoz'},
+   {name:'Ver caso práctico entregado en CPROC',detailKey:'entrega_miranda_caso_gestion_economica',kind:'Entrega CPROC'},
+   {name:'Ficha de Elena de Miranda Osset',teacher:'Elena de Miranda Osset',kind:'Docente 👤'},
+   {name:'Abrir correo en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_cronograma_dic_2dic:{
+  kicker:'Aviso Oficial Urgente · Modificaciones Cronograma Diciembre',
+  title:'Modificaciones en el Cronograma en el mes de diciembre (Día 7 sin clase · Docentes de Laboral)',
+  date:'Recibido: miércoles, 2 dic 2026 (17:38 h) · Importancia alta',
+  teacher:'Administración MUAP',
+  subjectRef:'Abogacía|Derecho laboral|3',
+  body:'Comunicación oficial de Administración del Máster de la Abogacía (ICA Coruña · master.abogacia@icacor.org):\n\n«Estimados/as alumnos/as:\nOs remitimos modificaciones en el cronograma del mes de diciembre:\n\n• DÍA 7- NO HAY CLASE, SE UNIFICAN LAS HORAS EN EL VIERNES 4\n\nPOR NECESIDAD DE LOS DOCENTES Y SEÑALAMIENTOS JUDICIALES LAS CLASES DE LABORAL SERÁN IMPARTIDAS COMO SIGUE:\n• 4 de diciembre: 4 horas Miguel Orantes.\n• 9 de diciembre: 3 h Blanca Fernández-Chao.\n• 10 de diciembre: 1,5 h Miguel Orantes y 1,5 h Anabel Fernández López.\n• 11 de diciembre: hora y media Anabel Fernández López y hora y media María Luisa Tato.\n• 14 de diciembre: Anabel Fernández López 3 horas.\n• 15 de diciembre: mitad Anabel Fernández López 1,5 y mitad Miguel Orantes 1,5.\n• 17 de diciembre: 3 horas Beatriz Rama.\n• 18 de diciembre: María Luisa Tato 1,5 hora y Anabel Fernández y Miguel Orantes 1,5 horas.\n\nUn saludo, Máster de la Abogacía – ICA Coruña».',
+  source:'master.abogacia@icacor.org · Ilustre Colegio Provincial de Abogados de A Coruña',
+  attachments:[
+   {name:'Ver bloque de Derecho laboral',subjectRef:'Abogacía|Derecho laboral|3',kind:'Asignatura ↗'},
+   {name:'Abrir correo en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_notas_carnota_sesion3_2dic:{
+  kicker:'Calificación Oficial · Colegio de Procuradores de A Coruña',
+  title:'Resultados de las pruebas del 23/11/2026 · D.ª María Pilar Carnota García (Nota: 10 / 10 ★)',
+  date:'Recibido: miércoles, 2 dic 2026 (10:33 h) · Sesión evaluada: 23/11/2026',
+  teacher:'María P. Carnota García',
+  subjectRef:'Procura|Actuación procesal|6',
+  body:'Comunicación oficial remitida por la secretaría del Colegio de Procuradores de A Coruña (Carmen · accesoabogaciaprocura@procuradores-coruna.com) en nombre de D.ª María Pilar Carnota García:\n\n«Dª Raquel Escudero Valcárcel-Ríos · Estudiante MUAP (2026-2028)\nEstimada Estudiante:\nComo continuación de la clase celebrada el pasado día 23/11/2026 en la titulación "Máster Universitario en Abogacía y Procura" (UDC, Colegio de Abogados, Colegio de Procuradores de A Coruña), me complace remitirle las calificaciones que otorgué a las actividades evaluables que realizó en su momento.\n\nMATERIA: Práctica Procesal Civil\nCONTENIDOS: Actuación en los procesos de ejecución hipotecaria. Actuación del procurador en el proceso concursal.\n\n• I. TEST (40%): 4 / 4.00 (100 % pleno)\n• II. TRABALLO/S ESCRITO/S (60%): 6 / 6.00 (100 % pleno)\n• NOTA FINAL: 10 / 10 ★ (Sobresaliente pleno · 3.er pleno consecutivo con esta docente)\n\nObservación: En su momento, estas calificaciones serán ponderadas, por la coordinación del MUAP, con las que emitan los demás docentes, al objeto de calcular su calificación final en la materia de referencia.\nFdo.: María Pilar Carnota García».',
+  source:'accesoabogaciaprocura@procuradores-coruna.com · Secretaría Colegio de Procuradores',
+  attachments:[
+   {name:'Ver calificación en Notas (10 / 10 ★)',detailKey:'grade_carnota_sesion3_23nov',kind:'Calificaciones'},
+   {name:'Ver test online realizado (10/10)',detailKey:'test_23nov_carnota',kind:'Test Testmoz'},
+   {name:'Ficha de María P. Carnota García',teacher:'María P. Carnota García',kind:'Docente 👤'},
+   {name:'Abrir correo en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_charla_erguete_2dic:{
+  kicker:'Información Institucional · Facultad de Derecho UDC',
+  title:'16.12.2026 Salón de Grados · Charla-coloquio GADED y Asociación Érguete',
+  date:'Recibido: miércoles, 2 dic 2026 (10:33 h) · Fecha del acto: 16 dic 2026 (12:00 h)',
+  teacher:'Decanato Facultade de Dereito',
+  subjectRef:'Abogacía|Deontología y responsabilidad|0',
+  body:'Comunicación del Decanato de la Facultad de Derecho (Mª Teresa Seoane Sande · decanato.dereito@udc.gal):\n\nGADED organiza una charla-coloquio en colaboración con la Asociación Érguete (personas con problemas relacionados con el consumo de drogas) dentro de las actividades vinculadas al Derecho Penal y la solidaridad en Navidad.\n\n• Fecha y hora: miércoles 16 de diciembre de 2026 a las 12:00 h.\n• Lugar: Salón de Grados de la Facultad de Derecho (UDC).\n• Participantes: dos abogados del departamento jurídico de la Asociación Érguete, el profesor Borxa Colmenero y un testimonio grabado de un caso real de reinserción.',
+  source:'decanato.dereito@udc.gal · Decanato Facultade de Dereito UDC',
+  attachments:[
+   {name:'Abrir correo en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_horarios_simulados_1dic:{
+  kicker:'Aviso Oficial · Horarios Juicios Simulados',
+  title:'Horarios Juicios Simulados (Sala de Vistas Instancia Nº 4 · Inicio 16:30 h)',
+  date:'Recibido: martes, 1 dic 2026 (17:20 h) · Importancia alta',
+  teacher:'Luis Merino',
+  subjectRef:'Abogacía|Derecho laboral|7',
+  body:'Comunicación oficial de Administración del Máster de la Abogacía (ICA Coruña · master.abogacia@icacor.org):\n\n«Buenas tardes,\nHemos recibido consultas sobre los horarios de los juicios simulados, os recordamos que:\nLos Juicios Simulados se celebran en la Sala de Vistas de Instancia Nº 4 de A Coruña (Edif. De los Juzgados) y son todos en horario de tarde. El inicio es a las 16:30 horas.\nSaludos, Administración · Máster de la Abogacía – ICA Coruña».',
+  source:'master.abogacia@icacor.org · Ilustre Colegio Provincial de Abogados de A Coruña',
+  attachments:[
+   {name:'Ficha de D. Luis Merino (Simulados)',teacher:'Luis Merino',kind:'Docente 👤'},
+   {name:'Abrir correo en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_sede_laboral_1a3dic_30nov:{
+  kicker:'Aviso Oficial de Sede · Clases de Derecho Laboral',
+  title:'Importante: Clases de los días 1, 2 y 3 de diciembre en Aula Máster Facultad de Derecho',
+  date:'Recibido: lunes, 30 nov 2026 (17:47 h) · Importancia alta',
+  teacher:'Administración MUAP',
+  subjectRef:'Abogacía|Derecho laboral|0',
+  body:'Comunicación oficial de Administración del Máster de la Abogacía (ICA Coruña · master.abogacia@icacor.org):\n\n«Estimados/as alumnos/as:\nOs recordamos que los días 1, 2, y 3 de diciembre las clases de laboral se impartirán en el Aula Máster de la Facultad de Derecho.\nEl día 4, viernes, continuarán en el Aula máster ICACOR.\nGracias · Máster de la Abogacía – ICA Coruña».',
+  source:'master.abogacia@icacor.org · Ilustre Colegio Provincial de Abogados de A Coruña',
+  attachments:[
+   {name:'Ver bloque de Derecho laboral',subjectRef:'Abogacía|Derecho laboral|0',kind:'Asignatura ↗'},
+   {name:'Abrir correo en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_acuse_test_garrido_26nov:{
+  kicker:'Confirmación de Entrega · Administración MUAP',
+  title:'Acuse de recibo: Test de organización de despacho (Raquel Escudero)',
+  date:'Recibido: jueves, 26 nov 2026 (10:04 h)',
+  teacher:'Daniel Roberto Garrido Pazos',
+  subjectRef:'Abogacía|Técnicas instrumentales|0',
+  body:'Acuse de recibo oficial de Patricia (Administración · master.abogacia@icacor.org) tras remitir también copia a Administración el 25 nov:\n\n«Buenos días,\nAcuso recibo de tu correo y te informo de que el trabajo será remitido al profesor para su corrección.\nSaludos,\nPatricia · Administración».',
+  source:'master.abogacia@icacor.org · Patricia (Administración ICACOR)',
+  attachments:[
+   {name:'Ver entrega en el portal ✓',detailKey:'entrega_test_garrido_iniciacion_27nov',kind:'Entrega ✓'},
+   {name:'Ficha de Daniel Garrido Pazos',teacher:'Daniel Garrido Pazos',kind:'Docente 👤'},
+   {name:'Abrir correo en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_soluciones_lousada_24nov:{
+  kicker:'Documentación Docente · Soluciones de Casos Prácticos',
+  title:'Envío soluciones casos y documentación (12 adjuntos) · Prof. Fernando Lousada',
+  date:'Recibido: martes, 24 nov 2026 (12:41 h)',
+  teacher:'Fernando Lousada',
+  subjectRef:'Abogacía|Procesal civil|5',
+  body:'Remisión oficial de Patricia (Administración · master.abogacia@icacor.org) siguiendo instrucciones del Profesor D. Fernando Lousada con la solución de los casos prácticos y documentación del módulo (12 archivos adjuntos, 4 MB):\n\n• 0000 MASC-F.Lousada.pdf (154 KB)\n• Nov. 12 (1) Competencia y conciliación.pptx (387 KB)\n• Nov. 12 (2) Diligencias Preliminares.pptx (369 KB)\n• Nov. 12 (3) Medidas cautelares - Alcoa.pptx (74 KB)\n• Nov. 12 (4) Cuestiones Generales.pptx (388 KB)\n• Divorcio internacional.pptx (386 KB)\n• Nov. 13 (3) Reconvención.pptx (393 KB)\n• Nov. 17 (1) Romeo contra Julieta (1).pptx (391 KB)\n• Nov. 17 (3) Tutela de derechos fundamentales.pptx (388 KB)\n• Nov. 18 (1) Desalojo de okupas.pptx (372 KB)\n• Nov. 18 (2) Monitorio Comercial.pptx (385 KB)\n• Nov. 19 (2) Recurso de apelación.pptx (394 KB)',
+  source:'master.abogacia@icacor.org · Patricia (Administración ICACOR)',
+  attachments:[
+   {name:'Ficha de D. Fernando Lousada',teacher:'Fernando Lousada',kind:'Docente 👤'},
+   {name:'Abrir correo y descargar 12 adjuntos en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
  entrega_test_garrido_iniciacion_27nov:{
   isDelivery:true,
   kicker:'Test de Aprovechamiento ✓ Entregado · Abogacía · Iniciación y Organización de Despacho',
@@ -10361,12 +10479,13 @@ const courses=[
     teachers:['Juan Lage Fdez-Cervera'],
     grade:{score:'Evaluación continua',scoreLabel:'Evaluación del módulo',detail:'Ponderación oficial: 40% Cuestionario tipo test + 60% Trabajos y casos prácticos.',detailKey:'dossiers'},
     notes:[
+     {name:'Ver nota oficial (9 / 10 ★ · 3 dic)',detailKey:'mail_notas_lage_19nov_3dic',label:'Nota oficial ↗'},
      {name:'Ver test online resuelto (9/10 con análisis de fallo)',detailKey:'test_19nov_lage',label:'Test en portal ↗'},
      {name:'HTML original Testmoz (revisión oficial)',url:testHtmlLageLocalUrl,label:'HTML Testmoz ↗'},
      {name:'Apuntes y guía jurídica del test (.md)',url:testMdLageLocalUrl,label:'Apuntes .md ↗'},
      {name:'LEC: Ejecución forzosa y medidas cautelares (arts. 517 y ss. · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2000-323',label:'BOE oficial ↗'}
     ],
-    mails:['test_19nov_lage','mail_cambios_cronograma_2nov','materials']
+    mails:['mail_notas_lage_19nov_3dic','test_19nov_lage','mail_cambios_cronograma_2nov','materials']
    },
    {
     name:'Ejecución hipotecaria y ejecuciones no dinerarias',
@@ -10375,6 +10494,7 @@ const courses=[
     teachers:['María P. Carnota García','Rita Goimil Martínez'],
     grade:{score:'Evaluación continua',scoreLabel:'Evaluación del módulo',detail:'Ponderación oficial: 40% Cuestionario tipo test + 60% Trabajos y casos prácticos.',detailKey:'dossiers'},
     notes:[
+     {name:'Nota oficial María Carnota (10 / 10 ★ · 2 dic)',detailKey:'mail_notas_carnota_sesion3_2dic',label:'Nota oficial ↗'},
      {name:'Test online Rita Goimil (10/10 aciertos · Pleno ★)',detailKey:'test_23nov_goimil',label:'Test Goimil ↗'},
      {name:'Test online María Carnota (10/10 aciertos · Pleno ★)',detailKey:'test_23nov_carnota',label:'Test en portal ↗'},
      {name:'HTML original Testmoz (revisión oficial)',url:testHtmlCarnota3LocalUrl,label:'HTML Testmoz ↗'},
@@ -10382,22 +10502,23 @@ const courses=[
      {name:'LEC: Ejecución hipotecaria (arts. 681 y ss. · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2000-323',label:'BOE oficial ↗'},
      {name:'LEC: Ejecución no dineraria (arts. 699 y ss. · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2000-323',label:'BOE oficial ↗'}
     ],
-    mails:['test_23nov_goimil','test_23nov_carnota','materials']
+    mails:['mail_notas_carnota_sesion3_2dic','test_23nov_goimil','test_23nov_carnota','materials']
    },
    {
     name:'Gestión económica del proceso',
-    period:'24 nov 2026 · Horario: 16:30 – 18:30 · Test online superado ★',
+    period:'24 nov 2026 · Horario: 16:30 – 18:30 · Nota oficial: 8.5 / 10',
     startDate:'2026-11-24',
     teachers:['Elena de Miranda Osset'],
     grade:{score:'Evaluación continua',scoreLabel:'Evaluación del módulo',detail:'Ponderación oficial: 40% Cuestionario tipo test + 60% Trabajos y casos prácticos.',detailKey:'dossiers'},
     notes:[
+     {name:'Nota oficial Elena Miranda (8.5 / 10 · 3 dic)',detailKey:'mail_notas_miranda_24nov_3dic',label:'Nota oficial ↗'},
      {name:'Práctica: Caso Práctico Gestión económica (Entregada 24 nov · Vídeo MOV)',detailKey:'entrega_miranda_caso_gestion_economica',label:'Entrega en CPROC ↗'},
      {name:'Test online Elena Miranda (10/10 aciertos · Pleno ★)',detailKey:'test_24nov_miranda',label:'Test en portal ↗'},
      {name:'HTML original Testmoz (revisión oficial)',url:testHtmlMirandaLocalUrl,label:'HTML Testmoz ↗'},
      {name:'Apuntes y guía jurídica del test (.md)',url:testMdMirandaLocalUrl,label:'Apuntes .md ↗'},
      {name:'Cuenta de depósitos y consignaciones judiciales (RD 467/2006 · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2006-8293',label:'BOE oficial ↗'}
     ],
-    mails:['test_24nov_miranda','mail_elena_miranda_19nov','materials']
+    mails:['mail_notas_miranda_24nov_3dic','test_24nov_miranda','mail_elena_miranda_19nov','materials']
    },
    {
     name:'Remuneración, reclamación y fiscalidad de la Procura',
@@ -10701,99 +10822,99 @@ const courses=[
   name:'Derecho laboral',
   blockNumber:'Bloque IV (Abogacía)',
   blockTitle:'Bloque IV: Derecho del trabajo y de la Seguridad Social (Abogacía)',
-  state:'Por venir',
+  state:'En curso',
   officialOrder:7,
-  period:'1 al 22 de diciembre de 2026 · Clases en Facultad de Derecho y Colegio de Abogados',
+  period:'1 al 22 de diciembre de 2026 · 1–3 dic en Facultad de Derecho · Desde 4 dic en Aula Máster ICACOR (Día 7 SIN CLASE)',
   startDate:'2026-12-01',
   subjects:[
    {
     name:'Contrato de trabajo y tiempo de trabajo',
-    period:'1 dic 2026 · Horario: 16:30 – 20:45 · Sede: Facultad de Derecho',
+    period:'1 dic 2026 · Horario: 16:30 – 20:45 · Aula Máster Facultad de Derecho',
     startDate:'2026-12-01',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 1 dic',detail:'Modalidades contractuales, jornada, horas extraordinarias y descansos.',detailKey:'materials'},
+    teachers:['Profesorado UDC · Derecho Laboral'],
+    grade:{score:'✓ Impartida · 1 dic',detail:'Modalidades contractuales, jornada, horas extraordinarias y descansos.',detailKey:'mail_sede_laboral_1a3dic_30nov'},
     notes:[
      {name:'Estatuto de los Trabajadores consolidado (RD Leg. 2/2015 · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',label:'BOE oficial ↗'}
     ],
-    mails:[]
+    mails:['mail_sede_laboral_1a3dic_30nov']
    },
    {
     name:'Clasificación profesional y modificación del contrato',
-    period:'2 y 3 dic 2026 · Horario: 16:30 – 20:45 · Sede: Facultad de Derecho',
+    period:'2 y 3 dic 2026 · Horario: 16:30 – 20:45 · Aula Máster Facultad de Derecho',
     startDate:'2026-12-02',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 2–3 dic',detail:'Grupos profesionales, movilidad funcional, movilidad geográfica y MSCT (art. 41 ET).',detailKey:'materials'},
+    teachers:['Profesorado UDC · Derecho Laboral'],
+    grade:{score:'🟢 En curso · 2–3 dic',detail:'Grupos profesionales, movilidad funcional, movilidad geográfica y MSCT (art. 41 ET).',detailKey:'mail_sede_laboral_1a3dic_30nov'},
     notes:[
      {name:'Estatuto de los Trabajadores (arts. 39 a 41 ET · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',label:'BOE oficial ↗'}
     ],
-    mails:[]
+    mails:['mail_sede_laboral_1a3dic_30nov']
    },
    {
     name:'Contratas, subcontratas y cesión ilegal',
-    period:'3 dic 2026 · Horario: 19:45 – 20:45 · Sede: Facultad de Derecho',
+    period:'3 dic 2026 · Horario: 19:45 – 20:45 · Aula Máster Facultad de Derecho',
     startDate:'2026-12-03',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 3 dic',detail:'Art. 42 y 43 ET, responsabilidades solidarias y cesión ilegal de trabajadores.',detailKey:'materials'},
+    teachers:['Profesorado UDC · Derecho Laboral'],
+    grade:{score:'🟢 Clase hoy · 3 dic',detail:'Art. 42 y 43 ET, responsabilidades solidarias y cesión ilegal de trabajadores.',detailKey:'mail_sede_laboral_1a3dic_30nov'},
     notes:[
      {name:'Estatuto de los Trabajadores (arts. 42 y 43 ET · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',label:'BOE oficial ↗'}
     ],
-    mails:[]
+    mails:['mail_sede_laboral_1a3dic_30nov']
    },
    {
     name:'Poder disciplinario y suspensión del contrato',
-    period:'4 y 7 dic 2026 · Horario: 16:30 – 18:00 · Colegio de Abogados',
+    period:'4 dic 2026 (4 h unificadas) · Día 7 SIN CLASE · Aula Máster ICACOR',
     startDate:'2026-12-04',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 4 y 7 dic',detail:'Faltas y sanciones laborales, ERTEs y causas de suspensión contractual.',detailKey:'materials'},
+    teachers:['Miguel Orantes'],
+    grade:{score:'⏳ Mañana · 4 dic (4h · Día 7 sin clase)',detail:'Modificación cronograma 2 dic: el lunes 7 no hay clase; se unifican las horas el viernes 4 de diciembre (4 horas con Miguel Orantes en Aula Máster ICACOR).',detailKey:'mail_cronograma_dic_2dic'},
     notes:[
      {name:'Estatuto de los Trabajadores (arts. 45 a 48 y 58 ET · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',label:'BOE oficial ↗'}
     ],
-    mails:[]
+    mails:['mail_cronograma_dic_2dic']
    },
    {
     name:'Extinción del contrato y despidos',
-    period:'9, 10 y 11 dic 2026 · Horario: 16:30 – 20:45 · Colegio de Abogados',
+    period:'9, 10 y 11 dic 2026 · Aula Máster ICACOR (3 h/día según cronograma 2 dic)',
     startDate:'2026-12-09',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 9, 10 y 11 dic',detail:'Despido disciplinario, causas objetivas, despido colectivo y cálculo de indemnizaciones.',detailKey:'materials'},
+    teachers:['Blanca Fernández-Chao','Miguel Orantes','Anabel Fernández López','María Luisa Tato'],
+    grade:{score:'⏳ Próximo · 9, 10 y 11 dic',detail:'9 dic: 3 h Blanca Fernández-Chao · 10 dic: 1,5 h Miguel Orantes y 1,5 h Anabel Fernández López · 11 dic: 1,5 h Anabel Fernández López y 1,5 h María Luisa Tato.',detailKey:'mail_cronograma_dic_2dic'},
     notes:[
      {name:'Estatuto de los Trabajadores (arts. 49 a 56 ET · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',label:'BOE oficial ↗'},
      {name:'Ley Reguladora de la Jurisdicción Social (LRJS 36/2011 · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936',label:'BOE oficial ↗'}
     ],
-    mails:[]
+    mails:['mail_cronograma_dic_2dic']
    },
    {
     name:'Negociación colectiva, sindicatos y huelga',
-    period:'11 dic 2026 · Horario: 17:30 – 19:00',
+    period:'11 dic 2026 · 1,5 h Anabel Fernández López y 1,5 h María Luisa Tato · ICACOR',
     startDate:'2026-12-11',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 11 dic',detail:'Convenios colectivos, representatividad sindical y conflicto colectivo.',detailKey:'materials'},
+    teachers:['Anabel Fernández López','María Luisa Tato'],
+    grade:{score:'⏳ Próximo · 11 dic',detail:'Convenios colectivos, representatividad sindical y conflicto colectivo (11 dic: 1,5 h Anabel Fernández López y 1,5 h María Luisa Tato).',detailKey:'mail_cronograma_dic_2dic'},
     notes:[
      {name:'Ley Orgánica 11/1985 de Libertad Sindical (LOLS · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-1985-16661',label:'BOE oficial ↗'}
     ],
-    mails:[]
+    mails:['mail_cronograma_dic_2dic']
    },
    {
     name:'Seguridad Social y protección por desempleo',
-    period:'14, 15 y 18 dic 2026 · Horario: 16:30 – 20:45 (18 dic: 16:30 – 18:00) · Colegio de Abogados',
+    period:'14, 15 y 18 dic 2026 · 3 h/día · Aula Máster ICACOR',
     startDate:'2026-12-14',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 14, 15 y 18 dic',detail:'Afiliación, cotización, incapacidades temporales y permanentes, jubilación y desempleo (la clase del 16 dic pasa al 18 dic).',detailKey:'mail_cambios_cronograma_2nov'},
+    teachers:['Anabel Fernández López','Miguel Orantes','María Luisa Tato'],
+    grade:{score:'⏳ Próximo · 14, 15 y 18 dic',detail:'14 dic: 3 h Anabel Fernández López · 15 dic: 1,5 h Anabel Fernández López y 1,5 h Miguel Orantes · 18 dic: 1,5 h María Luisa Tato y 1,5 h Anabel Fernández y Miguel Orantes.',detailKey:'mail_cronograma_dic_2dic'},
     notes:[
      {name:'Ley General de la Seguridad Social (LGSS RD Leg. 8/2015 · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724',label:'BOE oficial ↗'}
     ],
-    mails:['mail_cambios_cronograma_2nov']
+    mails:['mail_cronograma_dic_2dic','mail_cambios_cronograma_2nov']
    },
    {
     name:'Procedimiento laboral y juicios simulados',
-    period:'16, 17 y 22 dic 2026 · Simulados: 16 y 22 dic · Procedimiento laboral: 17 dic',
+    period:'16 y 22 dic (Simulados · 16:30 h · Instancia Nº 4) · 17 dic (3 h Beatriz Rama)',
     startDate:'2026-12-16',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 16, 17 y 22 dic',detail:'Juicios simulados de diciembre (16 y 22 dic) y procedimiento laboral: SMAC, demanda laboral y vista de juicio (17 dic).',detailKey:'mail_cambios_cronograma_2nov'},
+    teachers:['Beatriz Rama','Luis Merino'],
+    grade:{score:'⏳ Próximo · 16, 17 y 22 dic',detail:'Juicios simulados (16 y 22 dic, inicio 16:30 h en Sala de Vistas Instancia Nº 4) y Procedimiento laboral (17 dic, 3 horas Beatriz Rama en ICACOR).',detailKey:'mail_horarios_simulados_1dic'},
     notes:[
      {name:'Ley Reguladora de la Jurisdicción Social (Ley 36/2011 · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936',label:'BOE oficial ↗'}
     ],
-    mails:['mail_cambios_cronograma_2nov']
+    mails:['mail_horarios_simulados_1dic','mail_cronograma_dic_2dic','mail_cambios_cronograma_2nov']
    }
   ]
  },
@@ -11148,8 +11269,13 @@ const teacherDirectory=[
   sessions:[
    {date:'2026-10-26',dayLabel:'Lunes 26 oct 2026',time:'18:45 – 20:45',hours:'2 horas',topic:'Gestiones profesionales ante registros y administraciones públicas',place:'Colegio de Abogados (A Coruña)'}
   ],
-  mails:['mail_moure_ampliacion_22oct','materials_moure_22oct'],
-  practices:['entrega_moure_masc_divorcio'],
+  mails:[
+   {title:'Ampliación de información y materiales · D.ª M.ª Luisa Moure (22 oct)',key:'mail_moure_ampliacion_22oct'},
+   {title:'Materiales de gestiones profesionales · D.ª M.ª Luisa Moure (22 oct)',key:'materials_moure_22oct'}
+  ],
+  practices:[
+   {title:'Caso práctico MASC: Demanda de divorcio y negociación previa',status:'Entregada por correo ✓ (27 oct)',key:'entrega_moure_masc_divorcio'}
+  ],
   driveFiles:[],
   notes:[]
  },
@@ -11194,14 +11320,15 @@ const teacherDirectory=[
   branch:'Procura',
   role:'Procuradora · Gestiones de procuradores, recursos y ejecuciones',
   gradeBadge:'⚖️ Evaluación continua',
-  summary:'Gestiones de procuradores ante juzgados, recursos, costas y ejecuciones. Notificadas el 11 de noviembre las calificaciones oficiales con doble 10 / 10 pleno (4.00/4 en Test 40% + 6.00/6 en Trabajos 60% en ambas sesiones).',
+  summary:'Gestiones de procuradores ante juzgados, recursos, costas y ejecuciones. Tres plenos oficiales de 10 / 10 (Test 4/4 + Trabajos 6/6) en las sesiones del 28 oct, 2 nov y 23 nov.',
   grade:{score:'Evaluación continua',scoreLabel:'Evaluación del módulo',detail:'Ponderación oficial: 40% Cuestionario tipo test + 60% Trabajos y casos prácticos.',detailKey:'dossiers'},
   sessions:[
    {date:'2026-10-28',dayLabel:'Miércoles 28 oct 2026',time:'16:30 – 18:30',hours:'2 horas',topic:'Gestiones profesionales de los procuradores (Práctica judicial cotidiana)',place:'Colegio de Abogados (A Coruña)'},
    {date:'2026-11-02',dayLabel:'Lunes 2 nov 2026',time:'16:30 – 18:30',hours:'2 horas',topic:'Recursos procesales, ejecución y tasación de costas en la Procura',place:'Colegio de Abogados (A Coruña)'},
-   {date:'2026-11-23',dayLabel:'Lunes 23 nov 2026',time:'16:30 – 18:30',hours:'2 horas',topic:'Ejecución hipotecaria y subastas judiciales en la Procura',place:'Colegio de Abogados (A Coruña)'}
+   {date:'2026-11-23',dayLabel:'Lunes 23 nov 2026',time:'16:30 – 18:30',hours:'2 horas',topic:'Ejecución hipotecaria y subastas judiciales en la Procura (Nota oficial: 10 / 10 ★)',place:'Colegio de Abogados (A Coruña)'}
   ],
   mails:[
+   {title:'Resultados oficiales Sesión 23/11: 10 / 10 ★ (2 dic)',key:'mail_notas_carnota_sesion3_2dic'},
    {title:'Test online: Recursos, ejecución y costas (2 nov)',key:'test_2nov_carnota'},
    {title:'Carta de presentación y materiales - D.ª María Pilar Carnota García',key:'mail_105194'}
   ],
@@ -11354,7 +11481,11 @@ const teacherDirectory=[
    {date:'2026-11-18',dayLabel:'Miércoles 18 nov 2026',time:'16:30 – 18:30',hours:'2 horas',topic:'Terminación anormal y sentencia en el proceso civil',place:'Colegio de Abogados (A Coruña)'},
    {date:'2026-11-20',dayLabel:'Viernes 20 nov 2026',time:'16:30 – 19:00 (Mañana: 09:30 – 12:00)',hours:'2h 30m',topic:'Recursos procesales civiles: apelación, casación y queja (antes 19 nov)',place:'Colegio de Abogados (A Coruña)'}
   ],
-  mails:['mail_cambios_cronograma_2nov','mail_lousada_26oct'],
+  mails:[
+   {title:'Envío soluciones casos y documentación (12 adjuntos · 24 nov)',key:'mail_soluciones_lousada_24nov'},
+   {title:'Cambios en el cronograma del Máster (2 nov)',key:'mail_cambios_cronograma_2nov'},
+   {title:'Instrucciones y casos prácticos · D. Fernando Lousada (26 oct)',key:'mail_lousada_26oct'}
+  ],
   practices:[
    {title:'Sesión 1 (Práctica 12 nov): Competencia, conciliación, diligencias y cautelares',status:'✅ Entregada por correo el 8 nov',key:'entrega_lousada_sesion1'},
    {title:'Sesión 2 (Práctica 13 nov): Divorcio internacional, reconvención y Wally',status:'✅ Entregada por correo el 12 nov',key:'entrega_lousada_sesion2'},
@@ -11400,13 +11531,14 @@ const teacherDirectory=[
   branch:'Procura',
   role:'Procurador · Ejecución procesal, remuneración y fiscalidad',
   gradeBadge:'⚖️ Evaluación continua',
-  summary:'Ejecución dineraria, medidas de localización y embargo de bienes, derechos arancelarios y fiscalidad del procurador.',
+  summary:'Ejecución dineraria, medidas de localización y embargo de bienes, derechos arancelarios y fiscalidad del procurador. Calificación oficial notificada el 3 dic para la sesión del 19 nov: 9 / 10 (Test 3.6/4 + Trabajos 5.4/6).',
   grade:{score:'Evaluación continua',scoreLabel:'Evaluación del módulo',detail:'Ponderación oficial: 40% Cuestionario tipo test + 60% Trabajos y casos prácticos.',detailKey:'dossiers'},
   sessions:[
-   {date:'2026-11-19',dayLabel:'Jueves 19 nov 2026',time:'16:30 – 19:00 (Mañana: 09:30 – 12:00)',hours:'2h 30m',topic:'Proceso de ejecución en la Procura: títulos y medidas ejecutivas (antes 20 nov · Testmoz superado 9/10)',place:'Colegio de Abogados (A Coruña)'},
+   {date:'2026-11-19',dayLabel:'Jueves 19 nov 2026',time:'16:30 – 19:00 (Mañana: 09:30 – 12:00)',hours:'2h 30m',topic:'Proceso de ejecución en la Procura: títulos y medidas ejecutivas (Nota oficial: 9 / 10 ★)',place:'Colegio de Abogados (A Coruña)'},
    {date:'2026-11-27',dayLabel:'Viernes 27 nov 2026',time:'18:45 – 20:45',hours:'2 horas',topic:'Remuneración, reclamación de cuenta arancelaria y fiscalidad de la Procura',place:'Colegio de Abogados (A Coruña)'}
   ],
   mails:[
+   {title:'Resultados oficiales Sesión 19/11: 9 / 10 ★ (3 dic)',key:'mail_notas_lage_19nov_3dic'},
    {title:'Test online realizado · Proceso de ejecución y vía de apremio (Nota: 9 / 10)',key:'test_19nov_lage'},
    {title:'Cambios en el cronograma del Máster: 19–20 nov (Juan Lage / Fernando Lousada)',key:'mail_cambios_cronograma_2nov'}
   ],
@@ -11422,12 +11554,12 @@ const teacherDirectory=[
   branch:'Procura',
   role:'Procuradora · Gestión económica del proceso',
   gradeBadge:'⚖️ Evaluación continua',
-  summary:'Consignaciones judiciales, gestión de cuentas de depósitos del Ministerio de Justicia, tasas judiciales (Ley 10/2012) y liquidación económica procesal.',
+  summary:'Consignaciones judiciales, gestión de cuentas de depósitos del Ministerio de Justicia, tasas judiciales (Ley 10/2012) y liquidación económica procesal. Nota oficial comunicada el 3 dic: 8.5 / 10 (Test 4/4 + Trabajos 4.5/6).',
   grade:{score:'Evaluación continua',scoreLabel:'Evaluación del módulo',detail:'Ponderación oficial: 40% Cuestionario tipo test + 60% Trabajos y casos prácticos.',detailKey:'dossiers'},
   sessions:[
-   {date:'2026-11-24',dayLabel:'Martes 24 nov 2026',time:'16:30 – 18:30',hours:'2 horas',topic:'Gestión económica del proceso: depósitos, consignaciones y pagos',place:'Colegio de Abogados (A Coruña)'}
+   {date:'2026-11-24',dayLabel:'Martes 24 nov 2026',time:'16:30 – 18:30',hours:'2 horas',topic:'Gestión económica del proceso: depósitos, consignaciones y pagos (Nota oficial: 8.5 / 10)',place:'Colegio de Abogados (A Coruña)'}
   ],
-  mails:[{title:'Test online Testmoz (24 nov · 10/10 ★)',key:'test_24nov_miranda'},{title:'Rectificación: Presentación y Auto 30/09/2026 (19 nov)',key:'mail_elena_miranda_19nov'}],
+  mails:[{title:'Resultados oficiales Sesión 24/11: 8.5 / 10 (3 dic)',key:'mail_notas_miranda_24nov_3dic'},{title:'Test online Testmoz (24 nov · 10/10 ★)',key:'test_24nov_miranda'},{title:'Rectificación: Presentación y Auto 30/09/2026 (19 nov)',key:'mail_elena_miranda_19nov'}],
   practices:[{title:'Test online Testmoz: Gestión económica del proceso, tasas e impuestos (10/10 aciertos)',status:'10 / 10 ★ (Sobresaliente pleno)',key:'test_24nov_miranda'},{title:'Caso Práctico: Gestión económica del proceso (24 11 2026)',status:'Entregada en CPROC ✓ (24 nov · Vídeo MOV)',key:'entrega_miranda_caso_gestion_economica'}],
   driveFiles:[],
   notes:[
@@ -11453,14 +11585,19 @@ const teacherDirectory=[
   name:'Luis Merino',
   branch:'Abogacía / Procura',
   role:'Magistrado · Práctica procesal y juicios simulados',
-  gradeBadge:'⏸️ Suspendidos 26 y 30 nov · Nueva fecha pdte.',
-  summary:'Dirección y evaluación de simulaciones de vistas judiciales en sede judicial (Juzgado de Primera Instancia n.º 4 de A Coruña).',
-  grade:{score:'⏸️ Suspendidos · Nueva fecha pdte.',scoreLabel:'Cambio de cronograma (2 nov)',detail:'Los juicios simulados de los días 26 y 30 de noviembre quedan SUSPENDIDOS hasta nueva fecha que se notificará.',detailKey:'mail_cambios_cronograma_2nov'},
+  gradeBadge:'⚖️ Simulados: 16 y 22 dic · Inicio 16:30 h',
+  summary:'Dirección y evaluación de simulaciones de vistas judiciales en la Sala de Vistas de Instancia Nº 4 de A Coruña (Edif. de los Juzgados), todos en horario de tarde con inicio a las 16:30 h.',
+  grade:{score:'⚖️ 16 y 22 dic · 16:30 h',scoreLabel:'Horarios confirmados (1 dic)',detail:'Confirmado por Administración el 1 dic 2026: los Juicios Simulados se celebran en la Sala de Vistas de Instancia Nº 4 de A Coruña (Edif. de los Juzgados), todos en horario de tarde con inicio a las 16:30 h (próximos: 16 y 22 dic).',detailKey:'mail_horarios_simulados_1dic'},
   sessions:[
-   {date:'2026-11-26',dayLabel:'Jueves 26 nov 2026',time:'SUSPENDIDO',hours:'Pendiente de nueva fecha',topic:'Juicios simulados (Sesión 1: SUSPENDIDO hasta nueva fecha)',place:'Juzgado de Primera Instancia n.º 4 (A Coruña)'},
-   {date:'2026-11-30',dayLabel:'Lunes 30 nov 2026',time:'SUSPENDIDO',hours:'Pendiente de nueva fecha',topic:'Juicios simulados (Sesión 2: SUSPENDIDO hasta nueva fecha)',place:'Juzgado de Primera Instancia n.º 4 (A Coruña)'}
+   {date:'2026-11-26',dayLabel:'Jueves 26 nov 2026',time:'SUSPENDIDO',hours:'Pendiente de nueva fecha',topic:'Juicios simulados (Sesión 1: SUSPENDIDO hasta nueva fecha)',place:'Sala de Vistas Instancia Nº 4 (A Coruña)'},
+   {date:'2026-11-30',dayLabel:'Lunes 30 nov 2026',time:'SUSPENDIDO',hours:'Pendiente de nueva fecha',topic:'Juicios simulados (Sesión 2: SUSPENDIDO hasta nueva fecha)',place:'Sala de Vistas Instancia Nº 4 (A Coruña)'},
+   {date:'2026-12-16',dayLabel:'Miércoles 16 dic 2026',time:'Inicio 16:30 h (Tarde)',hours:'Sesión de tarde',topic:'Juicio simulado (Diciembre · Sesión 1)',place:'Sala de Vistas de Instancia Nº 4 de A Coruña (Edif. de los Juzgados)'},
+   {date:'2026-12-22',dayLabel:'Martes 22 dic 2026',time:'Inicio 16:30 h (Tarde)',hours:'Sesión de tarde',topic:'Juicio simulado (Diciembre · Sesión 2)',place:'Sala de Vistas de Instancia Nº 4 de A Coruña (Edif. de los Juzgados)'}
   ],
-  mails:['mail_cambios_cronograma_2nov'],
+  mails:[
+   {title:'Horarios Juicios Simulados: Sala Instancia Nº 4 · 16:30 h (1 dic)',key:'mail_horarios_simulados_1dic'},
+   {title:'Cambios en el cronograma del Máster (2 nov)',key:'mail_cambios_cronograma_2nov'}
+  ],
   practices:[],
   driveFiles:[],
   notes:['Aviso oficial de Administración (2 nov 2026): «SIMULADOS 26 y 30 de noviembre: SUSPENDIDOS, hasta nueva fecha que se notificará.»']
@@ -12872,17 +13009,32 @@ function updateMasterAverageDisplay(){
  }
  const sidebarBadge = document.getElementById('sidebarNavGradesBadge');
  if(sidebarBadge){
-  sidebarBadge.textContent = stats.count ? `Media: ${stats.averageStr} ★` : '10 / 10 ★';
+  sidebarBadge.textContent = stats.count ? `Media: ${stats.averageStr} ★` : (isStudentPortal ? 'Mi Cuaderno' : 'Notas');
  }
  const tabBadge = document.getElementById('tabGradesBadge');
  if(tabBadge){
-  tabBadge.textContent = stats.count ? `Media: ${stats.averageStr} ★` : 'Notas';
+  tabBadge.textContent = stats.count ? `Media: ${stats.averageStr} ★` : (isStudentPortal ? '0' : 'Notas');
  }
  const homeHubMeta = document.getElementById('homeHubGradesMeta');
  if(homeHubMeta){
   homeHubMeta.textContent = stats.count
    ? `Media del Máster: ${stats.averageStr} ★ (${stats.count} notas)`
    : 'Notas de docentes + Tests';
+ }
+ // Sincronizar dinámicamente contadores de Correo y Profesorado
+ if(typeof messages !== 'undefined'){
+  const mCount = String(messages.length);
+  const sMail = document.getElementById('sidebarNavMailBadge');
+  const tMail = document.getElementById('tabMailBadge');
+  if(sMail) sMail.textContent = mCount;
+  if(tMail) tMail.textContent = mCount;
+ }
+ if(typeof teacherDirectory !== 'undefined'){
+  const tCount = String(teacherDirectory.length);
+  const sT = document.getElementById('sidebarNavTeachersBadge');
+  const tT = document.getElementById('tabTeachersBadge');
+  if(sT) sT.textContent = tCount;
+  if(tT) tT.textContent = tCount;
  }
 }
 
@@ -15934,7 +16086,13 @@ function renderTeachers(q='', filter=currentTeacherFilter){
        <div class="teacher-sub-group">
         <div class="teacher-sub-group-title">✉️ Comunicaciones y correos (${mailsList.length})</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-         ${mailsList.map(m=>`<button class="pill-btn blue" data-detail="${m.key}">✉ ${m.title} ↗</button>`).join('')}
+         ${mailsList.map(m=>{
+          const mKey = typeof m === 'string' ? m : (m && m.key ? m.key : '');
+          const mObj = mKey && typeof messages !== 'undefined' ? messages.find(x=>x.key===mKey) : null;
+          const mDet = mKey && typeof details !== 'undefined' ? details[mKey] : null;
+          const mTitle = (typeof m === 'object' && m && m.title) ? m.title : (mObj && mObj.title) ? mObj.title : (mDet && mDet.title) ? mDet.title : (mKey || 'Correo');
+          return mKey ? `<button class="pill-btn blue" data-detail="${escapeAttr(mKey)}">✉ ${escapeHtml(mTitle)} ↗</button>` : '';
+         }).join('')}
          <a class="pill-link blue" href="${outlookUrl}" target="_blank" rel="noopener noreferrer">Buscar en Outlook ↗</a>
         </div>
        </div>
@@ -15944,17 +16102,20 @@ function renderTeachers(q='', filter=currentTeacherFilter){
        <div class="teacher-sub-group">
         <div class="teacher-sub-group-title">✍️ Prácticas y tareas evaluables (${practicesList.length})</div>
         <div style="display:grid;gap:6px">
-         ${practicesList.map(p=>{
+         ${practicesList.map(rawP=>{
+          const p = typeof rawP === 'string'
+           ? {key: rawP, title: (typeof details !== 'undefined' && details[rawP] && details[rawP].title) ? details[rawP].title : rawP, status: ''}
+           : rawP;
           const live = getPracticeLiveState(p, t.name);
           return `
           <div class="teacher-practice-item">
-           <span class="t-prac-title">📝 ${p.title}</span>
+           <span class="t-prac-title">📝 ${escapeHtml(p.title || '')}</span>
            <div class="t-prac-actions">
             ${live.status ? `<span class="inline-grade-pill ${live.submitted ? 'pill-green' : 'pill-subtle'}">${escapeHtml(live.status)}</span>` : ''}
             ${live.canToggle && typeof toggleDeliveryCheck === 'function' ? `
              <button type="button" class="pill-btn ${live.submitted ? 'solid-green' : ''}" onclick="event.stopPropagation(); toggleDeliveryCheck('${escapeHtml(live.toggleKey)}', this)">${live.submitted ? '✅ Entregada' : '⬜ Marcar'}</button>
             ` : ''}
-            ${p.key ? `<button class="pill-btn" data-detail="${p.key}">Ver detalle ↗</button>` : ''}
+            ${p.key ? `<button class="pill-btn" data-detail="${escapeAttr(p.key)}">Ver detalle ↗</button>` : ''}
            </div>
           </div>
           `;
@@ -16156,36 +16317,35 @@ function openDetail(key){
  if(!key) return;
  closeMenu();
 
- // 1. Calificaciones y tests
- if(key === 'test_16oct' || key === 'grade_16oct_test' || key === 'test_20oct_sandra' || key === 'grade_20oct_test' || key === 'test_28oct_carnota' || key === 'grade_28oct_carnota_test' || key === 'test_29oct_susana' || key === 'grade_29oct_susana_test' || key === 'test_30oct_susana' || key === 'grade_30oct_susana_test' || key === 'test_2nov_carnota' || key === 'grade_2nov_carnota_test' || key === 'test_3nov_patricia' || key === 'grade_3nov_patricia_test' || key === 'test_19nov_lage' || key === 'grade_19nov_lage_test' || key === 'test_23nov_carnota' || key === 'grade_23nov_carnota_test' || key === 'test_24nov_miranda' || key === 'grade_24nov_miranda_test' || key === 'test_23nov_goimil' || key === 'grade_23nov_goimil_test' || key === 'grades' || key === 'grade_1oct' || key === 'all_tests_summary' || key === 'grade_ana_vazquez' || key === 'grades_ana_vazquez' || key === 'grade_carmen_belo' || key === 'grades_carmen_belo' || key === 'grade_rita_goimil_27oct' || key === 'grade_rita_goimil' || key === 'mail_notas_carnota_sesion1_11nov' || key === 'grade_carnota_sesion1_28oct' || key === 'mail_notas_carnota_sesion2_11nov' || key === 'grade_carnota_sesion2_2nov' || key === 'mail_calificacion_chony_10nov' || key === 'grade_chony_ambos_tests' || key === 'mail_notas_patricia_9nov' || key === 'grade_patricia_9nov' || key === 'mail_notas_susana_9nov' || key === 'grade_susana_9nov'){
+ // 1. Calificaciones y tests (resolución dinámica + compatibilidad retroactiva)
+ const matchedGradeRecord = (typeof gradeRecords !== 'undefined' && Array.isArray(gradeRecords))
+  ? gradeRecords.find(g => g.id === key || g.mailKey === key)
+  : null;
+ if(matchedGradeRecord || key.startsWith('grade_') || key.startsWith('mail_notas_') || key.startsWith('mail_nota_') || key === 'grades' || key === 'all_tests_summary' || key === 'grades_ana_vazquez' || key === 'grades_carmen_belo' || key === 'grade_rita_goimil' || key === 'mail_calificacion_chony_10nov' || key.startsWith('test_')){
   let targetFilter = 'teachers';
-  if(key.includes('test') && !key.includes('chony')) targetFilter = 'test';
-  else if(key === 'grades' || key === 'grade_1oct' || key === 'grade_ana_vazquez' || key === 'grades_ana_vazquez' || key === 'grade_carmen_belo' || key === 'grades_carmen_belo' || key === 'grade_rita_goimil_27oct' || key === 'grade_rita_goimil' || key.startsWith('mail_notas_') || key.startsWith('mail_calificacion_') || key.startsWith('grade_carnota_') || key.startsWith('grade_patricia_') || key.startsWith('grade_susana_') || key.startsWith('grade_chony_')) targetFilter = 'mail';
-  else if(key === 'all_tests_summary') targetFilter = 'all';
+  if(matchedGradeRecord){
+   targetFilter = matchedGradeRecord.type === 'test' ? 'test' : 'mail';
+  } else if(key.includes('test') && !key.includes('chony')){
+   targetFilter = 'test';
+  } else if(key === 'all_tests_summary'){
+   targetFilter = 'all';
+  } else {
+   targetFilter = 'mail';
+  }
   renderGrades(targetFilter);
   setView('notas', false);
   setTimeout(()=>{
-   let targetId = 'grades_all_tests';
-   if(key === 'grades' || key === 'grade_1oct') targetId = 'grade_1oct';
-   else if(key === 'grade_ana_vazquez' || key === 'grades_ana_vazquez') targetId = 'grade_ana_vazquez';
-   else if(key === 'grade_carmen_belo' || key === 'grades_carmen_belo') targetId = 'grade_carmen_belo';
-   else if(key === 'grade_rita_goimil_27oct' || key === 'grade_rita_goimil') targetId = 'grade_rita_goimil_27oct';
-   else if(key === 'mail_notas_carnota_sesion1_11nov' || key === 'grade_carnota_sesion1_28oct') targetId = 'grade_carnota_sesion1_28oct';
-   else if(key === 'mail_notas_carnota_sesion2_11nov' || key === 'grade_carnota_sesion2_2nov') targetId = 'grade_carnota_sesion2_2nov';
-   else if(key === 'mail_calificacion_chony_10nov' || key === 'grade_chony_ambos_tests') targetId = 'grade_chony_ambos_tests';
-   else if(key === 'mail_notas_patricia_9nov' || key === 'grade_patricia_9nov') targetId = 'grade_patricia_9nov';
-   else if(key === 'mail_notas_susana_9nov' || key === 'grade_susana_9nov') targetId = 'grade_susana_9nov';
-   else if(key === 'test_16oct' || key === 'grade_16oct_test') targetId = 'grade_16oct_test';
-   else if(key === 'test_20oct_sandra' || key === 'grade_20oct_test') targetId = 'grade_20oct_test';
-   else if(key === 'test_28oct_carnota' || key === 'grade_28oct_carnota_test') targetId = 'grade_28oct_carnota_test';
-   else if(key === 'test_29oct_susana' || key === 'grade_29oct_susana_test') targetId = 'grade_29oct_susana_test';
-   else if(key === 'test_30oct_susana' || key === 'grade_30oct_susana_test') targetId = 'grade_30oct_susana_test';
-   else if(key === 'test_2nov_carnota' || key === 'grade_2nov_carnota_test') targetId = 'grade_2nov_carnota_test';
-   else if(key === 'test_24nov_miranda' || key === 'grade_24nov_miranda_test') targetId = 'grade_24nov_miranda_test';
-   else if(key === 'test_23nov_goimil' || key === 'grade_23nov_goimil_test') targetId = 'grade_23nov_goimil_test';
-   else if(key === 'test_23nov_carnota' || key === 'grade_23nov_carnota_test') targetId = 'grade_23nov_carnota_test';
-   else if(key === 'test_19nov_lage' || key === 'grade_19nov_lage_test') targetId = 'grade_19nov_lage_test';
-   else if(key === 'test_3nov_patricia' || key === 'grade_3nov_patricia_test') targetId = 'grade_3nov_patricia_test';
+   let targetId = matchedGradeRecord ? matchedGradeRecord.id : 'grades_all_tests';
+   if(!matchedGradeRecord){
+    if(key === 'grades' || key === 'grade_1oct') targetId = 'grade_1oct';
+    else if(key === 'grade_ana_vazquez' || key === 'grades_ana_vazquez') targetId = 'grade_ana_vazquez';
+    else if(key === 'grade_carmen_belo' || key === 'grades_carmen_belo') targetId = 'grade_carmen_belo';
+    else if(key === 'grade_rita_goimil_27oct' || key === 'grade_rita_goimil') targetId = 'grade_rita_goimil_27oct';
+    else if(key === 'grade_carnota_doble_10_oficial') targetId = 'grade_carnota_sesion3_23nov';
+    else if(key === 'mail_calificacion_chony_10nov' || key === 'grade_chony_ambos_tests') targetId = 'grade_chony_ambos_tests';
+    else if(key.startsWith('test_')) targetId = 'grade_' + key.slice(5) + '_test';
+    else targetId = key;
+   }
    let card = document.getElementById(targetId);
    if(card){
     const d = card.querySelector('details');
