@@ -5115,7 +5115,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       </span>
       <span class="nav-label-text">Correo clasificado</span>
-      <span class="nav-badge-pill badge-peach" id="sidebarNavMailBadge">87</span>
+      <span class="nav-badge-pill badge-peach" id="sidebarNavMailBadge">88</span>
     </button>
     <button class="nav-btn-calendario" data-view="calendario">
       <span class="nav-icon-pill icon-lilac">
@@ -5336,7 +5336,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <button class="view-tab" data-view="notas" role="tab" aria-selected="false">Notas y Tests <span class="tab-badge" id="tabGradesBadge">0</span></button>
     <button class="view-tab" data-view="entregas" role="tab" aria-selected="false">Próximas entregas <span class="tab-badge" id="tabDeliveriesBadge" style="background:var(--terracotta);color:#ffffff;font-weight:800">Entregas</span></button>
     <button class="view-tab" data-view="materiales" role="tab" aria-selected="false">Materiales y Normativa <span class="tab-badge">13</span></button>
-    <button class="view-tab" data-view="correo" role="tab" aria-selected="false">Correo <span class="tab-badge" id="tabMailBadge">87</span></button>
+    <button class="view-tab" data-view="correo" role="tab" aria-selected="false">Correo <span class="tab-badge" id="tabMailBadge">88</span></button>
   </div>
 
   <!-- 1. PORTADA PRINCIPAL: 1º DÍA, 2º CLASES EN ACTIVO HOY, 3º ENTREGAS PENDIENTES -->
@@ -6142,7 +6142,7 @@ const events={ '2026-10-01':[
    {start:'Aviso',end:'',name:'🚫 SIN CLASE: Horas unificadas en el viernes 4 de diciembre',subject:'Derecho laboral · Abogacía (Correo oficial ICACOR 2 dic: «DÍA 7- NO HAY CLASE, SE UNIFICAN LAS HORAS EN EL VIERNES 4»)',subjectRef:'Abogacía|Derecho laboral|3',mailKey:'mail_cronograma_dic_2dic',place:'No lectivo (unificado al 4 dic)',kind:'Sin clase · Cambio 2 dic',isWarning:true,isSuspended:true}
   ],
  '2026-12-09':[
-   {start:'16:30',end:'19:30',name:'Extinción del contrato y despidos (3 h · Blanca Fernández-Chao)',teacher:'Blanca Fernández-Chao',subject:'Derecho laboral · Abogacía (Modificación cronograma 2 dic: 3 horas Blanca Fernández-Chao)',subjectRef:'Abogacía|Derecho laboral|4',mailKey:'mail_cronograma_dic_2dic',place:'Aula Máster ICACOR (Colegio de Abogados)',kind:'Clase · 3h'}
+   {start:'16:30',end:'19:30',name:'Extinción del contrato y despidos (3 h · Ana Isabel Fernández López)',teacher:'Ana Isabel Fernández López',subject:'Derecho laboral · Abogacía (Impartida por D.ª Ana Isabel «Anabel» Fernández López · Documentación 4 dic + apuntes en Drive)',subjectRef:'Abogacía|Derecho laboral|4',mailKey:'mail_doc_anabel_4dic',place:'Aula Máster ICACOR (Colegio de Abogados)',kind:'Clase · 3h'}
   ],
  '2026-12-10':[
    {start:'16:30',end:'18:00',name:'Extinción del contrato y despidos (1,5 h · María Luisa Tato)',teacher:'María Luisa Tato',subject:'Derecho laboral · Abogacía (Nuevo horario Patricia 9 dic · Mañana: 09:30–11:00 / Tarde: 16:30–18:00)',subjectRef:'Abogacía|Derecho laboral|4',mailKey:'mail_cronograma_laboral_9dic',place:'Aula Máster ICACOR (Colegio de Abogados)',kind:'Clase · 1,5h'},
@@ -6847,7 +6847,8 @@ const deliveries=[
 ];
 
 const messages=[
- {date:'9 dic 2026',title:'Nuevos horarios de las clases de Laboral (10–18 dic · errata corregida: 14 y 17 dic de 16:30 a 19:30)',meta:'Administración del Máster (Patricia · MASTER ABOGACIA - ICA CORUÑA) · Importancia alta · Cuadrante corregido por señalamientos judiciales',key:'mail_cronograma_laboral_9dic',teacher:'Administración MUAP',subjectRef:'Abogacía|Derecho laboral|4',emailSubject:'Nuevos horarios de las clases de laboral (cuadrante corregido)'},
+ {date:'9 dic 2026 (17:58)',title:'Nuevos horarios de las clases de Laboral (10–18 dic · errata corregida: 14 y 17 dic de 16:30 a 19:30)',meta:'Administración del Máster (Patricia · MASTER ABOGACIA - ICA CORUÑA) · Importancia alta · Cuadrante corregido por señalamientos judiciales',key:'mail_cronograma_laboral_9dic',teacher:'Administración MUAP',subjectRef:'Abogacía|Derecho laboral|4',emailSubject:'Modificación del cronograma en lo referente a las clases de Laboral'},
+ {date:'4 dic 2026 (12:54)',title:'Documentación Derecho Laboral (16 archivos · Extinción, despidos y suspensión) · D.ª Ana Isabel Fernández López',meta:'Administración del Máster (Patricia · MASTER ABOGACIA - ICA CORUÑA) · 16 archivos descargados (4,45 MB) · Enlace WeTransfer caduca 10 dic (19:09 h)',key:'mail_doc_anabel_4dic',teacher:'Ana Isabel Fernández López',subjectRef:'Abogacía|Derecho laboral|4',emailSubject:'Documentación para la clase del próximo miércoles 9 de diciembre'},
  {date:'2 dic 2026 (17:38)',title:'Modificaciones en el Cronograma de diciembre (Día 7 SIN CLASE → unificado viernes 4 · Laboral)',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · Importancia alta · Cambios de docentes y fechas',key:'mail_cronograma_dic_2dic',teacher:'Administración MUAP',subjectRef:'Abogacía|Derecho laboral|3',emailSubject:'Modificaciones en el Cronograma en el mes de diciembre'},
  {date:'2 dic 2026 (10:33)',title:'Charla-coloquio GADED y Asociación Érguete (16 dic · 12:00 h · Salón de Grados)',meta:'Decanato Facultade de Dereito · Mª Teresa Seoane Sande · UDC (Derecho Penal y reinserción)',key:'mail_charla_erguete_2dic',teacher:'Decanato Facultade de Dereito',subjectRef:'Abogacía|Deontología y responsabilidad|0',emailSubject:'16.12.2026 Salón de Grados. Charla-coloquio en colaboración con la Asociación Érguete'},
  {date:'1 dic 2026 (17:20)',title:'Horarios Juicios Simulados: Sala de Vistas Instancia Nº 4 · Tarde (inicio 16:30 h)',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · Importancia alta',key:'mail_horarios_simulados_1dic',teacher:'Luis Merino',subjectRef:'Abogacía|Derecho laboral|7',emailSubject:'Horarios Juicios Simulados'},
@@ -6938,6 +6939,7 @@ const messages=[
 
 const mailSummaries={
  mail_cronograma_laboral_9dic:'NUEVOS HORARIOS LABORAL CON ERRATA CORREGIDA (ICACOR · 9 dic 2026 · sustituye el aviso del 2 dic para los días 10–18 dic): 10 dic: 16:30–18:00 María Luisa Tato y 18:30–20:00 Ana Isabel Fernández López. 11 dic: 16:30–18:00 Esther Segura y 18:30–20:00 Miguel Orantes. 14 dic: 16:30–19:30 Beatriz Rama Insua (mañana 09:30–12:30). 15 dic: 16:30–18:00 Yara (Inditex) y 18:30–20:00 Miguel Orantes. 17 dic: 16:30–19:30 Blanca Fernández-Chao (mañana 09:30–12:30). 18 dic: 16:30–18:00 María Luisa Tato y 18:30–20:00 Miguel Orantes y Ana Isabel Fernández López.',
+ mail_doc_anabel_4dic:'DOCUMENTACIÓN DERECHO LABORAL (D.ª Ana Isabel «Anabel» Fernández López · ICACOR · 4 dic 2026, 12:54): Enlace temporal de WeTransfer (caduca 10 dic a las 19:09 h) con 16 archivos (4,45 MB) sobre causas de extinción, despido disciplinario y objetivo, suspensión del contrato, cálculo de indemnización, nóminas, audiencia previa, 3 papeletas de conciliación y demanda anonimizada. Ya descargados en local (materiales/2026-12-09-documentacion-laboral-anabel-fernandez/).',
  mail_notas_lage_19nov_3dic:'NOTA OFICIAL: 9 / 10 ★ (Test 40%: 3.6 + Traballos escritos 60%: 5.4 · Sobresaliente). Calificación oficial de D. Juan Lage Fernández-Cervera remitida el 3 dic 2026 (10:21 h) para la sesión del 19/11/2026 de Práctica Procesal Civil (Actuación del procurador en el proceso de ejecución y ejecución dineraria).',
  mail_notas_miranda_24nov_3dic:'NOTA OFICIAL: 8.5 / 10 (Test 40%: 4 + Traballos escritos 60%: 4.5 · Notable alto). Calificación oficial de D.ª Elena Miranda Osset remitida el 3 dic 2026 (08:38 h) para la sesión del 24/11/2026 de Práctica Procesal Civil (La gestión económica del procedimiento por los procuradores).',
  mail_cronograma_dic_2dic:'CAMBIO IMPORTANTE CRONOGRAMA DICIEMBRE (ICACOR · 2 dic 17:38): DÍA 7 NO HAY CLASE (horas unificadas el viernes 4 dic: 4 h Miguel Orantes). Docentes de Laboral: 4 dic Miguel Orantes (4h); 9 dic Blanca Fernández-Chao (3h); 10 dic Miguel Orantes (1,5h) y Anabel Fernández López (1,5h); 11 dic Anabel Fernández López (1,5h) y María Luisa Tato (1,5h); 14 dic Anabel Fernández López (3h); 15 dic Anabel Fernández López (1,5h) y Miguel Orantes (1,5h); 17 dic Beatriz Rama (3h); 18 dic María Luisa Tato (1,5h) y Anabel Fernández y Miguel Orantes (1,5h).',
@@ -7040,6 +7042,20 @@ const details={
    {name:'Ver bloque de Derecho laboral',subjectRef:'Abogacía|Derecho laboral|4',kind:'Asignatura ↗'},
    {name:'Ver aviso anterior del 2 dic (sustituido para 10–18 dic)',detailKey:'mail_cronograma_dic_2dic',kind:'Histórico'},
    {name:'Abrir correo en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_doc_anabel_4dic:{
+  kicker:'Material Didáctico Oficial · Derecho Laboral (16 archivos descargados)',
+  title:'Documentación para la clase de Derecho Laboral (9 dic) · D.ª Ana Isabel Fernández López',
+  date:'Recibido: viernes, 4 dic 2026 (12:54 h) · Enlace WeTransfer caduca: 10 dic 2026 (19:09 h)',
+  teacher:'Ana Isabel Fernández López',
+  subjectRef:'Abogacía|Derecho laboral|4',
+  body:'Comunicación oficial de Administración del Máster (Patricia · master.abogacia@icacor.org):\n\n«Estimados/as alumnos/as:\nRemitimos enlace a la documentación relativa a la materia de Derecho Laboral que impartirá la profesora Dª Ana Isabel Fernández López, el próximo miércoles 9 de diciembre.\nSe trata de un enlace temporal, cuyo acceso expira el 10 de diciembre, por lo que os pedimos que lo descarguéis cuanto antes para tener la documentación antes del día de la clase.\nSaludos, Patricia»\n\nCONTENIDO DEL PAQUETE (16 archivos · 4,45 MB · ya descargados en local en materiales/2026-12-09-documentacion-laboral-anabel-fernandez/):\n• CALCULO INDEMNIZACIÓN DESPIDO IMPROCEDENTE.pdf (215 KB)\n• CAUSAS DE EXTINCION.docx (144 KB)\n• COMUNICACIÓN DE AUDIENCIA PREVIA.pdf (89 KB)\n• Carta de Despido.pdf (223 KB)\n• DEMANDA_DESPIDO_ANONIMIZADA.docx (40 KB)\n• DESPIDO DISCIPLINARIO 2025.pdf (162 KB)\n• DESPIDO RESOLUCION Y SUSPENSION.docx (156 KB)\n• Despido objetivo.docx (859 KB)\n• EXTINCION DESPIDO Y SUSPENSION.docx (166 KB)\n• NÓMINAS.pdf (1,0 MB)\n• PAPELETA CONCILIACION DESPIDO OBJETIVO.docx (20 KB)\n• PAPELETA CONCILIACION SANCION.docx (19 KB)\n• PAPELETA DESPIDO.docx (38 KB)\n• PRESENTACIÓN_CausasExtinciónContrato..pdf (259 KB)\n• PRESENTACIÓN_SUSPENSIÓNDELCONTRATO.pdf (311 KB)\n• SUSPENSION DE CONTRATO.docx (835 KB)\n\nNota: D.ª Ana Isabel «Anabel» Fernández López impartió la sesión del miércoles 9 de diciembre (16:30–19:30) y volverá el jueves 10 dic (18:30–20:00) y el viernes 18 dic (18:30–20:00 con Miguel Orantes).',
+  source:'Patricia · Administración del Máster de la Abogacía – ICA Coruña (4 dic 2026, 12:54 h)',
+  attachments:[
+   {name:'Apuntes propios 9 dic · Ana Isabel Fernández López (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',kind:'CPROC ↗'},
+   {name:'Ver bloque: Extinción del contrato y despidos',subjectRef:'Abogacía|Derecho laboral|4',kind:'Asignatura ↗'},
+   {name:'Abrir correo original en Outlook (WeTransfer)',url:outlookUrl,kind:'Outlook Web'}
   ]
  },
  mail_notas_lage_19nov_3dic:{
@@ -10501,6 +10517,8 @@ const courses=[
     notes:[
      {name:'Ver nota oficial (9 / 10 ★ · 3 dic)',detailKey:'mail_notas_lage_19nov_3dic',label:'Nota oficial ↗'},
      {name:'Ver test online resuelto (9/10 con análisis de fallo)',detailKey:'test_19nov_lage',label:'Test en portal ↗'},
+     {name:'Apuntes 19 nov · Juan Lage (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',label:'CPROC ↗'},
+     {name:'Apuntes 25 nov · Juan Lage (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',label:'CPROC ↗'},
      {name:'HTML original Testmoz (revisión oficial)',url:testHtmlLageLocalUrl,label:'HTML Testmoz ↗'},
      {name:'Apuntes y guía jurídica del test (.md)',url:testMdLageLocalUrl,label:'Apuntes .md ↗'},
      {name:'LEC: Ejecución forzosa y medidas cautelares (arts. 517 y ss. · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2000-323',label:'BOE oficial ↗'}
@@ -10515,6 +10533,8 @@ const courses=[
     grade:{score:'Evaluación continua',scoreLabel:'Evaluación del módulo',detail:'Ponderación oficial: 40% Cuestionario tipo test + 60% Trabajos y casos prácticos.',detailKey:'dossiers'},
     notes:[
      {name:'Nota oficial María Carnota (10 / 10 ★ · 2 dic)',detailKey:'mail_notas_carnota_sesion3_2dic',label:'Nota oficial ↗'},
+     {name:'Apuntes 23 nov · María Carnota (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',label:'CPROC ↗'},
+     {name:'Apuntes 23 nov · Rita Goimil (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',label:'CPROC ↗'},
      {name:'Test online Rita Goimil (10/10 aciertos · Pleno ★)',detailKey:'test_23nov_goimil',label:'Test Goimil ↗'},
      {name:'Test online María Carnota (10/10 aciertos · Pleno ★)',detailKey:'test_23nov_carnota',label:'Test en portal ↗'},
      {name:'HTML original Testmoz (revisión oficial)',url:testHtmlCarnota3LocalUrl,label:'HTML Testmoz ↗'},
@@ -10532,6 +10552,8 @@ const courses=[
     grade:{score:'Evaluación continua',scoreLabel:'Evaluación del módulo',detail:'Ponderación oficial: 40% Cuestionario tipo test + 60% Trabajos y casos prácticos.',detailKey:'dossiers'},
     notes:[
      {name:'Nota oficial Elena Miranda (8.5 / 10 · 3 dic)',detailKey:'mail_notas_miranda_24nov_3dic',label:'Nota oficial ↗'},
+     {name:'Apuntes 24 nov · Elena de Miranda Osset (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',label:'CPROC ↗'},
+     {name:'Práctica entregada: Gestión económica de los procesos (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',label:'CPROC ↗'},
      {name:'Práctica: Caso Práctico Gestión económica (Entregada 24 nov · Vídeo MOV)',detailKey:'entrega_miranda_caso_gestion_economica',label:'Entrega en CPROC ↗'},
      {name:'Test online Elena Miranda (10/10 aciertos · Pleno ★)',detailKey:'test_24nov_miranda',label:'Test en portal ↗'},
      {name:'HTML original Testmoz (revisión oficial)',url:testHtmlMirandaLocalUrl,label:'HTML Testmoz ↗'},
@@ -10545,8 +10567,9 @@ const courses=[
     period:'27 nov 2026 · Horario: 18:45 – 20:45',
     startDate:'2026-11-27',
     teachers:['Juan Lage Fdez-Cervera'],
-    grade:{score:'⏳ Por venir · 27 nov',detail:'Jura de cuentas (art. 34 LEC), tributación e IVA en la procura.',detailKey:'materials'},
+    grade:{score:'✓ Impartida · 27 nov',detail:'Jura de cuentas (art. 34 LEC), tributación e IVA en la procura. Apuntes guardados .',detailKey:'materials'},
     notes:[
+     {name:'Apuntes 27 nov · Juan Lage (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',label:'CPROC ↗'},
      {name:'Procedimiento de cuenta del procurador (art. 34 LEC · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2000-323',label:'BOE oficial ↗'}
     ],
     mails:['materials']
@@ -10854,6 +10877,7 @@ const courses=[
     teachers:['Profesorado UDC · Derecho Laboral'],
     grade:{score:'✓ Impartida · 1 dic',detail:'Modalidades contractuales, jornada, horas extraordinarias y descansos.',detailKey:'mail_sede_laboral_1a3dic_30nov'},
     notes:[
+     {name:'Apuntes propios 1 dic · Jesús (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',label:'CPROC ↗'},
      {name:'Estatuto de los Trabajadores consolidado (RD Leg. 2/2015 · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',label:'BOE oficial ↗'}
     ],
     mails:['mail_sede_laboral_1a3dic_30nov']
@@ -10865,6 +10889,8 @@ const courses=[
     teachers:['Profesorado UDC · Derecho Laboral'],
     grade:{score:'✓ Impartida · 2–3 dic',detail:'Grupos profesionales, movilidad funcional, movilidad geográfica y MSCT (art. 41 ET).',detailKey:'mail_sede_laboral_1a3dic_30nov'},
     notes:[
+     {name:'Apuntes propios 2 dic · Tito Arufe (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',label:'CPROC ↗'},
+     {name:'Apuntes propios 3 dic · Jesús (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',label:'CPROC ↗'},
      {name:'Estatuto de los Trabajadores (arts. 39 a 41 ET · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',label:'BOE oficial ↗'}
     ],
     mails:['mail_sede_laboral_1a3dic_30nov']
@@ -10876,6 +10902,7 @@ const courses=[
     teachers:['Profesorado UDC · Derecho Laboral'],
     grade:{score:'✓ Impartida · 3 dic',detail:'Art. 42 y 43 ET, responsabilidades solidarias y cesión ilegal de trabajadores.',detailKey:'mail_sede_laboral_1a3dic_30nov'},
     notes:[
+     {name:'Apuntes propios 3 dic · Jesús (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',label:'CPROC ↗'},
      {name:'Estatuto de los Trabajadores (arts. 42 y 43 ET · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',label:'BOE oficial ↗'}
     ],
     mails:['mail_sede_laboral_1a3dic_30nov']
@@ -10895,13 +10922,15 @@ const courses=[
     name:'Extinción del contrato y despidos',
     period:'9, 10 y 11 dic 2026 · Aula Máster ICACOR (10–11 dic: 16:30–18:00 y 18:30–20:00 · Aviso 9 dic)',
     startDate:'2026-12-09',
-    teachers:['Blanca Fernández-Chao','María Luisa Tato','Ana Isabel Fernández López','Esther Segura','Miguel Orantes'],
-    grade:{score:'🟢 En curso · 9, 10 y 11 dic',detail:'9 dic: 3 h Blanca Fernández-Chao · 10 dic: 16:30–18:00 María Luisa Tato y 18:30–20:00 Ana Isabel Fernández López · 11 dic: 16:30–18:00 Esther Segura y 18:30–20:00 Miguel Orantes (Nuevo horario Patricia 9 dic).',detailKey:'mail_cronograma_laboral_9dic'},
+    teachers:['Ana Isabel Fernández López','María Luisa Tato','Esther Segura','Miguel Orantes'],
+    grade:{score:'🟢 En curso · 9, 10 y 11 dic',detail:'9 dic: 3 h Ana Isabel Fernández López (impartida ✓) · 10 dic: 16:30–18:00 María Luisa Tato y 18:30–20:00 Ana Isabel Fernández López · 11 dic: 16:30–18:00 Esther Segura y 18:30–20:00 Miguel Orantes (Cuadrante corregido 9 dic).',detailKey:'mail_cronograma_laboral_9dic'},
     notes:[
+     {name:'Apuntes propios 9 dic · Ana Isabel Fernández López (Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas',label:'CPROC ↗'},
+     {name:'Documentación oficial de clase (16 archivos PDF/DOCX · D.ª Ana Isabel Fernández · descargados)',detailKey:'mail_doc_anabel_4dic',label:'Ver 16 archivos ↗'},
      {name:'Estatuto de los Trabajadores (arts. 49 a 56 ET · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',label:'BOE oficial ↗'},
      {name:'Ley Reguladora de la Jurisdicción Social (LRJS 36/2011 · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936',label:'BOE oficial ↗'}
     ],
-    mails:['mail_cronograma_laboral_9dic','mail_cronograma_dic_2dic']
+    mails:['mail_doc_anabel_4dic','mail_cronograma_laboral_9dic','mail_cronograma_dic_2dic']
    },
    {
     name:'Negociación colectiva, sindicatos y huelga',
@@ -11317,7 +11346,7 @@ const teacherDirectory=[
   ],
   mails:[{title:'Test online Testmoz (23 nov · 10/10 ★)',key:'test_23nov_goimil'},{title:'Calificaciones oficiales del 27/10/2026 (Nota: 10/10 ★)',key:'mail_rita_goimil_27oct'},{title:'Carta de presentación oficial (21 oct)',key:'presentation_goimil_21oct'}],
   practices:[{title:'Test online Testmoz Sesión 2: Ejecución no dineraria, UE y especialidades (10/10 aciertos)',status:'10 / 10 ★ (Sobresaliente pleno)',key:'test_23nov_goimil'},{title:'Actividades evaluables del 27 oct (Test 4 + Trabajos 6)',status:'10 / 10 (Sobresaliente ★) ✓',key:'mail_rita_goimil_27oct'},{title:'Caso práctico 1: Ejecución de condena no dineraria',status:'Hecho en clase ✓ (23-24 nov)',key:'entrega_goimil_caso1_no_dineraria'},{title:'Caso práctico 2: Aseguramiento de pensiones de alimentos en país comunitario',status:'Hecho en clase ✓ (23-24 nov)',key:'entrega_goimil_caso2_pensiones_alimentos'},{title:'Caso práctico 3: Oposición a la ejecución título judicial europeo',status:'Hecho en clase ✓ (23-24 nov)',key:'entrega_goimil_caso3_oposicion_titulo_europeo'}],
-  driveFiles:[],
+  driveFiles:[{name:'23 11_Rita (Apuntes en Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas'}],
   notes:[{title:'Ley 5/2012 de mediación civil y mercantil (BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2012-9112',urlLabel:'BOE oficial ↗'}]
  },
  {
@@ -11357,7 +11386,9 @@ const teacherDirectory=[
    {title:'Test online Testmoz Sesión 2: Recursos, ejecución, costas y nulidad (10 preguntas)',status:'Cuestionario oficial',key:'test_2nov_carnota'},
    {title:'Test online Testmoz Sesión 1: Registros, notarías y administraciones (10 preguntas)',status:'Cuestionario oficial',key:'test_28oct_carnota'}
   ],
-  driveFiles:[],
+  driveFiles:[
+   {name:'23 11_María Carnota (Apuntes en Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas'}
+  ],
   notes:[
    {title:'Test online Sesión 3 Testmoz: Subastas y Concursal (HTML original Testmoz)',name:'Test online Sesión 3 Testmoz (HTML original Testmoz)',url:testHtmlCarnota3LocalUrl,urlLabel:'Ver test 3 HTML ↗',label:'Ver test 3 HTML ↗'},
    {title:'Test resuelto Sesión 3 con 10 preguntas y fundamentos (.md)',name:'Test resuelto Sesión 3 con 10 preguntas y fundamentos (.md)',url:testMdCarnota3LocalUrl,urlLabel:'Ver test 3 .md ↗',label:'Ver test 3 .md ↗'},
@@ -11563,7 +11594,11 @@ const teacherDirectory=[
    {title:'Cambios en el cronograma del Máster: 19–20 nov (Juan Lage / Fernando Lousada)',key:'mail_cambios_cronograma_2nov'}
   ],
   practices:[],
-  driveFiles:[],
+  driveFiles:[
+   {name:'19 11_Juan Lage (Apuntes en Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas'},
+   {name:'25 11_Juan Lage (Apuntes en Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas'},
+   {name:'27 11_Juan Lage (Apuntes en Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas'}
+  ],
   notes:[
    'Test oficial en Testmoz completado el 19 nov con 9/10 aciertos (Sobresaliente).',
    'Cambio de cronograma (2 nov): la clase de Proceso de ejecución se adelantó al jueves 19 de noviembre (09:30–12:00 y 16:30–19:00 h).'
@@ -11581,7 +11616,10 @@ const teacherDirectory=[
   ],
   mails:[{title:'Resultados oficiales Sesión 24/11: 8.5 / 10 (3 dic)',key:'mail_notas_miranda_24nov_3dic'},{title:'Test online Testmoz (24 nov · 10/10 ★)',key:'test_24nov_miranda'},{title:'Rectificación: Presentación y Auto 30/09/2026 (19 nov)',key:'mail_elena_miranda_19nov'}],
   practices:[{title:'Test online Testmoz: Gestión económica del proceso, tasas e impuestos (10/10 aciertos)',status:'10 / 10 ★ (Sobresaliente pleno)',key:'test_24nov_miranda'},{title:'Caso Práctico: Gestión económica del proceso (24 11 2026)',status:'Entregada en CPROC ✓ (24 nov · Vídeo MOV)',key:'entrega_miranda_caso_gestion_economica'}],
-  driveFiles:[],
+  driveFiles:[
+   {name:'24 11_Elena de Miranda Osset (Apuntes en Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas'},
+   {name:'Gestión económica de los procesos_Raquel Escudero (Práctica en Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas'}
+  ],
   notes:[
    'Test oficial en Testmoz completado el 24 nov con 10/10 aciertos (Sobresaliente pleno ★).'
   ]
@@ -11725,12 +11763,11 @@ const teacherDirectory=[
  {
   name:'Blanca Fernández-Chao',
   branch:'Abogacía',
-  role:'Docente · Derecho del Trabajo (Extinción del contrato y Procedimiento laboral)',
-  gradeBadge:'⚖️ Laboral · 9 y 17 dic (16:30–19:30)',
-  summary:'Docente de Derecho laboral en el Aula Máster ICACOR: sesión del miércoles 9 de diciembre (16:30–19:30) y nueva sesión el jueves 17 de diciembre de 16:30 a 19:30 (mañana: 09:30–12:30) según cuadrante corregido del 9 dic.',
-  grade:{score:'⚖️ 9 y 17 dic · 16:30–19:30',scoreLabel:'Cuadrante corregido (9 dic)',detail:'9 dic: 16:30–19:30 (3 h). 17 dic: 16:30–19:30 (3 h · errata corregida por Administración el 9 dic; mañana 09:30–12:30).',detailKey:'mail_cronograma_laboral_9dic'},
+  role:'Docente · Derecho del Trabajo (Procedimiento laboral)',
+  gradeBadge:'⚖️ Laboral · 17 dic (16:30–19:30)',
+  summary:'Docente de Derecho laboral en el Aula Máster ICACOR: sesión el jueves 17 de diciembre de 16:30 a 19:30 (mañana: 09:30–12:30) según cuadrante corregido del 9 dic. (La sesión del 9 dic fue impartida por D.ª Ana Isabel Fernández López).',
+  grade:{score:'⚖️ 17 dic · 16:30–19:30',scoreLabel:'Cuadrante corregido (9 dic)',detail:'17 dic: 16:30–19:30 (3 h · errata corregida por Administración el 9 dic; mañana 09:30–12:30).',detailKey:'mail_cronograma_laboral_9dic'},
   sessions:[
-   {date:'2026-12-09',dayLabel:'Miércoles 9 dic 2026',time:'16:30 – 19:30',hours:'3 horas',topic:'Extinción del contrato y despidos',place:'Aula Máster ICACOR (Colegio de Abogados)'},
    {date:'2026-12-17',dayLabel:'Jueves 17 dic 2026',time:'16:30 – 19:30',hours:'3 horas (mañana 09:30–12:30)',topic:'Procedimiento laboral / Laboral (Cuadrante corregido 9 dic)',place:'Aula Máster ICACOR (Colegio de Abogados)'}
   ],
   mails:[
@@ -11740,27 +11777,33 @@ const teacherDirectory=[
   practices:[],
   driveFiles:[],
   notes:[
-   {title:'Estatuto de los Trabajadores (arts. 49 a 56 ET · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',urlLabel:'BOE oficial ↗'}
+   {title:'Ley Reguladora de la Jurisdicción Social (LRJS 36/2011 · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936',urlLabel:'BOE oficial ↗'}
   ]
  },
  {
   name:'Ana Isabel Fernández López',
   branch:'Abogacía',
   role:'Docente · Derecho del Trabajo y de la Seguridad Social (Anabel Fernández López)',
-  gradeBadge:'⚖️ Laboral · 10 y 18 dic (18:30–20:00)',
-  summary:'Docencia en el bloque de Derecho laboral en el Aula Máster ICACOR (también citada como Anabel Fernández López). Nuevo horario Patricia 9 dic (turno tarde): 10 dic (18:30–20:00) y 18 dic (18:30–20:00 junto con Miguel Orantes).',
-  grade:{score:'⚖️ 10 y 18 dic · 18:30–20:00',scoreLabel:'Nuevo horario (9 dic)',detail:'Sesiones asignadas según comunicado oficial del 9 dic (turno de tarde): 10 dic (18:30–20:00) y 18 dic (18:30–20:00 junto con Miguel Orantes).',detailKey:'mail_cronograma_laboral_9dic'},
+  gradeBadge:'⚖️ Laboral · 9, 10 y 18 dic',
+  summary:'Docencia en el bloque de Derecho laboral en el Aula Máster ICACOR (también citada como Anabel Fernández López): impartió la sesión del miércoles 9 dic (16:30–19:30 · 16 archivos de documentación oficial y apuntes en Drive) y tiene asignadas las sesiones del 10 dic (18:30–20:00) y 18 dic (18:30–20:00 junto con Miguel Orantes).',
+  grade:{score:'⚖️ 9, 10 y 18 dic',scoreLabel:'9 dic impartida ✓ · Nuevo horario (9 dic)',detail:'9 dic: 16:30–19:30 (3 h · impartida ✓ · documentación 4 dic descargada). 10 dic: 18:30–20:00 (1,5 h). 18 dic: 18:30–20:00 (1,5 h junto con Miguel Orantes).',detailKey:'mail_doc_anabel_4dic'},
   sessions:[
+   {date:'2026-12-09',dayLabel:'Miércoles 9 dic 2026',time:'16:30 – 19:30',hours:'3 horas (Impartida ✓)',topic:'Extinción del contrato, despidos y suspensión (16 archivos de documentación)',place:'Aula Máster ICACOR (Colegio de Abogados)'},
    {date:'2026-12-10',dayLabel:'Jueves 10 dic 2026',time:'18:30 – 20:00',hours:'1,5 horas (mañana 11:30–13:00)',topic:'Extinción del contrato y despidos / Laboral',place:'Aula Máster ICACOR (Colegio de Abogados)'},
    {date:'2026-12-18',dayLabel:'Viernes 18 dic 2026',time:'18:30 – 20:00',hours:'1,5 horas (con Miguel Orantes)',topic:'Protección por desempleo y Laboral',place:'Aula Máster ICACOR (Colegio de Abogados)'}
   ],
   mails:[
+   {title:'Documentación Derecho Laboral (16 archivos · 4 dic · descargados)',key:'mail_doc_anabel_4dic'},
    {title:'Nuevos horarios de las clases de Laboral (10–18 dic · cuadrante corregido · 9 dic)',key:'mail_cronograma_laboral_9dic'},
    {title:'Modificaciones en el Cronograma de diciembre (2 dic · histórico)',key:'mail_cronograma_dic_2dic'}
   ],
   practices:[],
-  driveFiles:[],
+  driveFiles:[
+   {name:'9 12_Anabel Fernández (Apuntes propios en Google Docs)',url:'https://www.icpcoruna.com/copia-de-entrega-de-tareas'}
+  ],
   notes:[
+   {title:'Documentación oficial de clase (16 archivos PDF/DOCX · descargados en local)',detailKey:'mail_doc_anabel_4dic',urlLabel:'Ver 16 archivos ↗'},
+   {title:'Estatuto de los Trabajadores (arts. 49 a 56 ET · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',urlLabel:'BOE oficial ↗'},
    {title:'Ley General de la Seguridad Social (LGSS RD Leg. 8/2015 · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724',urlLabel:'BOE oficial ↗'}
   ]
  },
