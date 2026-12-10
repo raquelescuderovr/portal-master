@@ -110,8 +110,8 @@ def generate_student_portal_html(html: str) -> str:
                 if 'ENTREGADA:' in ev or 'ENTREGADO' in ev or 'Calificación oficial:' in ev or 'Test online realizado:' in ev or 'Test online completado:' in ev or 'personal_calendar_sync' in ev or 'Pilates' in ev or 'Ortodix' in ev:
                     continue
                 # Limpiar notas y calificaciones fijas de los eventos del calendario
-                ev = re.sub(r"kind:\s*'Clase \+ (?:Pruebas|Nota|Test) \([^']*\)'", "kind:'Clase · Procura'", ev)
-                ev = re.sub(r"mailKey:\s*'(?:grades|mail_deontologia_ana_vazquez|mail_carmen_belo_13oct)',?\s*", "", ev)
+                ev = re.sub(r"kind:\s*'Clase \+ (?:Pruebas|Nota(?: oficial)?|Test) \([^']*\)'", "kind:'Clase · Procura'", ev)
+                ev = re.sub(r"mailKey:\s*'(?:grades|mail_deontologia_ana_vazquez|mail_carmen_belo_13oct|mail_rita_goimil_27oct|mail_notas_[a-zA-Z0-9_]+|mail_nota_[a-zA-Z0-9_]+|mail_calificacion_[a-zA-Z0-9_]+)',?\s*", "", ev)
                 ev = re.sub(r"detailKey:\s*'test_16oct',?\s*", "", ev)
                 clean_evs.append(ev)
             if clean_evs:
@@ -196,8 +196,9 @@ def generate_student_portal_html(html: str) -> str:
     # 4. LIMPIAR OBJETO DETAILS Y MAILSUMMARIES (NOTAS PERSONALES Y CITAS MÉDICAS)
     # -------------------------------------------------------------
     # Limpiar claves de notas en mailSummaries
-    for k in ['mail_carolina_carlos_23oct', 'mail_carlos_sanchez_2oct', 'mail_carmen_belo_13oct', 'mail_digna_dataforum_26oct', 'mail_acuse_mediacion_29oct', 'mail_acuse_demanda_civil_6nov', 'mail_acuse_ficha_raquel_24sep', 'mail_deontologia_ana_vazquez', 'grades', 'procura_resultados']:
+    for k in ['mail_carolina_carlos_23oct', 'mail_carlos_sanchez_2oct', 'mail_carmen_belo_13oct', 'mail_digna_dataforum_26oct', 'mail_acuse_mediacion_29oct', 'mail_acuse_demanda_civil_6nov', 'mail_acuse_ficha_raquel_24sep', 'mail_deontologia_ana_vazquez', 'mail_rita_goimil_27oct', 'grades', 'procura_resultados']:
         html = re.sub(rf'\s*{k}:\s*\'[^\']*?\',?', '', html)
+    html = re.sub(r"\s*(?:mail_notas_|mail_nota_|mail_calificacion_)[a-zA-Z0-9_]+:\s*'[^']*?',?", '', html)
 
     def remove_details_key(content: str, key: str) -> str:
         pattern = re.compile(rf'\s*{key}\s*:\s*\{{', re.DOTALL)
@@ -232,7 +233,8 @@ def generate_student_portal_html(html: str) -> str:
         return content
 
     # Conservamos todos los cuestionarios didácticos (test_16oct, test_20oct_sandra, test_28oct_carnota, test_29oct_susana, test_30oct_susana, test_2nov_carnota)
-    for k in ['personal_calendar_sync', 'grades', 'mail_deontologia_ana_vazquez', 'mail_carlos_sanchez_2oct', 'mail_carolina_carlos_23oct', 'mail_carmen_belo_13oct', 'mail_digna_dataforum_26oct', 'mail_acuse_mediacion_29oct', 'mail_acuse_ficha_raquel_24sep', 'procura_resultados', 'all_tests_summary']:
+    dynamic_grade_keys = sorted(set(re.findall(r'\b((?:mail_notas_|mail_nota_|mail_calificacion_)[a-zA-Z0-9_]+)\s*:\s*\{', html)))
+    for k in ['personal_calendar_sync', 'grades', 'mail_deontologia_ana_vazquez', 'mail_carlos_sanchez_2oct', 'mail_carolina_carlos_23oct', 'mail_carmen_belo_13oct', 'mail_digna_dataforum_26oct', 'mail_acuse_mediacion_29oct', 'mail_acuse_ficha_raquel_24sep', 'mail_rita_goimil_27oct', 'procura_resultados', 'all_tests_summary'] + dynamic_grade_keys:
         html = remove_details_key(html, k)
 
     # Neutralizar menciones a calificaciones personales en los detalles de los 6 tests oficiales
@@ -536,6 +538,17 @@ def generate_student_portal_html(html: str) -> str:
     html = html.replace("Práctica de MASC de demanda de divorcio entregada.", "Incluye práctica de MASC de demanda de divorcio.")
     html = re.sub(r"\((?:10/10|9/10|20/20) aciertos · HTML original\)", "(HTML original Testmoz)", html)
     html = html.replace("Revisión oficial Testmoz (9/10 · HTML conservado)", "Revisión oficial Testmoz (HTML conservado)")
+    # Limpiar notas oficiales de Rita Goimil y sesión 23 nov en asignaturas/docentes del portal de estudiantes
+    html = html.replace(" · Doble 10 / 10 ★ oficial", "")
+    html = html.replace("{name:'Nota oficial Rita Goimil (10 / 10 ★ · 10 dic)',detailKey:'mail_notas_goimil_23nov_10dic',label:'Nota oficial ↗'},\n     ", "")
+    html = html.replace("'mail_notas_goimil_23nov_10dic',", "")
+    html = html.replace("{title:'Resultados oficiales Sesión 23/11: 10 / 10 ★ (10 dic)',key:'mail_notas_goimil_23nov_10dic'},", "")
+    html = html.replace("{title:'Calificaciones oficiales del 27/10/2026 (Nota: 10/10 ★)',key:'mail_rita_goimil_27oct'},", "")
+    html = html.replace("{title:'Actividades evaluables del 23 nov (Test 4/4 + Trabajos 6/6)',status:'10 / 10 ★ (Sobresaliente pleno · 10 dic) ✓',key:'mail_notas_goimil_23nov_10dic'},", "")
+    html = html.replace("{title:'Actividades evaluables del 27 oct (Test 4 + Trabajos 6)',status:'10 / 10 (Sobresaliente ★) ✓',key:'mail_rita_goimil_27oct'},", "")
+    html = html.replace(" · 6/6 en Trabajos", "")
+    html = html.replace(" Dos plenos oficiales de 10 / 10 (Test 4/4 + Trabajos 6/6) en las sesiones del 27 oct y 23 nov.", "")
+    html = re.sub(r"\s*breakdown:\[\s*\{label:'Sesión 23 nov[^]]*\],", "", html, flags=re.DOTALL)
 
     # Neutralizar gradeRecords: conservar los 6 cuestionarios tipo test (type:'test') y limpiar las notas personales de Raquel
     m_gr = re.search(r'(const gradeRecords\s*=\s*\[)(.*?)(\];\s*const)', html, re.DOTALL)
