@@ -5108,7 +5108,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <div class="term-box-badge">1.er Cuatrimestre</div>
       <div class="term-box-period">1 oct 2026 — 31 ene 2027</div>
       <div class="term-box-footer">
-        <span>Revisión: 10 dic 2026</span>
+        <span>Revisión: 21 dic 2026</span>
         <span class="term-status-dot">● Al día</span>
       </div>
     </div>
@@ -6903,6 +6903,7 @@ const gradeRecords=[
 ];
 
 const deliveries=[
+ {date:new Date(2027,0,8),title:'Contestación al juicio del 22 de enero',teacher:'Profesorado correspondiente',subject:'Práctica Procesal',subjectRef:'Abogacía|Técnicas instrumentales|3',status:'⏳ Pendiente (Plazo: 08/01/2027 · Asignada: 21 dic 2026)',submitted:false,detailKey:'entrega_contestaci_n_al_juicio_de',details:'Redacción y presentación de la contestación previa al juicio señalado para el 22 de enero de 2027.'},
  {
   date:new Date(2026,10,25),
   title:'Caso Práctico: Gestión económica del proceso (D.ª Elena de Miranda Osset)',
@@ -7483,6 +7484,19 @@ const mailSummaries={
 };
 
 const details={
+ entrega_contestaci_n_al_juicio_de:{
+  isDelivery:true,
+  kicker:'Práctica ICACOR · Práctica Procesal',
+  title:'Contestación al juicio del 22 de enero',
+  date:'Publicada: 21 dic 2026 · Plazo: 08/01/2027',
+  teacher:'Profesorado correspondiente',
+  subjectRef:'Abogacía|Técnicas instrumentales|3',
+  body:'Redacción y presentación de la contestación previa al juicio señalado para el 22 de enero de 2027.',
+  source:'Colegio de Abogados de A Coruña (ICACOR)',
+  attachments:[
+   {name:'Enviar práctica a secretariatecnico@icacor.org',url:'mailto:secretariatecnico@icacor.org',kind:'Correo oficial ICACOR'}
+  ]
+ },
  mail_cronograma_laboral_9dic:{
   kicker:'Aviso Oficial Urgente · Cuadrante Corregido de Laboral (10–18 dic)',
   title:'Nuevos horarios de las clases de Laboral (errata corregida · 10 al 18 de diciembre de 2026)',
@@ -11482,6 +11496,7 @@ const courses=[
     teachers:['Luis Merino'],
     grade:{score:'⏸️ Suspendidos · Nueva fecha pdte.',detail:'Suspendidos los simulados de los días 26 y 30 de noviembre hasta nueva fecha que se notificará (aviso Administración del 2 nov).',detailKey:'mail_cambios_cronograma_2nov'},
     notes:[
+     {name:'Práctica: Contestación al juicio del 22 de enero',detailKey:'entrega_contestaci_n_al_juicio_de',label:'Ver práctica ↗'},
      {name:'Guiones de sala y asignación de casos para juicios simulados',url:driveFolderUrl,label:'Carpeta Drive ↗'}
     ],
     mails:['mail_cambios_cronograma_2nov','schedule']
