@@ -5321,7 +5321,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <div class="term-box-badge">1.er Cuatrimestre</div>
       <div class="term-box-period">1 oct 2026 — 31 ene 2027</div>
       <div class="term-box-footer">
-        <span>Revisión: 21 dic 2026</span>
+        <span>Revisión: 22 dic 2026</span>
         <span class="term-status-dot">● Al día</span>
       </div>
     </div>
@@ -6492,6 +6492,7 @@ const gradeRecords=[
 ];
 
 const deliveries=[
+ {date:new Date(2027,0,18),title:'Contestación a la demanda de Juicio Verbal (D.ª Digna Braña)',teacher:'Digna Braña',subject:'Práctica Procesal Civil',subjectRef:'Abogacía|Técnicas instrumentales|3',status:'⏳ Pendiente de marcar',submitted:false,detailKey:'entrega_contestaci_n_a_la_demanda',details:'Redacción de escrito de contestación a la demanda de juicio verbal a partir de los documentos facilitados (demanda y datos para contestación). Recibido por correo el 22/12/2026 y con fecha límite de entrega el 18 de enero de 2027.'},
  {date:new Date(2027,0,8),title:'Contestación al juicio del 22 de enero',teacher:'Profesorado correspondiente',subject:'Práctica Procesal',subjectRef:'Abogacía|Técnicas instrumentales|3',status:'⏳ Pendiente de marcar',submitted:false,detailKey:'entrega_contestaci_n_al_juicio_de',details:'Redacción y presentación de la contestación previa al juicio señalado para el 22 de enero de 2027.'},
  {
   date:new Date(2026,10,25),
@@ -7027,6 +7028,19 @@ const mailSummaries={
 };
 
 const details={
+ entrega_contestaci_n_a_la_demanda:{
+  isDelivery:true,
+  kicker:'Práctica ICACOR · Práctica Procesal Civil',
+  title:'Contestación a la demanda de Juicio Verbal (D.ª Digna Braña)',
+  date:'Publicada: 22 dic 2026 · Plazo: 18/01/2027',
+  teacher:'Digna Braña',
+  subjectRef:'Abogacía|Técnicas instrumentales|3',
+  body:'Redacción de escrito de contestación a la demanda de juicio verbal a partir de los documentos facilitados (demanda y datos para contestación). Recibido por correo el 22/12/2026 y con fecha límite de entrega el 18 de enero de 2027.',
+  source:'Colegio de Abogados de A Coruña (ICACOR)',
+  attachments:[
+   {name:'Enviar práctica a secretariatecnico@icacor.org',url:'mailto:secretariatecnico@icacor.org',kind:'Correo oficial ICACOR'}
+  ]
+ },
  entrega_contestaci_n_al_juicio_de:{
   isDelivery:true,
   kicker:'Práctica ICACOR · Práctica Procesal',
@@ -10686,6 +10700,7 @@ const courses=[
     teachers:['Fernando Lousada','Digna Braña'],
     grade:{score:'⏳ Por venir · 17 nov',detail:'Técnicas de informe oral, conclusiones y celebración de vista en juicio ordinario y verbal.',detailKey:'materials'},
     notes:[
+     {name:'Práctica: Contestación a la demanda de Juicio Verbal (D.ª Digna Braña)',detailKey:'entrega_contestaci_n_a_la_demanda',label:'Ver práctica ↗'},
      {name:'LEC: Del juicio verbal (arts. 437 y ss. · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2000-323',label:'BOE oficial ↗'}
     ],
     mails:[]
@@ -11445,7 +11460,8 @@ const teacherDirectory=[
    {date:'2026-11-17',dayLabel:'Martes 17 nov 2026',time:'18:45 – 20:45',hours:'2 horas',topic:'El juicio verbal: especialidades procedimentales y vista oral',place:'Colegio de Abogados (A Coruña)'}
   ],
   mails:[],
-  practices:[],
+  practices:[
+   {title:'Contestación a la demanda de Juicio Verbal (D.ª Digna Braña)',status:'⏳ Pendiente (Plazo: 18/01/2027 · Asignada: 22 dic 2026)',key:'entrega_contestaci_n_a_la_demanda'},],
   driveFiles:[],
   notes:[]
  },
