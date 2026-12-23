@@ -154,6 +154,7 @@ def generate_student_portal_html(html: str) -> str:
             'test_30oct_susana',
             'test_2nov_carnota',
             'mail_deontologia_ana_vazquez',
+            'mail_chony_caso4_pruebas_21dic',
             'procura_resultados',
             'grades'
         }
@@ -196,7 +197,7 @@ def generate_student_portal_html(html: str) -> str:
     # 4. LIMPIAR OBJETO DETAILS Y MAILSUMMARIES (NOTAS PERSONALES Y CITAS MÉDICAS)
     # -------------------------------------------------------------
     # Limpiar claves de notas en mailSummaries
-    for k in ['mail_carolina_carlos_23oct', 'mail_carlos_sanchez_2oct', 'mail_carmen_belo_13oct', 'mail_digna_dataforum_26oct', 'mail_acuse_mediacion_29oct', 'mail_acuse_demanda_civil_6nov', 'mail_acuse_ficha_raquel_24sep', 'mail_deontologia_ana_vazquez', 'mail_rita_goimil_27oct', 'grades', 'procura_resultados']:
+    for k in ['mail_carolina_carlos_23oct', 'mail_carlos_sanchez_2oct', 'mail_carmen_belo_13oct', 'mail_digna_dataforum_26oct', 'mail_acuse_mediacion_29oct', 'mail_acuse_demanda_civil_6nov', 'mail_acuse_ficha_raquel_24sep', 'mail_deontologia_ana_vazquez', 'mail_rita_goimil_27oct', 'mail_chony_caso4_pruebas_21dic', 'grades', 'procura_resultados']:
         html = re.sub(rf'\s*{k}:\s*\'[^\']*?\',?', '', html)
     html = re.sub(r"\s*(?:mail_notas_|mail_nota_|mail_calificacion_)[a-zA-Z0-9_]+:\s*'[^']*?',?", '', html)
 
@@ -234,7 +235,7 @@ def generate_student_portal_html(html: str) -> str:
 
     # Conservamos todos los cuestionarios didácticos (test_16oct, test_20oct_sandra, test_28oct_carnota, test_29oct_susana, test_30oct_susana, test_2nov_carnota)
     dynamic_grade_keys = sorted(set(re.findall(r'\b((?:mail_notas_|mail_nota_|mail_calificacion_)[a-zA-Z0-9_]+)\s*:\s*\{', html)))
-    for k in ['personal_calendar_sync', 'grades', 'mail_deontologia_ana_vazquez', 'mail_carlos_sanchez_2oct', 'mail_carolina_carlos_23oct', 'mail_carmen_belo_13oct', 'mail_digna_dataforum_26oct', 'mail_acuse_mediacion_29oct', 'mail_acuse_ficha_raquel_24sep', 'mail_rita_goimil_27oct', 'procura_resultados', 'all_tests_summary'] + dynamic_grade_keys:
+    for k in ['personal_calendar_sync', 'grades', 'mail_deontologia_ana_vazquez', 'mail_carlos_sanchez_2oct', 'mail_carolina_carlos_23oct', 'mail_carmen_belo_13oct', 'mail_digna_dataforum_26oct', 'mail_acuse_mediacion_29oct', 'mail_acuse_ficha_raquel_24sep', 'mail_rita_goimil_27oct', 'mail_chony_caso4_pruebas_21dic', 'procura_resultados', 'all_tests_summary'] + dynamic_grade_keys:
         html = remove_details_key(html, k)
 
     # Neutralizar menciones a calificaciones personales en los detalles de los 6 tests oficiales
@@ -256,6 +257,30 @@ def generate_student_portal_html(html: str) -> str:
     html = html.replace('Itinerario personalizado DATAfórum (PDF elaborado)', 'Programa oficial DATAfórum Justicia 2026')
     html = html.replace('2026-10-22-resolucion-caso-practico-sandra-mosteiro-raquel-escudero.md', '')
     html = html.replace('2026-10-22-grabacion-entrega-caso-practico-sandra-mosteiro.mov', '')
+    # Limpiar menciones personales de entregas de diciembre/enero (Digna Braña y Caso 4 de Chony)
+    html = html.replace("   {name:'✉️ Correo pruebas Caso 4 · Chony (21 dic)',detailKey:'mail_chony_caso4_pruebas_21dic',kind:'Correo docente'},\n", "")
+    html = html.replace("   {title:'CASO 4. PRUEBA DEMANDADA INQUILINOS (21 dic)',key:'mail_chony_caso4_pruebas_21dic'},\n", "")
+    html = html.replace("'mail_chony_caso4_pruebas_21dic',", "")
+    html = html.replace("\\n\\nESTADO ACTUAL (Raquel):\\n• Escrito ya preparado y programado en Outlook para enviarse el viernes 8 de enero de 2027 a las 10:00 h (adjunto: «Contestación Juicio Verbal_Raquel Escudero.pdf») a master.abogacia@icacor.org y D.ª María Digna Braña Iglesias.", "")
+    html = html.replace(" Envío programado en Outlook para el viernes 8 de enero de 2027 a las 10:00 h.", "")
+    html = html.replace(" · Programada: 8 ene 2027 (10:00 h)", "")
+    html = html.replace(" (Programada 8 ene)", "")
+    html = html.replace(" · Programada 8 ene", "")
+    html = html.replace(" · Borrador programado en Outlook", "")
+    html = html.replace(" · programado envío 8 ene a las 10:00 h", "")
+    html = html.replace(" (programado envío: 8 ene 2027, 10:00 h)", "")
+    html = html.replace("📅 Práctica programada · 8 ene", "⏳ Práctica · Plazo 18–19 ene")
+    html = html.replace("📅 Programada para el 8 ene 2027 (10:00 h) · Plazo: 18–19 ene 2027 · Asignada: 22 dic 2026", "⏳ Pendiente (Plazo: 18–19 ene 2027)")
+    html = html.replace("Abrir envío programado en Outlook", "Abrir correo en Outlook")
+    html = html.replace(" (inquilinos, junto con Gemma Moreda Mariño) para el Caso 4 del juicio simulado", " según el caso y rol asignado para el juicio simulado")
+    html = html.replace(" (Caso 4 · Demanda inquilinos)", " (D.ª Chony Jiménez)")
+    html = html.replace(" — Caso 4 (Parte demandada inquilinos · el 20 ene es solo mañana)", " (Grupo de tarde · el 20 ene es solo mañana)")
+    html = html.replace(" (Caso 4 · inquilinos)", "")
+    html = html.replace(" (Caso 4 · Chony Jiménez)", " (Chony Jiménez)")
+    html = html.replace(" (Caso 4 · D.ª Chony Jiménez)", " (D.ª Chony Jiménez)")
+    html = html.replace(" (Caso 4)", "")
+    html = html.replace("• Parte demandante (Comunidad): Salwa — plazo para trasladar la demanda hasta el 30 de diciembre de 2026 incluido.\\n• Parte demandada (inquilinos): Raquel Escudero y Gemma Moreda Mariño (Mireia representa a María Flor).\\n• Pruebas comunicadas por Chony (21 dic, 11:06 h): interrogatorio de la parte contraria + parte médico acreditando trastorno obsesivo compulsivo.\\n", "• Traslado de la demanda por la parte actora: hasta el 30 de diciembre de 2026 incluido.\\n• Contestación según caso y parte asignada en el archivo del grupo de tarde.\\n")
+    html = html.replace("Caso 4", "Juicio simulado 22 ene")
 
     # -------------------------------------------------------------
     # 5. DESVINCULACIÓN TOTAL DE GOOGLE DRIVE Y GOOGLE DOCS
@@ -769,6 +794,12 @@ def generate_student_portal_html(html: str) -> str:
         del_content = re.sub(r"file2:'summary\.docx',?", "", del_content)
         del_content = del_content.replace("file:'ESCUDERO VALCÁRCEL-RÍOS RAQUEL PONENCIAS DATAFORUM'", "file:'APELLIDOS NOMBRE PONENCIAS DATAFORUM'")
         del_content = del_content.replace("file:'MASC Demanda de divorcio - Raquel Escudero'", "file:'Propuesta de convenio MASC y demanda de divorcio'")
+        del_content = del_content.replace("file:'Contestación Juicio Verbal_Raquel Escudero.pdf'", "file:'Contestación Juicio Verbal (PDF/Word)'")
+        del_content = del_content.replace(" Escrito ya preparado y programado en Outlook para enviarse el viernes 8 de enero de 2027 a las 10:00 h a master.abogacia@icacor.org y D.ª María Digna Braña Iglesias.", "")
+        del_content = del_content.replace(" (inquilinos, junto con Gemma Moreda Mariño) para el Caso 4 del juicio simulado", " según el caso y rol asignado para el juicio simulado")
+        del_content = del_content.replace(" Traslado de demanda por parte actora (Salwa): hasta el 30 dic 2026 incluido.", " Traslado de la demanda por la parte actora: hasta el 30 dic 2026 incluido.")
+        del_content = del_content.replace(" (Caso 4 · D.ª Chony Jiménez)", " (D.ª Chony Jiménez)")
+        del_content = del_content.replace(" (Caso 4)", "")
         # 4) Limpieza rigurosa de textos de entregas (sin estados ni fechas de entrega personales)
         del_content = del_content.replace(' en Google Drive y Markdown local.', '.')
         del_content = del_content.replace('Subida a Google Drive y enviada en CPROC', 'Plataforma oficial CPROC (MUAP)')

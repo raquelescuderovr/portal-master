@@ -5115,7 +5115,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       </span>
       <span class="nav-label-text">Correo clasificado</span>
-      <span class="nav-badge-pill badge-peach" id="sidebarNavMailBadge">88</span>
+      <span class="nav-badge-pill badge-peach" id="sidebarNavMailBadge">94</span>
     </button>
     <button class="nav-btn-calendario" data-view="calendario">
       <span class="nav-icon-pill icon-lilac">
@@ -5321,7 +5321,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <div class="term-box-badge">1.er Cuatrimestre</div>
       <div class="term-box-period">1 oct 2026 — 31 ene 2027</div>
       <div class="term-box-footer">
-        <span>Revisión: 22 dic 2026</span>
+        <span>Revisión: 23 dic 2026</span>
         <span class="term-status-dot">● Al día</span>
       </div>
     </div>
@@ -5336,7 +5336,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <button class="view-tab" data-view="notas" role="tab" aria-selected="false">Notas y Tests <span class="tab-badge" id="tabGradesBadge">0</span></button>
     <button class="view-tab" data-view="entregas" role="tab" aria-selected="false">Próximas entregas <span class="tab-badge" id="tabDeliveriesBadge" style="background:var(--terracotta);color:#ffffff;font-weight:800">Entregas</span></button>
     <button class="view-tab" data-view="materiales" role="tab" aria-selected="false">Materiales y Normativa <span class="tab-badge">13</span></button>
-    <button class="view-tab" data-view="correo" role="tab" aria-selected="false">Correo <span class="tab-badge" id="tabMailBadge">88</span></button>
+    <button class="view-tab" data-view="correo" role="tab" aria-selected="false">Correo <span class="tab-badge" id="tabMailBadge">94</span></button>
   </div>
 
   <!-- 1. PORTADA PRINCIPAL: 1º DÍA, 2º CLASES EN ACTIVO HOY, 3º ENTREGAS PENDIENTES -->
@@ -6174,49 +6174,46 @@ const events={ '2026-10-01':[
    {start:'16:30',end:'',name:'Juicio simulado (Diciembre · Sesión 2 · Inicio 16:30 h)',teacher:'Luis Merino',subject:'Práctica procesal · Máster (Horario oficial ICACOR 1 dic: horario de tarde, inicio 16:30 h)',subjectRef:'Abogacía|Derecho laboral|7',mailKey:'mail_horarios_simulados_1dic',place:'Sala de Vistas de Instancia Nº 4 de A Coruña (Edif. de los Juzgados)',kind:'Juicio simulado'}
   ],
  '2027-01-07':[
-   {start:'16:30',end:'19:30',name:'Procedimiento Administrativo Común',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'20:45',name:'Procedimiento Administrativo Común de las Administraciones Públicas',teacher:'Augusto Pérez-Cepeda Vila',subject:'Derecho administrativo · Abogacía (Modificación cronograma 21 dic · Mañana: 09:30–13:45 / Tarde: 16:30–20:45)',subjectRef:'Abogacía|Derecho administrativo|0',mailKey:'mail_cronograma_enero_21dic',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-08':[
-   {start:'16:30',end:'18:30',name:'Procedimiento Administrativo Común',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'17:30',name:'Procedimiento Administrativo Común de las Administraciones Públicas',teacher:'Augusto Pérez-Cepeda Vila',subject:'Derecho administrativo · Abogacía (Modificación cronograma 21 dic · Mañana: 09:30–11:30 / Tarde: 16:30–17:30)',subjectRef:'Abogacía|Derecho administrativo|0',mailKey:'mail_cronograma_enero_21dic',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-11':[
-   {start:'16:30',end:'19:30',name:'Jurisdicción Contencioso-Administrativa',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:30',name:'Contratación en el Sector Público',teacher:'Gonzalo Barrio',subject:'Derecho administrativo · Abogacía (Modificación cronograma 21 dic · antes 15 y 18 ene)',subjectRef:'Abogacía|Derecho administrativo|4',mailKey:'mail_cronograma_enero_21dic',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-12':[
-   {start:'16:30',end:'19:30',name:'Jurisdicción Contencioso-Administrativa',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:30',name:'Contratación en el Sector Público',teacher:'Gonzalo Barrio',subject:'Derecho administrativo · Abogacía (Modificación cronograma 21 dic · antes 15 y 18 ene)',subjectRef:'Abogacía|Derecho administrativo|4',mailKey:'mail_cronograma_enero_21dic',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-13':[
-   {start:'16:30',end:'19:30',name:'Responsabilidad patrimonial',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:30',name:'Responsabilidad patrimonial',subject:'Derecho administrativo · Abogacía',subjectRef:'Abogacía|Derecho administrativo|2',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-14':[
-   {start:'16:30',end:'19:30',name:'Expropiación forzosa',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:30',name:'Expropiación forzosa',subject:'Derecho administrativo · Abogacía',subjectRef:'Abogacía|Derecho administrativo|3',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-15':[
-   {start:'16:30',end:'19:30',name:'Contratación en el sector público',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'20:15',name:'Ordenación del territorio, Medio Ambiente y Urbanismo',teacher:'Gonzalo Barrio',subject:'Derecho administrativo · Abogacía (Modificación cronograma 21 dic · antes 25 y 27 ene)',subjectRef:'Abogacía|Derecho administrativo|6',mailKey:'mail_cronograma_enero_21dic',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-18':[
-   {start:'16:30',end:'19:30',name:'Contratación en el sector público',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'20:15',name:'Ordenación del territorio, Medio Ambiente y Urbanismo',teacher:'Gonzalo Barrio',subject:'Derecho administrativo · Abogacía (Modificación cronograma 21 dic · antes 25 y 27 ene)',subjectRef:'Abogacía|Derecho administrativo|6',mailKey:'mail_cronograma_enero_21dic',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-19':[
-   {start:'16:30',end:'19:00',name:'Extranjería',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
-  ],
- '2027-01-20':[
-   {start:'Todo el día',end:'',name:'Juicio simulado (Hora no indicada en cronograma)',subject:'Práctica procesal · Máster',place:'Juzgado de Primera Instancia n.º 4 (A Coruña)',kind:'Juicio simulado'}
+   {start:'16:30',end:'19:00',name:'Extranjería',subject:'Derecho administrativo · Abogacía',subjectRef:'Abogacía|Derecho administrativo|5',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-21':[
-   {start:'16:30',end:'19:00',name:'Extranjería',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:00',name:'Extranjería',subject:'Derecho administrativo · Abogacía',subjectRef:'Abogacía|Derecho administrativo|5',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-22':[
-   {start:'Todo el día',end:'',name:'Juicio simulado (Hora no indicada en cronograma)',subject:'Práctica procesal · Máster',place:'Juzgado de Primera Instancia n.º 4 (A Coruña)',kind:'Juicio simulado'}
+   {start:'16:30',end:'',name:'Juicio simulado — Grupo de tarde (D.ª Chony Jiménez)',teacher:'Chony Jiménez',subject:'Práctica procesal · Máster (Confirmado ICACOR 21 dic: día 20 solo grupo de mañana, día 22 grupo de tarde · Inicio 16:30 h según aviso 1 dic)',subjectRef:'Abogacía|Procesal civil|7',mailKey:'mail_juicios_20_22ene_21dic',place:'Sala de Vistas de Instancia Nº 4 de A Coruña (Edif. de los Juzgados)',kind:'Juicio simulado'}
   ],
  '2027-01-25':[
-   {start:'16:30',end:'20:15',name:'Ordenación del territorio, medio ambiente y urbanismo',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:30',name:'Jurisdicción Contencioso-Administrativa',teacher:'María Jesús García Cachafeiro',subject:'Derecho administrativo · Abogacía (Modificación cronograma 21 dic · antes 11 y 12 ene)',subjectRef:'Abogacía|Derecho administrativo|1',mailKey:'mail_cronograma_enero_21dic',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-26':[
-   {start:'Todo el día',end:'',name:'Juicio simulado (Hora no indicada en cronograma)',subject:'Práctica procesal · Máster',place:'Juzgado de Primera Instancia n.º 4 (A Coruña)',kind:'Juicio simulado'}
+   {start:'Todo el día',end:'',name:'Juicio simulado (Turno y hora pendientes de confirmar)',subject:'Práctica procesal · Máster',place:'Juzgado de Primera Instancia n.º 4 (A Coruña)',kind:'Juicio simulado'}
   ],
  '2027-01-27':[
-   {start:'16:30',end:'20:15',name:'Ordenación del territorio, medio ambiente y urbanismo',subject:'Derecho administrativo · Abogacía',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
+   {start:'16:30',end:'19:30',name:'Jurisdicción Contencioso-Administrativa',teacher:'María Jesús García Cachafeiro',subject:'Derecho administrativo · Abogacía (Modificación cronograma 21 dic · antes 11 y 12 ene)',subjectRef:'Abogacía|Derecho administrativo|1',mailKey:'mail_cronograma_enero_21dic',place:'Colegio de Abogados (A Coruña)',kind:'Clase'}
   ],
  '2027-01-28':[
    {start:'16:30',end:'',name:'Juicio simulado (Inicio 16:30 h · Horario de tarde)',teacher:'Luis Merino',subject:'Práctica procesal · Máster (Confirmado por ICACOR el 1 dic: todos los simulados comienzan a las 16:30 h)',mailKey:'mail_horarios_simulados_1dic',place:'Sala de Vistas de Instancia Nº 4 de A Coruña (Edif. de los Juzgados)',kind:'Juicio simulado'}
@@ -6492,8 +6489,32 @@ const gradeRecords=[
 ];
 
 const deliveries=[
- {date:new Date(2027,0,18),title:'Contestación a la demanda de Juicio Verbal (D.ª Digna Braña)',teacher:'Digna Braña',subject:'Práctica Procesal Civil',subjectRef:'Abogacía|Técnicas instrumentales|3',status:'⏳ Pendiente de marcar',submitted:false,detailKey:'entrega_contestaci_n_a_la_demanda',details:'Redacción de escrito de contestación a la demanda de juicio verbal a partir de los documentos facilitados (demanda y datos para contestación). Recibido por correo el 22/12/2026 y con fecha límite de entrega el 18 de enero de 2027.'},
- {date:new Date(2027,0,8),title:'Contestación al juicio del 22 de enero',teacher:'Profesorado correspondiente',subject:'Práctica Procesal',subjectRef:'Abogacía|Técnicas instrumentales|3',status:'⏳ Pendiente de marcar',submitted:false,detailKey:'entrega_contestaci_n_al_juicio_de',details:'Redacción y presentación de la contestación previa al juicio señalado para el 22 de enero de 2027.'},
+ {
+  date:new Date(2027,0,18),
+  title:'Contestación a la demanda de Juicio Verbal (D.ª Digna Braña)',
+  teacher:'Digna Braña',
+  subject:'Abogacía · Procesal civil (Juicio verbal)',
+  subjectRef:'Abogacía|Procesal civil|3',
+  subjectName:'Fase oral del proceso civil y juicio verbal (D.ª Digna Braña)',
+  status:'⏳ Pendiente de marcar',
+  submitted:false,
+  detailKey:'entrega_contestaci_n_a_la_demanda',
+  file:'Contestación Juicio Verbal (PDF/Word)',
+  details:'Redacción de escrito de contestación a la demanda de juicio verbal a partir de los documentos facilitados (DATOS PARA CONTESTACIÓN.docx, VERBAL 1.pdf, VERBAL 2.pdf y VERBAL 3.pdf). Correo oficial ICACOR recibido el 22 dic 2026 (10:54 h): el plazo procesal de 10 días hábiles inicia desde la recepción, excluyendo inhábiles del 24 dic al 6 ene (art. 130.2 LEC), con vencimiento procesal el 19 ene 2027 (fecha aconsejada: 18 ene 2027).'
+ },
+ {
+  date:new Date(2027,0,7),
+  title:'Contestación a la demanda — Juicio simulado 22 enero (D.ª Chony Jiménez)',
+  teacher:'Chony Jiménez',
+  subject:'Abogacía · Práctica procesal (Juicios simulados · Grupo de tarde)',
+  subjectRef:'Abogacía|Procesal civil|7',
+  subjectName:'Juicios simulados (D.ª Asunción «Chony» Jiménez de Llano)',
+  status:'⏳ Pendiente de marcar',
+  submitted:false,
+  detailKey:'entrega_contestaci_n_al_juicio_de',
+  file:'Contestación demandada inquilinos + Parte médico simulado',
+  details:'Redacción y envío por correo electrónico (en Word + parte médico simulado) de la contestación de la parte demandada según el caso y rol asignado para el juicio simulado del viernes 22 de enero de 2027 (grupo de tarde; el día 20 es solo grupo de mañana). Traslado de la demanda por la parte actora: hasta el 30 dic 2026 incluido. Envío a D.ª Asunción «Chony» Jiménez de Llano (chonyjimenezdellano@yahoo.es) antes del 8 de enero de 2027 (límite prudente: 7 de enero).'
+ },
  {
   date:new Date(2026,10,25),
   title:'Caso Práctico: Gestión económica del proceso (D.ª Elena de Miranda Osset)',
@@ -6849,6 +6870,12 @@ const deliveries=[
 ];
 
 const messages=[
+ {date:'22 dic 2026 (10:54)',title:'IMPORTANTE: Trabajo de la Profesora D.ª Digna Braña (Contestación demanda juicio verbal · 4 adjuntos)',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · Importancia alta · Plazo procesal 10 días hábiles desde 22/12',key:'mail_trabajo_digna_22dic',teacher:'Digna Braña',subjectRef:'Abogacía|Procesal civil|3',emailSubject:'IMPORTANTE: Trabajo de la Profesora Dª Digna Braña'},
+ {date:'21 dic 2026 (13:27)',title:'Modificaciones del Cronograma para el mes de enero de 2027 (Derecho Administrativo · 4 materias)',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · Cambios de fechas, horarios y docentes asignados (7–27 ene 2027)',key:'mail_cronograma_enero_21dic',teacher:'Administración MUAP',subjectRef:'Abogacía|Derecho administrativo|0',emailSubject:'Modificaciones del Cronograma para el mes de enero de 2027'},
+ {date:'21 dic 2026 (09:38)',title:'Envío importante: Juicios simulados 20 ene (grupo mañana) y 22 ene (grupo tarde) · D.ª Chony Jiménez',meta:'Administración del Máster (Patricia · MASTER ABOGACIA - ICA CORUÑA) · 2 archivos .zip (grupo mañana y grupo tarde)',key:'mail_juicios_20_22ene_21dic',teacher:'Chony Jiménez',subjectRef:'Abogacía|Procesal civil|7',emailSubject:'Envío importante sobre los Juicios simulados de los días 20 y 22 de enero'},
+ {date:'15 dic 2026 (09:38)',title:'Documentación Profesora Yara Ferrero (Suspensión y extinción del contrato · PPTX)',meta:'Administración del Máster (Patricia · MASTER ABOGACIA - ICA CORUÑA) · Presentación PPTX (111 KB) + copia en papel en clase',key:'mail_doc_yara_ferrero_15dic',teacher:'Yara (Inditex)',subjectRef:'Abogacía|Derecho laboral|4',emailSubject:'Documentación Profesora Yara Ferrero'},
+ {date:'14 dic 2026 (10:58)',title:'Archivos importantes de D.ª Asunción Jiménez de Llano (Simulados 16 y 22 dic + Cuestionario)',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · 2 adjuntos (.doc y .docx · 39 KB)',key:'mail_aviso_chony_simulados_14dic',teacher:'Chony Jiménez',subjectRef:'Abogacía|Derecho laboral|7',emailSubject:'Archivos importantes de la profesora Asunción Jiménez de Llano'},
+ {date:'14 dic 2026 (10:55)',title:'Cuadros de suspensión y extinción actualizados (2 PDF) · Prof. D. Fernando Méndez',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · CAUSAS EXTINCION CONTRATO_2026.pdf y SUSPENSIÓN CONTRATO 2026.pdf',key:'mail_cuadros_fernando_mendez_14dic',teacher:'Administración MUAP',subjectRef:'Abogacía|Derecho laboral|4',emailSubject:'Cuadros de suspensión y extinción actualizados'},
  {date:'9 dic 2026 (17:58)',title:'Nuevos horarios de las clases de Laboral (10–18 dic · errata corregida: 14 y 17 dic de 16:30 a 19:30)',meta:'Administración del Máster (Patricia · MASTER ABOGACIA - ICA CORUÑA) · Importancia alta · Cuadrante corregido por señalamientos judiciales',key:'mail_cronograma_laboral_9dic',teacher:'Administración MUAP',subjectRef:'Abogacía|Derecho laboral|4',emailSubject:'Modificación del cronograma en lo referente a las clases de Laboral'},
  {date:'4 dic 2026 (12:54)',title:'Documentación Derecho Laboral (16 archivos · Extinción, despidos y suspensión) · D.ª Ana Isabel Fernández López',meta:'Administración del Máster (Patricia · MASTER ABOGACIA - ICA CORUÑA) · 16 archivos descargados (4,45 MB) · Enlace WeTransfer caduca 10 dic (19:09 h)',key:'mail_doc_anabel_4dic',teacher:'Ana Isabel Fernández López',subjectRef:'Abogacía|Derecho laboral|4',emailSubject:'Documentación para la clase del próximo miércoles 9 de diciembre'},
  {date:'2 dic 2026 (17:38)',title:'Modificaciones en el Cronograma de diciembre (Día 7 SIN CLASE → unificado viernes 4 · Laboral)',meta:'Administración del Máster (MASTER ABOGACIA - ICA CORUÑA) · Importancia alta · Cambios de docentes y fechas',key:'mail_cronograma_dic_2dic',teacher:'Administración MUAP',subjectRef:'Abogacía|Derecho laboral|3',emailSubject:'Modificaciones en el Cronograma en el mes de diciembre'},
@@ -6940,6 +6967,12 @@ const messages=[
 ];
 
 const mailSummaries={
+ mail_trabajo_digna_22dic:'TRABAJO OBLIGATORIO · JUICIO VERBAL (D.ª Digna Braña · ICACOR · 22 dic 2026, 10:54 · Importancia alta): Remisión de demanda verbal y datos para contestación (4 adjuntos: DATOS PARA CONTESTACIÓN.docx, VERBAL 1.pdf, VERBAL 2.pdf y VERBAL 3.pdf). El plazo procesal (10 días hábiles, excluyendo 24 dic–6 ene por art. 130.2 LEC) inicia desde la recepción del 22/12/2026 (vencimiento procesal: 19 ene 2027 · fecha aconsejada: 18 ene). Envío ya programado en Outlook para el viernes 8 de enero de 2027 a las 10:00 h.',
+ mail_cronograma_enero_21dic:'MODIFICACIONES OFICIALES CRONOGRAMA ENERO 2027 (ICACOR · 21 dic 2026, 13:27): 1) Procedimiento Administrativo Común (Prof. Augusto Pérez-Cepeda Vila · 6h): 7 ene 09:30–13:45 / 16:30–20:45 y 8 ene 09:30–11:30 / 16:30–17:30. 2) Contratación en el Sector Público (Prof. Gonzalo Barrio · 6h): pasa a 11 y 12 ene (09:30–12:30 / 16:30–19:30). 3) Ordenación del territorio, Medio Ambiente y Urbanismo (Prof. Gonzalo Barrio · 7h): pasa a 15 y 18 ene (09:30–13:15 / 16:30–20:15). 4) Jurisdicción Contencioso-Administrativa (Prof. María Jesús García Cachafeiro · 6h): pasa a 25 y 27 ene (09:30–12:30 / 16:30–19:30). Todo en Colegio de Abogados.',
+ mail_juicios_20_22ene_21dic:'JUICIOS SIMULADOS ENERO — REPARTO DE TURNOS (Patricia · ICACOR · 21 dic 2026, 09:38): Documentación de D.ª Asunción Jiménez de Llano para los juicios simulados de los días 20 de enero (SOLO grupo de mañana · Juicios 20 Enero grupo mañana.zip) y 22 de enero (grupo de tarde · Juicios 22 Enero grupo tarde.zip). El turno de tarde NO acude a los juzgados el día 20, sino el jueves/viernes 22 de enero.',
+ mail_doc_yara_ferrero_15dic:'DOCUMENTACIÓN DERECHO LABORAL (Patricia · ICACOR · 15 dic 2026, 09:38): Presentación PPTX de la profesora Yara Ferrero («Suspensión y extinción del contrato de trabajo — Máster de Abogacía.pptx», 111 KB) para la sesión del martes 15 de diciembre, complementada con copia en papel en clase.',
+ mail_aviso_chony_simulados_14dic:'AVISO JUICIOS SIMULADOS DICIEMBRE (ICACOR · 14 dic 2026, 10:58): Documentación de D.ª Asunción Jiménez de Llano con «AVISO ALUMNOS Y ALUMNAS JUICIOS SIMULADOS 16 Y 22 DE DICIEMBRE.doc» y «CUESTIONARIO QUE NO PUEDE SUPERAR DOS HOJAS.docx».',
+ mail_cuadros_fernando_mendez_14dic:'CUADROS ACTUALIZADOS LABORAL (ICACOR · 14 dic 2026, 10:55): Por instrucciones del profesor D. Fernando Méndez, se adjuntan los cuadros actualizados «CAUSAS EXTINCION CONTRATO_2026.pdf» (619 KB) y «SUSPENSIÓN CONTRATO 2026.pdf» (240 KB).',
  mail_cronograma_laboral_9dic:'NUEVOS HORARIOS LABORAL CON ERRATA CORREGIDA (ICACOR · 9 dic 2026 · sustituye el aviso del 2 dic para los días 10–18 dic): 10 dic: 16:30–18:00 María Luisa Tato y 18:30–20:00 Ana Isabel Fernández López. 11 dic: 16:30–18:00 Esther Segura y 18:30–20:00 Miguel Orantes. 14 dic: 16:30–19:30 Beatriz Rama Insua (mañana 09:30–12:30). 15 dic: 16:30–18:00 Yara (Inditex) y 18:30–20:00 Miguel Orantes. 17 dic: 16:30–19:30 Blanca Fernández-Chao (mañana 09:30–12:30). 18 dic: 16:30–18:00 María Luisa Tato y 18:30–20:00 Miguel Orantes y Ana Isabel Fernández López.',
  mail_doc_anabel_4dic:'DOCUMENTACIÓN DERECHO LABORAL (D.ª Ana Isabel «Anabel» Fernández López · ICACOR · 4 dic 2026, 12:54): Enlace temporal de WeTransfer (caduca 10 dic a las 19:09 h) con 16 archivos (4,45 MB) sobre causas de extinción, despido disciplinario y objetivo, suspensión del contrato, cálculo de indemnización, nóminas, audiencia previa, 3 papeletas de conciliación y demanda anonimizada. Ya descargados en local (materiales/2026-12-09-documentacion-laboral-anabel-fernandez/).',
  mail_cronograma_dic_2dic:'CAMBIO IMPORTANTE CRONOGRAMA DICIEMBRE (ICACOR · 2 dic 17:38): DÍA 7 NO HAY CLASE (horas unificadas el viernes 4 dic: 4 h Miguel Orantes). Docentes de Laboral: 4 dic Miguel Orantes (4h); 9 dic Blanca Fernández-Chao (3h); 10 dic Miguel Orantes (1,5h) y Anabel Fernández López (1,5h); 11 dic Anabel Fernández López (1,5h) y María Luisa Tato (1,5h); 14 dic Anabel Fernández López (3h); 15 dic Anabel Fernández López (1,5h) y Miguel Orantes (1,5h); 17 dic Beatriz Rama (3h); 18 dic María Luisa Tato (1,5h) y Anabel Fernández y Miguel Orantes (1,5h).',
@@ -7030,28 +7063,114 @@ const mailSummaries={
 const details={
  entrega_contestaci_n_a_la_demanda:{
   isDelivery:true,
-  kicker:'Práctica ICACOR · Práctica Procesal Civil',
+  kicker:'Práctica ICACOR · Procesal Civil (Juicio verbal)',
   title:'Contestación a la demanda de Juicio Verbal (D.ª Digna Braña)',
-  date:'Publicada: 22 dic 2026 · Plazo: 18/01/2027',
+  date:'Publicada: 22 dic 2026 · Plazo procesal: 18–19 ene 2027',
   teacher:'Digna Braña',
-  subjectRef:'Abogacía|Técnicas instrumentales|3',
-  body:'Redacción de escrito de contestación a la demanda de juicio verbal a partir de los documentos facilitados (demanda y datos para contestación). Recibido por correo el 22/12/2026 y con fecha límite de entrega el 18 de enero de 2027.',
-  source:'Colegio de Abogados de A Coruña (ICACOR)',
+  subjectRef:'Abogacía|Procesal civil|3',
+  body:'Trabajo práctico de redacción de escrito de contestación a la demanda de juicio verbal remitido por Administración del Máster (ICACOR) en nombre de D.ª Digna Braña el martes 22 de diciembre de 2026 (10:54 h).\n\nDOCUMENTACIÓN FACILITADA (4 adjuntos · 18 MB):\n• DATOS PARA CONTESTACIÓN.docx (14 KB)\n• VERBAL 1.pdf (6 MB)\n• VERBAL 2.pdf (6 MB)\n• VERBAL 3.pdf (6 MB)\n\nCÓMPUTO DEL PLAZO PROCESAL (art. 438.1 y art. 130.2 LEC):\n• Comunicación: 22 de diciembre de 2026.\n• Días inhábiles excluidos: del 24 de diciembre al 6 de enero inclusive y fines de semana.\n• Día 1: 23 dic · Días 2–3: 7–8 ene · Días 4–8: 11–15 ene · Día 9 (fecha aconsejada): 18 ene 2027 · Día 10 (vencimiento procesal): 19 ene 2027.',
+  source:'Correo oficial ICACOR (22 dic 2026, 10:54 h)',
   attachments:[
-   {name:'Enviar práctica a secretariatecnico@icacor.org',url:'mailto:secretariatecnico@icacor.org',kind:'Correo oficial ICACOR'}
+   {name:'✉️ Ver correo oficial del encargo (22 dic)',detailKey:'mail_trabajo_digna_22dic',kind:'Correo ICACOR'},
+   {name:'Ver bloque: Fase oral y juicio verbal',subjectRef:'Abogacía|Procesal civil|3',kind:'Asignatura ↗'},
+   {name:'Ficha de Digna Braña',teacher:'Digna Braña',kind:'Docente 👤'},
+   {name:'Abrir correo en Outlook',url:outlookUrl,kind:'Outlook Web'}
   ]
  },
  entrega_contestaci_n_al_juicio_de:{
   isDelivery:true,
-  kicker:'Práctica ICACOR · Práctica Procesal',
-  title:'Contestación al juicio del 22 de enero',
-  date:'Publicada: 21 dic 2026 · Plazo: 08/01/2027',
-  teacher:'Profesorado correspondiente',
-  subjectRef:'Abogacía|Técnicas instrumentales|3',
-  body:'Redacción y presentación de la contestación previa al juicio señalado para el 22 de enero de 2027.',
-  source:'Colegio de Abogados de A Coruña (ICACOR)',
+  kicker:'Práctica ICACOR · Juicio simulado 22 ene (Grupo de tarde · Juicio simulado 22 ene)',
+  title:'Contestación a la demanda — Juicio simulado 22 enero (D.ª Chony Jiménez)',
+  date:'Publicada: 21 dic 2026 · Plazo: antes del 8 ene 2027 (límite: 7 ene) · Juicio: 22 ene 2027',
+  teacher:'Chony Jiménez',
+  subjectRef:'Abogacía|Procesal civil|7',
+  body:'Redacción y entrega de la contestación a la demanda y prueba documental (parte médico simulado) de la parte demandada (inquilinos) para el Juicio simulado 22 ene del juicio simulado del grupo de tarde del viernes 22 de enero de 2027, bajo la dirección de D.ª Asunción «Chony» Jiménez de Llano.\n\nREPARTO Y HITOS DEL CASO 4 (Grupo de tarde):\n• Traslado de la demanda por la parte actora: hasta el 30 de diciembre de 2026 incluido.\n• Contestación según caso y parte asignada en el archivo del grupo de tarde.\n• Entrega de la contestación (Word + parte médico simulado): enviar a chonyjimenezdellano@yahoo.es antes del día 8 de enero de 2027 (último día prudente: 7 de enero).\n• Celebración del juicio simulado: viernes 22 de enero de 2027 (grupo de tarde · inicio 16:30 h · Sala de Vistas Instancia n.º 4; el día 20 es solo para el grupo de mañana).',
+  source:'Correos oficiales ICACOR (21 dic 2026, 09:38 h) y D.ª Chony Jiménez (21 dic 2026, 11:06 h)',
   attachments:[
-   {name:'Enviar práctica a secretariatecnico@icacor.org',url:'mailto:secretariatecnico@icacor.org',kind:'Correo oficial ICACOR'}
+   {name:'✉️ Correo oficial Juicios 20 y 22 ene (21 dic)',detailKey:'mail_juicios_20_22ene_21dic',kind:'Correo ICACOR'},
+   {name:'📩 Enviar a chonyjimenezdellano@yahoo.es',url:'mailto:chonyjimenezdellano@yahoo.es?subject=Contestaci%C3%B3n%20Caso%204%20Juicio%2022%20enero',kind:'Correo docente'},
+   {name:'Ficha de Chony Jiménez',teacher:'Chony Jiménez',kind:'Docente 👤'}
+  ]
+ },
+ mail_trabajo_digna_22dic:{
+  kicker:'Encargo Oficial · Importancia Alta · Procesal Civil',
+  title:'IMPORTANTE: Trabajo de la Profesora D.ª Digna Braña (Contestación a demanda de Juicio Verbal)',
+  date:'Recibido: martes, 22 dic 2026 (10:54 h) · Importancia alta · 4 adjuntos (18 MB)',
+  teacher:'Digna Braña',
+  subjectRef:'Abogacía|Procesal civil|3',
+  body:'Comunicación oficial de Administración del Máster de la Abogacía – ICA Coruña (master.abogacia@icacor.org):\n\n«Estimados/as alumnos/as\n\nRemitimos trabajo de la profesora Dª Digna Braña. Se remite:\n• Demanda verbal.\n• Datos para contestación a la demanda.\n• PLAZO: Inicia el plazo procesal desde la recepción del presente correo (22/12/2026)\n\nSaludos\nAdministración\nMáster de la Abogacía – ICA Coruña»\n\nADJUNTOS RECIBIDOS (4 archivos · 18 MB):\n• DATOS PARA CONTESTACIÓN.docx (14 KB)\n• VERBAL 1.pdf (6 MB)\n• VERBAL 2.pdf (6 MB)\n• VERBAL 3.pdf (6 MB)\n\nNota sobre el plazo: 10 días hábiles conforme al art. 438.1 LEC, excluyendo del 24 dic al 6 ene inclusive (art. 130.2 LEC) y fines de semana → vencimiento procesal el 19 ene 2027 (fecha aconsejada: 18 ene 2027).',
+  source:'master.abogacia@icacor.org · Administración Máster de la Abogacía – ICA Coruña (22 dic 2026, 10:54 h)',
+  attachments:[
+   {name:'📋 Ver ficha de la entrega',detailKey:'entrega_contestaci_n_a_la_demanda',kind:'Entrega'},
+   {name:'Ver bloque: Fase oral y juicio verbal',subjectRef:'Abogacía|Procesal civil|3',kind:'Asignatura ↗'},
+   {name:'Ficha de Digna Braña',teacher:'Digna Braña',kind:'Docente 👤'},
+   {name:'Abrir correo en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_cronograma_enero_21dic:{
+  kicker:'Aviso Oficial · Modificaciones Cronograma Enero 2027',
+  title:'Modificaciones del Cronograma para el mes de enero de 2027 (Derecho Administrativo)',
+  date:'Recibido: lunes, 21 dic 2026 (13:27 h) · Remitente: Administración ICACOR',
+  teacher:'Administración MUAP',
+  subjectRef:'Abogacía|Derecho administrativo|0',
+  body:'Comunicación oficial de Administración del Máster de la Abogacía – ICA Coruña (master.abogacia@icacor.org):\n\n«Estimados/as alumnos/as:\n\nAcompañamos modificaciones en el cronograma del Máster en el mes de Enero de 2027.\n\n• MATERIA: Procedimiento Administrativo común de las Administraciones Públicas\n  - HORAS PRESENCIALES: 6\n  - PROF. RESPONSABLE: Augusto Pérez-Cepeda Vila (Abogado)\n  - FECHAS: 7 enero – 9,30 a 13,45 y 16,30 a 20,45 · y 8 de enero – 9,30 a 11,30 y 16,30 a 17,30\n  - AULA: Colegio Abogados\n\n• MATERIA: Contratación en el Sector Público\n  - HORAS PRESENCIALES: 6\n  - PROF. RESPONSABLE: Gonzalo Barrio\n  - FECHAS: 11 de enero – 9,30 a 12,30 y 16,30 a 19,30 · y 12 de enero – 9,30 a 12,30 y 16,30 a 19,30\n  - AULA: Colegio Abogados\n\n• MATERIA: Ordenación del territorio, Medio Ambiente y Urbanismo\n  - HORAS PRESENCIALES: 7\n  - PROF. RESPONSABLE: Gonzalo Barrio\n  - FECHAS: 15 de enero – 9,30 a 13,15 y 16,30 a 20,15 · y 18 de enero – 9,30 a 13,15 y 16,30 a 20,15\n  - AULA: Colegio Abogados\n\n• MATERIA: Jurisdicción Contencioso-Administrativa\n  - HORAS PRESENCIALES: 6\n  - PROF. RESPONSABLE: María Jesús García Cachafeiro\n  - FECHAS: 25 enero – 9,30 a 12,30 y 16,30 a 19,30 · y 27 enero – 9,30 a 12,30 y 16,30 a 19,30\n  - AULA: Colegio Abogados\n\nAprovechamos para desearos unas muy Felices Fiestas.\nUn abrazo, Máster de la Abogacía – ICA Coruña»\n\nNota de revisión: El correo no modifica Responsabilidad patrimonial (13 ene), Expropiación forzosa (14 ene) ni Extranjería (19 y 21 ene). Atención al 8 de enero: el texto oficial señala 09:30–11:30 (2 h) para mañana y 16:30–17:30 (1 h) para tarde (posible diferencia/errata respecto a las 6 h presenciales; conviene confirmarlo en clase el día 7).',
+  source:'master.abogacia@icacor.org · Administración Máster de la Abogacía – ICA Coruña (21 dic 2026, 13:27 h)',
+  attachments:[
+   {name:'Ver bloque: Derecho administrativo (Enero 2027)',subjectRef:'Abogacía|Derecho administrativo|0',kind:'Asignatura ↗'},
+   {name:'Abrir correo en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_juicios_20_22ene_21dic:{
+  kicker:'Aviso Oficial · Juicios Simulados Enero (Reparto de Turnos)',
+  title:'Envío importante sobre los Juicios simulados de los días 20 (mañana) y 22 (tarde) de enero',
+  date:'Recibido: lunes, 21 dic 2026 (09:38 h) · 2 archivos adjuntos (.zip · 61 KB)',
+  teacher:'Chony Jiménez',
+  subjectRef:'Abogacía|Procesal civil|7',
+  body:'Comunicación oficial de Administración del Máster de la Abogacía – ICA Coruña (Patricia · master.abogacia@icacor.org):\n\n«Estimados/as alumnos/as\n\nOs remito documentación importante de parte de la profesora Dª Asunción Jiménez de Llano para los juicios simulados de los próximos días 20 (grupo de mañana) y 22 (grupo de tarde) de enero.\n\nRemitimos un archivo para los alumnos/as del grupo de mañana y otro para los del grupo de tarde.\n\nSaludos y Felices Fiestas a todos y todas,\nPatricia»\n\nADJUNTOS RECIBIDOS:\n• Juicios 20 Enero grupo mañana.zip (30 KB)\n• Juicios 22 Enero grupo tarde.zip (30 KB)\n\nACLARACIÓN DE TURNOS: El miércoles 20 de enero es EXCLUSIVAMENTE para el grupo de mañana. El grupo de tarde tiene su sesión en los juzgados el viernes 22 de enero (inicio 16:30 h en Sala de Vistas de Instancia n.º 4, según aviso general ICACOR del 1 dic).',
+  source:'Patricia · Administración Máster de la Abogacía – ICA Coruña (21 dic 2026, 09:38 h)',
+  attachments:[
+   {name:'📋 Ver ficha de entrega Juicio simulado 22 ene (antes del 8 ene)',detailKey:'entrega_contestaci_n_al_juicio_de',kind:'Entrega'},
+   {name:'Ficha de Chony Jiménez',teacher:'Chony Jiménez',kind:'Docente 👤'},
+   {name:'Abrir correo y descargar .zip en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_doc_yara_ferrero_15dic:{
+  kicker:'Material Didáctico · Derecho Laboral',
+  title:'Documentación Profesora Yara Ferrero (Suspensión y extinción del contrato de trabajo)',
+  date:'Recibido: martes, 15 dic 2026 (09:38 h) · 1 adjunto PPTX (111 KB)',
+  teacher:'Yara (Inditex)',
+  subjectRef:'Abogacía|Derecho laboral|4',
+  body:'Comunicación oficial de Administración del Máster de la Abogacía – ICA Coruña (Patricia · master.abogacia@icacor.org):\n\n«Estimados/as alumnos/as\n\nOs remito la presentación de la profesora que impartirá clase hoy en el Máster, Yara Ferrero.\nOs la remito para que la tengáis en el ordenador quiénes lo traéis pero vais a tener una copia en papel para cada uno de vosotros para que podáis coger apuntes si así lo consideráis conveniente.\n\nSaludos,\nPatricia»\n\nADJUNTO:\n• Suspensión y extinción del contrato de trabajo — Máster de Abogacía.pptx (111 KB)',
+  source:'Patricia · Administración Máster de la Abogacía – ICA Coruña (15 dic 2026, 09:38 h)',
+  attachments:[
+   {name:'Ficha de Yara Ferrero (Inditex)',teacher:'Yara (Inditex)',kind:'Docente 👤'},
+   {name:'Abrir correo y PPTX en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_aviso_chony_simulados_14dic:{
+  kicker:'Documentación Juicios Simulados · Diciembre 2026',
+  title:'Archivos importantes de la profesora D.ª Asunción Jiménez de Llano (Simulados 16 y 22 dic)',
+  date:'Recibido: lunes, 14 dic 2026 (10:58 h) · 2 adjuntos (39 KB)',
+  teacher:'Chony Jiménez',
+  subjectRef:'Abogacía|Derecho laboral|7',
+  body:'Comunicación oficial de Administración del Máster de la Abogacía – ICA Coruña (master.abogacia@icacor.org):\n\n«Estimados/as alumnos/as\nRemitimos información de la profesora Dª Asunción Jiménez de Llano\nSaludos, Administración»\n\nADJUNTOS:\n• AVISO ALUMNOS Y ALUMNAS JUICIOS SIMULADOS 16 Y 22 DE DICIEMBRE.doc (28 KB)\n• CUESTIONARIO QUE NO PUEDE SUPERAR DOS HOJAS.docx (11 KB)',
+  source:'master.abogacia@icacor.org · Administración Máster de la Abogacía – ICA Coruña (14 dic 2026, 10:58 h)',
+  attachments:[
+   {name:'Ficha de Chony Jiménez',teacher:'Chony Jiménez',kind:'Docente 👤'},
+   {name:'Abrir correo y adjuntos en Outlook',url:outlookUrl,kind:'Outlook Web'}
+  ]
+ },
+ mail_cuadros_fernando_mendez_14dic:{
+  kicker:'Material Didáctico · Derecho Laboral',
+  title:'Cuadros de suspensión y extinción actualizados · Prof. D. Fernando Méndez',
+  date:'Recibido: lunes, 14 dic 2026 (10:55 h) · 2 adjuntos PDF (858 KB)',
+  teacher:'Administración MUAP',
+  subjectRef:'Abogacía|Derecho laboral|4',
+  body:'Comunicación oficial de Administración del Máster de la Abogacía – ICA Coruña (master.abogacia@icacor.org):\n\n«Buenos días\nSiguiendo instrucciones del profesor D. Fernando Méndez, adjunto los cuadros de suspensión y extinción actualizados.\nUn saludo,\nMáster de la Abogacía – ICA Coruña»\n\nADJUNTOS:\n• CAUSAS EXTINCION CONTRATO_2026.pdf (619 KB)\n• SUSPENSIÓN CONTRATO 2026.pdf (240 KB)',
+  source:'master.abogacia@icacor.org · Administración Máster de la Abogacía – ICA Coruña (14 dic 2026, 10:55 h)',
+  attachments:[
+   {name:'Ver bloque: Derecho laboral',subjectRef:'Abogacía|Derecho laboral|4',kind:'Asignatura ↗'},
+   {name:'Abrir correo y PDFs en Outlook',url:outlookUrl,kind:'Outlook Web'}
   ]
  },
  mail_cronograma_laboral_9dic:{
@@ -10698,12 +10817,12 @@ const courses=[
     period:'17 nov 2026 · Horario: 16:30–18:30 (Fase oral) y 18:45–20:45 (Juicio verbal)',
     startDate:'2026-11-17',
     teachers:['Fernando Lousada','Digna Braña'],
-    grade:{score:'⏳ Por venir · 17 nov',detail:'Técnicas de informe oral, conclusiones y celebración de vista en juicio ordinario y verbal.',detailKey:'materials'},
+    grade:{score:'⏳ Práctica · Plazo 18–19 ene',detail:'Trabajo de contestación a demanda de juicio verbal (D.ª Digna Braña · recibido 22 dic · plazo procesal 18–19 ene 2027).',detailKey:'entrega_contestaci_n_a_la_demanda'},
     notes:[
      {name:'Práctica: Contestación a la demanda de Juicio Verbal (D.ª Digna Braña)',detailKey:'entrega_contestaci_n_a_la_demanda',label:'Ver práctica ↗'},
      {name:'LEC: Del juicio verbal (arts. 437 y ss. · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2000-323',label:'BOE oficial ↗'}
     ],
-    mails:[]
+    mails:['mail_trabajo_digna_22dic']
    },
    {
     name:'Terminación del proceso civil',
@@ -10740,15 +10859,15 @@ const courses=[
    },
    {
     name:'Juicios simulados (Práctica procesal en estrados)',
-    period:'Suspendidos (26 y 30 nov 2026) · Pendiente de nueva fecha',
-    startDate:'2026-11-26',
-    teachers:['Luis Merino'],
-    grade:{score:'⏸️ Suspendidos · Nueva fecha pdte.',detail:'Suspendidos los simulados de los días 26 y 30 de noviembre hasta nueva fecha que se notificará (aviso Administración del 2 nov).',detailKey:'mail_cambios_cronograma_2nov'},
+    period:'22 ene 2027 (Grupo de tarde · Juicio simulado 22 ene · Chony Jiménez) · 20 ene solo grupo de mañana',
+    startDate:'2027-01-22',
+    teachers:['Chony Jiménez','Luis Merino'],
+    grade:{score:'⏳ Próximo · 22 ene (entrega antes 8 ene)',detail:'Juicio simulado del grupo de tarde el viernes 22 ene 2027 con D.ª Asunción «Chony» Jiménez de Llano. El día 20 ene es solo para el grupo de mañana. Entrega contestación antes del 8 ene.',detailKey:'mail_juicios_20_22ene_21dic'},
     notes:[
-     {name:'Práctica: Contestación al juicio del 22 de enero',detailKey:'entrega_contestaci_n_al_juicio_de',label:'Ver práctica ↗'},
+     {name:'Práctica: Contestación al juicio simulado del 22 de enero',detailKey:'entrega_contestaci_n_al_juicio_de',label:'Ver práctica ↗'},
      {name:'Guiones de sala y asignación de casos para juicios simulados',url:driveFolderUrl,label:'CPROC Tareas ↗'}
     ],
-    mails:['mail_cambios_cronograma_2nov','schedule']
+    mails:['mail_juicios_20_22ene_21dic','mail_cambios_cronograma_2nov','schedule']
    }
   ]
  },
@@ -10868,28 +10987,28 @@ const courses=[
   officialOrder:8,
   period:'7 al 28 de enero de 2027 · Colegio de Abogados',
   startDate:'2027-01-07',
-  subjects:[
+   subjects:[
    {
     name:'Procedimiento Administrativo Común',
-    period:'7 y 8 ene 2027 · Horario: 16:30 – 19:30 (7 ene) y 16:30 – 18:30 (8 ene)',
+    period:'7 ene (16:30–20:45) y 8 ene (16:30–17:30) · Mañana: 09:30–13:45 y 09:30–11:30 (Modif. 21 dic)',
     startDate:'2027-01-07',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 7–8 ene',detail:'Actos administrativos, plazos, eficacia, nulidad, anulabilidad y recursos en vía administrativa.',detailKey:'materials'},
+    teachers:['Augusto Pérez-Cepeda Vila'],
+    grade:{score:'⏳ Próximo · 7–8 ene (modificado 21 dic)',detail:'6 horas presenciales · Prof. Augusto Pérez-Cepeda Vila (Abogado) · Colegio de Abogados. Modificación oficial ICACOR (21 dic): 7 ene 16:30–20:45 y 8 ene 16:30–17:30.',detailKey:'mail_cronograma_enero_21dic'},
     notes:[
      {name:'Ley 39/2015 del Procedimiento Administrativo Común (LPACAP · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565',label:'BOE oficial ↗'}
     ],
-    mails:[]
+    mails:['mail_cronograma_enero_21dic']
    },
    {
     name:'Jurisdicción Contencioso-Administrativa',
-    period:'11 y 12 ene 2027 · Horario: 16:30 – 19:30 (2 sesiones)',
-    startDate:'2027-01-11',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 11–12 ene',detail:'Recurso contencioso-administrativo, procedimiento abreviado y ordinario, medidas cautelares.',detailKey:'materials'},
+    period:'25 y 27 ene 2027 · Horario: 16:30 – 19:30 (Modif. 21 dic · antes 11–12 ene)',
+    startDate:'2027-01-25',
+    teachers:['María Jesús García Cachafeiro'],
+    grade:{score:'⏳ Próximo · 25 y 27 ene (modificado 21 dic)',detail:'6 horas presenciales · Prof. María Jesús García Cachafeiro · Colegio de Abogados. Trasladada del 11–12 ene al 25 y 27 ene (mañana 09:30–12:30 / tarde 16:30–19:30).',detailKey:'mail_cronograma_enero_21dic'},
     notes:[
      {name:'Ley 29/1998 Reguladora de la Jurisdicción Contencioso-Administrativa (LJCA · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-1998-16718',label:'BOE oficial ↗'}
     ],
-    mails:[]
+    mails:['mail_cronograma_enero_21dic']
    },
    {
     name:'Responsabilidad patrimonial de la Administración',
@@ -10915,14 +11034,14 @@ const courses=[
    },
    {
     name:'Contratación en el sector público',
-    period:'15 y 18 ene 2027 · Horario: 16:30 – 19:30 (2 sesiones)',
-    startDate:'2027-01-15',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 15 y 18 ene',detail:'Tipos contractuales, pliegos, adjudicación y recurso especial en materia de contratación.',detailKey:'materials'},
+    period:'11 y 12 ene 2027 · Horario: 16:30 – 19:30 (Modif. 21 dic · antes 15 y 18 ene)',
+    startDate:'2027-01-11',
+    teachers:['Gonzalo Barrio'],
+    grade:{score:'⏳ Próximo · 11–12 ene (modificado 21 dic)',detail:'6 horas presenciales · Prof. Gonzalo Barrio · Colegio de Abogados. Adelantada del 15 y 18 ene al 11 y 12 ene (mañana 09:30–12:30 / tarde 16:30–19:30).',detailKey:'mail_cronograma_enero_21dic'},
     notes:[
      {name:'Ley 9/2017 de Contratos del Sector Público (LCSP · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2017-12902',label:'BOE oficial ↗'}
     ],
-    mails:[]
+    mails:['mail_cronograma_enero_21dic']
    },
    {
     name:'Extranjería',
@@ -10937,25 +11056,25 @@ const courses=[
    },
    {
     name:'Ordenación del territorio, medio ambiente y urbanismo',
-    period:'25 y 27 ene 2027 · Horario: 16:30 – 20:15 (2 sesiones)',
-    startDate:'2027-01-25',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 25 y 27 ene',detail:'Planeamiento urbanístico, licencias, disciplina urbanística y delitos contra el medio ambiente.',detailKey:'materials'},
+    period:'15 y 18 ene 2027 · Horario: 16:30 – 20:15 (Modif. 21 dic · antes 25 y 27 ene)',
+    startDate:'2027-01-15',
+    teachers:['Gonzalo Barrio'],
+    grade:{score:'⏳ Próximo · 15 y 18 ene (modificado 21 dic)',detail:'7 horas presenciales · Prof. Gonzalo Barrio · Colegio de Abogados. Adelantada del 25 y 27 ene al 15 y 18 ene (mañana 09:30–13:15 / tarde 16:30–20:15).',detailKey:'mail_cronograma_enero_21dic'},
     notes:[
      {name:'Texto Refundido de la Ley de Suelo y Rehabilitación Urbana (RD Leg. 7/2015 · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11723',label:'BOE oficial ↗'}
     ],
-    mails:[]
+    mails:['mail_cronograma_enero_21dic']
    },
    {
-    name:'Juicios simulados contenciosos',
-    period:'20, 22, 26 y 28 ene 2027 · Juzgados de lo Contencioso-Administrativo',
-    startDate:'2027-01-20',
-    teachers:['Docente pendiente de asignar'],
-    grade:{score:'⏳ Por venir · 20, 22, 26 y 28 ene',detail:'Simulaciones de vistas del procedimiento abreviado contencioso-administrativo.',detailKey:'schedule'},
+    name:'Juicios simulados enero (22, 26 y 28 ene · 20 ene solo mañana)',
+    period:'22 ene (Grupo tarde · Chony Jiménez · Juicio simulado 22 ene), 26 y 28 ene 2027 · El 20 ene es solo grupo de mañana',
+    startDate:'2027-01-22',
+    teachers:['Chony Jiménez','Luis Merino'],
+    grade:{score:'⏳ Próximo · 22 ene (tarde) · 20 ene solo mañana',detail:'Correo ICACOR 21 dic: el miércoles 20 ene corresponde exclusivamente al grupo de mañana; el grupo de tarde acude a los juzgados el viernes 22 ene (16:30 h · Instancia n.º 4 · Juicio simulado 22 ene). 26 y 28 ene siguen en el cronograma de enero.',detailKey:'mail_juicios_20_22ene_21dic'},
     notes:[
-     {name:'Guiones de casos contenciosos para vistas simuladas',url:driveFolderUrl,label:'CPROC Tareas ↗'}
+     {name:'Guiones de casos para vistas simuladas',url:driveFolderUrl,label:'CPROC Tareas ↗'}
     ],
-    mails:['schedule']
+    mails:['mail_juicios_20_22ene_21dic','mail_horarios_simulados_1dic','schedule']
    }
   ]
  }
@@ -11459,9 +11578,12 @@ const teacherDirectory=[
   sessions:[
    {date:'2026-11-17',dayLabel:'Martes 17 nov 2026',time:'18:45 – 20:45',hours:'2 horas',topic:'El juicio verbal: especialidades procedimentales y vista oral',place:'Colegio de Abogados (A Coruña)'}
   ],
-  mails:[],
+  mails:[
+   {title:'IMPORTANTE: Trabajo de la Profesora D.ª Digna Braña (22 dic)',key:'mail_trabajo_digna_22dic'}
+  ],
   practices:[
-   {title:'Contestación a la demanda de Juicio Verbal (D.ª Digna Braña)',status:'⏳ Pendiente (Plazo: 18/01/2027 · Asignada: 22 dic 2026)',key:'entrega_contestaci_n_a_la_demanda'},],
+   {title:'Contestación a la demanda de Juicio Verbal (D.ª Digna Braña)',status:'⏳ Pendiente (Plazo: 18–19 ene 2027)',key:'entrega_contestaci_n_a_la_demanda'}
+  ],
   driveFiles:[],
   notes:[]
  },
@@ -11606,15 +11728,19 @@ const teacherDirectory=[
   sessions:[
    {date:'2026-11-05',dayLabel:'Jueves 5 nov 2026',time:'16:30 – 19:30',hours:'3 horas',topic:'Arrendamientos y precario (Sesión 1)',place:'Colegio de Abogados (A Coruña)'},
    {date:'2026-11-06',dayLabel:'Viernes 6 nov 2026',time:'16:30 – 19:30',hours:'3 horas',topic:'Arrendamientos y precario (Sesión 2 · Encargo de entrega de tests)',place:'Colegio de Abogados (A Coruña)'},
-   {date:'2026-11-09',dayLabel:'Lunes 9 nov 2026',time:'16:30 – 20:45',hours:'4h 15m',topic:'Propiedad horizontal (Sesión 1)',place:'Colegio de Abogados (A Coruña)'}
+   {date:'2026-11-09',dayLabel:'Lunes 9 nov 2026',time:'16:30 – 20:45',hours:'4h 15m',topic:'Propiedad horizontal (Sesión 1)',place:'Colegio de Abogados (A Coruña)'},
+   {date:'2027-01-22',dayLabel:'Viernes 22 ene 2027',time:'16:30',hours:'Juicio simulado (Grupo de tarde)',topic:'Juicio simulado (Grupo de tarde · el 20 ene es solo mañana)',place:'Sala de Vistas de Instancia Nº 4 (Edif. de los Juzgados, A Coruña)'}
   ],
   mails:[
+   {title:'Juicios simulados 20 (mañana) y 22 (tarde) de enero (21 dic)',key:'mail_juicios_20_22ene_21dic'},
+   {title:'Archivos importantes: Simulados 16 y 22 dic + Cuestionario (14 dic)',key:'mail_aviso_chony_simulados_14dic'},
    {title:'Calificación tests Arrendamientos y Propiedad Horizontal (10/10) - Chony Jiménez (10 nov)',key:'mail_chony_nota_10'},
    {title:'Entrega de tests de Arrendamientos Urbanos y Propiedad Horizontal - Raquel Escudero (10 nov)',key:'mail_entrega_chony_10nov'},
    {title:'Documentación y trabajos para casa: Arrendamientos Urbanos - 5 nov',key:'mail_arrendamientos_urbanos_5nov'},
    {title:'Actualización docente: Chony Jiménez (Arrendamientos y Propiedad Horizontal)',key:'mail_895671'}
   ],
   practices:[
+   {title:'Contestación a la demanda — Juicio simulado 22 enero',status:'⏳ Pendiente (Plazo: antes del 8 ene 2027 · Límite: 7 ene)',key:'entrega_contestaci_n_al_juicio_de'},
    {title:'Test Arrendamientos Urbanos y Test Propiedad Horizontal',status:'✅ Entregado el 10 nov · Calificación: 10 / 10 en ambos',key:'entrega_chony_test_arrendamientos_9nov'}
   ],
   driveFiles:[],
@@ -11758,14 +11884,15 @@ const teacherDirectory=[
  {
   name:'Yara (Inditex)',
   branch:'Abogacía',
-  role:'Docente · Derecho del Trabajo (Inditex)',
+  role:'Docente · Yara Ferrero · Derecho del Trabajo (Inditex)',
   gradeBadge:'⚖️ Laboral · 15 dic (16:30–18:00)',
-  summary:'Docente incorporada en el nuevo horario de clases de Laboral comunicado por Patricia el 9 de diciembre: martes 15 de diciembre de 16:30 a 18:00 (mañana: 09:30–11:00) en el Aula Máster ICACOR.',
-  grade:{score:'⚖️ 15 dic · 16:30–18:00',scoreLabel:'Nuevo horario (9 dic)',detail:'Comunicado oficial del 9 dic (Patricia · ICACOR): martes 15 dic, 09:30–11:00 (mañana) y 16:30–18:00 (tarde).',detailKey:'mail_cronograma_laboral_9dic'},
+  summary:'Profesora Yara Ferrero (Inditex), incorporada en el horario de clases de Laboral del martes 15 de diciembre de 16:30 a 18:00 (mañana: 09:30–11:00) en el Aula Máster ICACOR. Remitió presentación PPTX sobre suspensión y extinción del contrato de trabajo el 15 dic.',
+  grade:{score:'⚖️ 15 dic · 16:30–18:00',scoreLabel:'Horario y material (9 y 15 dic)',detail:'Comunicado oficial del 9 dic y documentación PPTX enviada el 15 dic («Suspensión y extinción del contrato de trabajo»).',detailKey:'mail_doc_yara_ferrero_15dic'},
   sessions:[
-   {date:'2026-12-15',dayLabel:'Martes 15 dic 2026',time:'16:30 – 18:00',hours:'1,5 horas (mañana 09:30–11:00)',topic:'Derecho laboral / Seguridad Social (sesión 15 dic)',place:'Aula Máster ICACOR (Colegio de Abogados)'}
+   {date:'2026-12-15',dayLabel:'Martes 15 dic 2026',time:'16:30 – 18:00',hours:'1,5 horas (mañana 09:30–11:00)',topic:'Suspensión y extinción del contrato de trabajo (Yara Ferrero)',place:'Aula Máster ICACOR (Colegio de Abogados)'}
   ],
   mails:[
+   {title:'Documentación Profesora Yara Ferrero (PPTX · 15 dic)',key:'mail_doc_yara_ferrero_15dic'},
    {title:'Nuevos horarios de las clases de Laboral (10–18 dic · cuadrante corregido · 9 dic)',key:'mail_cronograma_laboral_9dic'}
   ],
   practices:[],
@@ -11775,19 +11902,84 @@ const teacherDirectory=[
   ]
  },
  {
+  name:'Augusto Pérez-Cepeda Vila',
+  branch:'Abogacía',
+  role:'Abogado · Procedimiento Administrativo Común',
+  gradeBadge:'⏳ Próximo · 7 y 8 ene 2027',
+  summary:'Docente responsable de Procedimiento Administrativo Común de las Administraciones Públicas (6 horas presenciales) según las modificaciones del cronograma de enero comunicadas por ICACOR el 21 de diciembre de 2026.',
+  grade:{score:'⏳ 7 y 8 ene 2027',scoreLabel:'Cronograma modificado (21 dic)',detail:'Colegio de Abogados: 7 ene 16:30–20:45 (mañana 09:30–13:45) y 8 ene 16:30–17:30 (mañana 09:30–11:30).',detailKey:'mail_cronograma_enero_21dic'},
+  sessions:[
+   {date:'2027-01-07',dayLabel:'Jueves 7 ene 2027',time:'16:30 – 20:45',hours:'4h 15m (mañana 09:30–13:45)',topic:'Procedimiento Administrativo Común de las Administraciones Públicas (Sesión 1)',place:'Colegio de Abogados (A Coruña)'},
+   {date:'2027-01-08',dayLabel:'Viernes 8 ene 2027',time:'16:30 – 17:30',hours:'1 hora (mañana 09:30–11:30)',topic:'Procedimiento Administrativo Común de las Administraciones Públicas (Sesión 2)',place:'Colegio de Abogados (A Coruña)'}
+  ],
+  mails:[
+   {title:'Modificaciones del Cronograma para el mes de enero de 2027 (21 dic)',key:'mail_cronograma_enero_21dic'}
+  ],
+  practices:[],
+  driveFiles:[],
+  notes:[
+   {title:'Ley 39/2015 del Procedimiento Administrativo Común (LPACAP · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565',urlLabel:'BOE oficial ↗'}
+  ]
+ },
+ {
+  name:'Gonzalo Barrio',
+  branch:'Abogacía',
+  role:'Docente · Contratación Pública y Ordenación del Territorio / Urbanismo',
+  gradeBadge:'⏳ Próximo · 11, 12, 15 y 18 ene 2027',
+  summary:'Docente responsable de Contratación en el Sector Público (6 h · 11 y 12 ene) y de Ordenación del territorio, Medio Ambiente y Urbanismo (7 h · 15 y 18 ene) según las modificaciones del cronograma de enero comunicadas por ICACOR el 21 de diciembre de 2026.',
+  grade:{score:'⏳ 11–12 y 15–18 ene 2027',scoreLabel:'Cronograma modificado (21 dic)',detail:'Contratación Pública: 11 y 12 ene (16:30–19:30). Ordenación del territorio, Medio Ambiente y Urbanismo: 15 y 18 ene (16:30–20:15).',detailKey:'mail_cronograma_enero_21dic'},
+  sessions:[
+   {date:'2027-01-11',dayLabel:'Lunes 11 ene 2027',time:'16:30 – 19:30',hours:'3 horas (mañana 09:30–12:30)',topic:'Contratación en el Sector Público (Sesión 1)',place:'Colegio de Abogados (A Coruña)'},
+   {date:'2027-01-12',dayLabel:'Martes 12 ene 2027',time:'16:30 – 19:30',hours:'3 horas (mañana 09:30–12:30)',topic:'Contratación en el Sector Público (Sesión 2)',place:'Colegio de Abogados (A Coruña)'},
+   {date:'2027-01-15',dayLabel:'Viernes 15 ene 2027',time:'16:30 – 20:15',hours:'3h 45m (mañana 09:30–13:15)',topic:'Ordenación del territorio, Medio Ambiente y Urbanismo (Sesión 1)',place:'Colegio de Abogados (A Coruña)'},
+   {date:'2027-01-18',dayLabel:'Lunes 18 ene 2027',time:'16:30 – 20:15',hours:'3h 45m (mañana 09:30–13:15)',topic:'Ordenación del territorio, Medio Ambiente y Urbanismo (Sesión 2)',place:'Colegio de Abogados (A Coruña)'}
+  ],
+  mails:[
+   {title:'Modificaciones del Cronograma para el mes de enero de 2027 (21 dic)',key:'mail_cronograma_enero_21dic'}
+  ],
+  practices:[],
+  driveFiles:[],
+  notes:[
+   {title:'Ley 9/2017 de Contratos del Sector Público (LCSP · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2017-12902',urlLabel:'BOE oficial ↗'},
+   {title:'Texto Refundido de la Ley de Suelo y Rehabilitación Urbana (RD Leg. 7/2015 · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11723',urlLabel:'BOE oficial ↗'}
+  ]
+ },
+ {
+  name:'María Jesús García Cachafeiro',
+  branch:'Abogacía',
+  role:'Docente · Jurisdicción Contencioso-Administrativa',
+  gradeBadge:'⏳ Próximo · 25 y 27 ene 2027',
+  summary:'Docente responsable de Jurisdicción Contencioso-Administrativa (6 horas presenciales) según las modificaciones del cronograma de enero comunicadas por ICACOR el 21 de diciembre de 2026 (trasladada del 11–12 ene al 25 y 27 ene).',
+  grade:{score:'⏳ 25 y 27 ene 2027',scoreLabel:'Cronograma modificado (21 dic)',detail:'Colegio de Abogados: 25 y 27 ene de 16:30 a 19:30 (mañana: 09:30–12:30).',detailKey:'mail_cronograma_enero_21dic'},
+  sessions:[
+   {date:'2027-01-25',dayLabel:'Lunes 25 ene 2027',time:'16:30 – 19:30',hours:'3 horas (mañana 09:30–12:30)',topic:'Jurisdicción Contencioso-Administrativa (Sesión 1)',place:'Colegio de Abogados (A Coruña)'},
+   {date:'2027-01-27',dayLabel:'Miércoles 27 ene 2027',time:'16:30 – 19:30',hours:'3 horas (mañana 09:30–12:30)',topic:'Jurisdicción Contencioso-Administrativa (Sesión 2)',place:'Colegio de Abogados (A Coruña)'}
+  ],
+  mails:[
+   {title:'Modificaciones del Cronograma para el mes de enero de 2027 (21 dic)',key:'mail_cronograma_enero_21dic'}
+  ],
+  practices:[],
+  driveFiles:[],
+  notes:[
+   {title:'Ley 29/1998 Reguladora de la Jurisdicción Contencioso-Administrativa (LJCA · BOE)',url:'https://www.boe.es/buscar/act.php?id=BOE-A-1998-16718',urlLabel:'BOE oficial ↗'}
+  ]
+ },
+ {
   name:'Docente pendiente de asignar',
   branch:'Abogacía',
   role:'Profesorado facultativo · Sustantivo civil, Laboral y Contencioso-Administrativo',
   gradeBadge:'⏳ Por venir · Convocatorias oficiales',
   summary:'Sesiones lectivas programadas en el calendario oficial combinadas sin docente individualizado especificado en calendario fuente.',
-  grade:{score:'⏳ Por venir · Programado',scoreLabel:'Docencia por venir',detail:'Programación oficial completa en noviembre, diciembre 2026 (Facultad de Derecho) y enero 2027.',detailKey:'schedule'},
+  grade:{score:'⏳ Por venir · Programado',scoreLabel:'Docencia por venir',detail:'Programación oficial en noviembre, diciembre 2026 (Facultad de Derecho) y sesiones aún sin docente asignado en enero 2027 (Responsabilidad patrimonial, Expropiación forzosa y Extranjería).',detailKey:'schedule'},
   sessions:[
    {date:'2026-11-11',dayLabel:'Miércoles 11 nov 2026',time:'16:30 – 20:45',hours:'4h 15m',topic:'Propiedad horizontal (Sesión 2)',place:'Colegio de Abogados (A Coruña)'},
    {date:'2026-12-01',dayLabel:'Martes 1 dic 2026',time:'16:30 – 20:45',hours:'4h 15m',topic:'Contrato de trabajo y tiempo de trabajo',place:'Facultad de Derecho (A Coruña)'},
    {date:'2026-12-02',dayLabel:'Miércoles 2 dic 2026',time:'16:30 – 20:45',hours:'4h 15m',topic:'Clasificación profesional y modificación del contrato',place:'Facultad de Derecho (A Coruña)'},
    {date:'2026-12-03',dayLabel:'Jueves 3 dic 2026',time:'16:30 – 20:45',hours:'4h 15m',topic:'Modificación del contrato, contratas y cesión ilegal',place:'Facultad de Derecho (A Coruña)'},
-   {date:'2027-01-07',dayLabel:'Jueves 7 ene 2027',time:'16:30 – 19:30',hours:'3 horas',topic:'Procedimiento Administrativo Común (Sesión 1)',place:'Colegio de Abogados (A Coruña)'},
-   {date:'2027-01-08',dayLabel:'Viernes 8 ene 2027',time:'16:30 – 18:30',hours:'2 horas',topic:'Procedimiento Administrativo Común (Sesión 2)',place:'Colegio de Abogados (A Coruña)'}
+   {date:'2027-01-13',dayLabel:'Miércoles 13 ene 2027',time:'16:30 – 19:30',hours:'3 horas',topic:'Responsabilidad patrimonial de la Administración',place:'Colegio de Abogados (A Coruña)'},
+   {date:'2027-01-14',dayLabel:'Jueves 14 ene 2027',time:'16:30 – 19:30',hours:'3 horas',topic:'Expropiación forzosa',place:'Colegio de Abogados (A Coruña)'},
+   {date:'2027-01-19',dayLabel:'Martes 19 ene 2027',time:'16:30 – 19:00',hours:'2h 30m',topic:'Extranjería (Sesión 1)',place:'Colegio de Abogados (A Coruña)'},
+   {date:'2027-01-21',dayLabel:'Jueves 21 ene 2027',time:'16:30 – 19:00',hours:'2h 30m',topic:'Extranjería (Sesión 2)',place:'Colegio de Abogados (A Coruña)'}
   ],
   mails:[],
   practices:[],
